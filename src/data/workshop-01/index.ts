@@ -62,7 +62,7 @@ export const prep = [
 export const stations = [
   { no: 1, title: "把臨床疑問寫成 PICO", output: "一句 PICO 問題，加上刪掉的版本", ready: true },
   { no: 2, title: "找文獻：檢索式自己跑", output: "一張可以重跑的檢索紀錄表", ready: true },
-  { no: 3, title: "讀文獻：筆記長在 Obsidian", output: "三篇有評讀、能回到原文的筆記", ready: false },
+  { no: 3, title: "讀文獻：筆記長在 Obsidian", output: "三篇有評讀、能回到原文的筆記", ready: true },
   { no: 4, title: "整理證據", output: "一張文獻矩陣", ready: false },
   { no: 5, title: "寫作：AI 改語氣，不改主張", output: "一段 APA 7 檢查過的文獻探討", ready: false },
   { no: 6, title: "研究計畫書與補助提案", output: "一份自審紀錄＋AI 使用聲明", ready: false },
@@ -151,4 +151,39 @@ export const s2 = {
     { label: "PubMed", href: "https://pubmed.ncbi.nlm.nih.gov/" },
     { label: "ZotMax 醫學文獻快速搜尋", href: "https://bobyu89.github.io/ZotMax/search.html" },
   ],
+};
+
+/* ── 第 3 站（黑魔法森林主題：解讀魔法書） ───────────────── */
+
+export const s3 = {
+  // 研究設計 → 對應的評讀工具（JBI、CASP 都有的就兩個都列）
+  designs: [
+    { id: "rct", label: "隨機對照試驗（RCT）", tool: "JBI RCT 評讀表／CASP RCT" },
+    { id: "quasi", label: "類實驗研究", tool: "JBI 類實驗研究評讀表" },
+    { id: "cohort", label: "世代研究", tool: "JBI 世代研究評讀表／CASP 世代研究" },
+    { id: "cc", label: "病例對照研究", tool: "JBI 病例對照研究評讀表／CASP 病例對照" },
+    { id: "cross", label: "橫斷性研究", tool: "JBI 分析性橫斷研究評讀表" },
+    { id: "qual", label: "質性研究", tool: "JBI 質性研究評讀表／CASP 質性研究" },
+    { id: "sr", label: "系統性回顧", tool: "JBI 系統性回顧評讀表／CASP 系統性回顧" },
+    { id: "other", label: "其他／不確定", tool: "先問老師，或對照 JBI 的工具清單" },
+  ],
+  steps: ["加進 Zotero", "ZotMax 同步到 Obsidian", "自己評讀完", "AI 摘要逐句對回原文"],
+  summaryPrompt: `附件是一篇研究文獻。請用繁體中文寫一份研讀摘要，包含：研究目的、研究設計、對象與人數、介入或暴露、主要結果（含數字）、作者的結論、研究限制。
+
+規則：
+1. 每一句後面標註原文的頁碼與段落，例如［p.4 結果第 2 段］。
+2. 原文沒有寫的，不要補充，直接寫「原文未提及」。
+3. 不要評論研究品質，評讀我自己做。`,
+  verdicts: [
+    { id: "yes", label: "原文有寫" },
+    { id: "infer", label: "AI 自己推論的" },
+    { id: "no", label: "原文找不到" },
+  ],
+  links: [
+    { label: "ZotMax 安裝精靈", href: "https://bobyu89.github.io/ZotMax/" },
+    { label: "ZotMax 文獻評讀表", href: "https://bobyu89.github.io/ZotMax/appraisal.html" },
+    { label: "JBI 評讀工具", href: "https://jbi.global/critical-appraisal-tools" },
+    { label: "CASP 評讀工具", href: "https://casp-uk.net/casp-tools-checklists/" },
+  ],
+  homework: "今晚的小作業：從第 2 站的檢索結果再挑 6 篇摘要，加進 Zotero（20 分鐘內做得完）。明天第 4 站要用它們做文獻矩陣。",
 };

@@ -27,6 +27,11 @@ const DECKS = [
     out: "public/files/workshop-01/s2-slides",
     title: "第 2 站　找文獻：檢索式自己跑",
   },
+  {
+    url: "/workshop/ai-research/3/slides/",
+    out: "public/files/workshop-01/s3-slides",
+    title: "第 3 站　讀文獻：筆記長在 Obsidian",
+  },
 ];
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
