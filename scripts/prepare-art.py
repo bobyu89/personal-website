@@ -13,7 +13,7 @@ course-01.png ～ course-04.png（檔名對照見 DESIGN.md）。
 """
 import sys, os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 def whiten(src, dst, max_side, crop=None, trim=False):
     im = Image.open(src).convert("RGB")
@@ -63,8 +63,16 @@ def to_bg(src, dst, max_side, target):
     fy = np.minimum(np.arange(h), np.arange(h)[::-1]) / (h * 0.06)
     edge = np.clip(np.minimum(fy[:, None], fx[None, :]), 0, 1)[..., None]
     out = out * edge + t * (1 - edge)
-    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(dst, "WEBP", quality=84, method=6)
-    return im.size, os.path.getsize(dst) // 1024, bg.round()
+    img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+    # 裁到主體：和背景色差夠多的範圍，四周留 6%（小星星太散的話不算在主體裡）
+    diff = (np.linalg.norm(out - t, axis=2) > 60).astype(np.uint8) * 255
+    mask = Image.fromarray(diff, "L").filter(ImageFilter.MinFilter(5))
+    bb = mask.getbbox()
+    if bb:
+        pw, ph = int((bb[2] - bb[0]) * 0.06) + 10, int((bb[3] - bb[1]) * 0.06) + 10
+        img = img.crop((max(0, bb[0] - pw), max(0, bb[1] - ph), min(w, bb[2] + pw), min(h, bb[3] + ph)))
+    img.save(dst, "WEBP", quality=84, method=6)
+    return img.size, os.path.getsize(dst) // 1024, bg.round()
 
 
 if __name__ == "__main__":
