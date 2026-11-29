@@ -28,6 +28,11 @@ const allSteps = parts.flatMap((p) => p.steps.map((s) => s.id));
         <p class="progress" aria-live="polite"><b data-done>0</b>／{allSteps.length} 步完成</p>
       </div>
       <p class="ver">{guideMeta.version}。之後版本的畫面可能略有不同。</p>
+      <p class="deck-links">
+        <a class="btn btn-primary" href={`${root}tools/slides/`} target="_blank" rel="noopener">開投影頁（帶著大家一步一步做）↗</a>
+        <a class="btn btn-quiet" href={`${base}files/workshop-01/tools-slides.pdf`} download="工具準備站.pdf">下載 PDF</a>
+        <a class="btn btn-quiet" href={`${base}files/workshop-01/tools-slides.pptx`} download="工具準備站.pptx">下載 PPT</a>
+      </p>
     </header>
 
     <section class="card intro">
@@ -236,6 +241,12 @@ const allSteps = parts.flatMap((p) => p.steps.map((s) => s.id));
     font-family: var(--display);
     font-size: 1.3rem;
     color: var(--rust);
+  }
+  .deck-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.6rem 0 1rem;
   }
   .ver {
     font-size: 0.88rem;
