@@ -45,10 +45,10 @@ export const prep = [
   { what: "一台筆電", how: "兩天都要用。" },
   { what: "Claude 或 ChatGPT，已經登入", how: "免費版也可以。兩個都有更好，可以互相比較。" },
   {
-    what: "Zotero 10＋ZotMax",
-    how: "第 3 站要用。照安裝精靈一步一步裝。",
-    href: "https://bobyu89.github.io/ZotMax/",
-    label: "ZotMax 安裝精靈",
+    what: "Zotero 10＋ZotMax（要用 Notion 的話也準備好）",
+    how: "第 3 站要用。照「工具準備站」的截圖一步一步裝，大約 20 分鐘。",
+    href: "tools/",
+    label: "打開工具準備站",
   },
   {
     what: "Obsidian",
@@ -180,6 +180,7 @@ export const s3 = {
     { id: "no", label: "原文找不到" },
   ],
   links: [
+    { label: "工具準備站（截圖教學）", href: "../tools/" },
     { label: "ZotMax 安裝精靈", href: "https://bobyu89.github.io/ZotMax/" },
     { label: "ZotMax 文獻評讀表", href: "https://bobyu89.github.io/ZotMax/appraisal.html" },
     { label: "JBI 評讀工具", href: "https://jbi.global/critical-appraisal-tools" },

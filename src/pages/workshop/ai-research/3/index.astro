@@ -17,7 +17,7 @@ const root = `${base}workshop/${workshop.slug}/`;
       <p class="actions">
         <button type="button" class="btn btn-primary" data-print>存成 PDF／列印</button>
         <button type="button" class="btn btn-quiet" data-clear>全部清除</button>
-        {s3.links.map((l) => <a class="btn btn-quiet" href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+        {s3.links.map((l) => <a class="btn btn-quiet" href={l.href.startsWith("http") ? l.href : `${root}tools/`} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener">{l.label}{l.href.startsWith("http") ? " ↗" : ""}</a>)}
       </p>
     </header>
 

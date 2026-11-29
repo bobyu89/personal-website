@@ -86,6 +86,17 @@ const root = `${base}workshop/${workshop.slug}/`;
     </section>
 
     <section class="block">
+      <a class="card toolband" href={`${root}tools/`}>
+        <span class="tb-no">2.5</span>
+        <span>
+          <b>工具準備站：從下載到第一篇 AI 筆記</b>
+          <small>Zotero、ZotMax、Obsidian、Notion 怎麼裝、怎麼接，每一步都有截圖。第 2 站和第 3 站之間，或課前自己先走一遍。</small>
+        </span>
+        <span class="tb-go">打開 →</span>
+      </a>
+    </section>
+
+    <section class="block">
       <h2>課前要準備的</h2>
       <ul class="prep">
         {
@@ -97,7 +108,7 @@ const root = `${base}workshop/${workshop.slug}/`;
                   <b>{p.what}</b>
                   {p.how}
                   {p.href && (
-                    <a href={p.href} rel="noopener">
+                    <a href={p.href.startsWith("http") ? p.href : `${root}${p.href}`} rel="noopener">
                       {p.label} ↗
                     </a>
                   )}
@@ -303,6 +314,49 @@ const root = `${base}workshop/${workshop.slug}/`;
   }
   .prep a {
     margin-left: 0.4rem;
+  }
+  .toolband {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.3rem;
+    color: var(--ink);
+    text-decoration: none;
+    border: 2px solid var(--moss);
+  }
+  .toolband:hover {
+    color: var(--ink);
+    background: #3f6b4d10;
+  }
+  .tb-no {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    background: var(--moss);
+    color: #fff;
+  }
+  .toolband b {
+    display: block;
+    font-size: 1.15rem;
+  }
+  .toolband small {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .tb-go {
+    margin-left: auto;
+    flex: none;
+    font-weight: 700;
+    color: var(--moss-deep);
+  }
+  @media (max-width: 40rem) {
+    .tb-go {
+      display: none;
+    }
   }
   .note {
     color: var(--ink-soft);

@@ -1,0 +1,772 @@
+[
+ {
+  "src": "w01-zotero-download-win.png",
+  "out": "zm-01-zotero-win",
+  "crop": [
+   0,
+   90,
+   1440,
+   700
+  ],
+  "marks": [
+   {
+    "box": [
+     306,
+     436,
+     532,
+     484
+    ],
+    "n": 1,
+    "label": "Windows 按這裡下載",
+    "pos": "below"
+   },
+   {
+    "box": [
+     866,
+     436,
+     1174,
+     484
+    ],
+    "n": 2,
+    "label": "順便裝瀏覽器的 Connector",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "w01-zotero-download-mac.png",
+  "out": "zm-01-zotero-mac",
+  "crop": [
+   0,
+   90,
+   1440,
+   700
+  ]
+ },
+ {
+  "src": "w02-obsidian-download-win.png",
+  "out": "zm-02-obsidian-win",
+  "crop": [
+   0,
+   0,
+   1440,
+   760
+  ]
+ },
+ {
+  "src": "w02-obsidian-download-mac.png",
+  "out": "zm-02-obsidian-mac",
+  "crop": [
+   0,
+   0,
+   1440,
+   760
+  ]
+ },
+ {
+  "src": "w04-zotmax-release.png",
+  "out": "zm-03-zotmax-release",
+  "crop": [
+   0,
+   260,
+   1920,
+   1000
+  ],
+  "marks": [
+   {
+    "box": [
+     95,
+     820,
+     400,
+     868
+    ],
+    "n": 1,
+    "label": "下載這個 .xpi 檔（不用解壓縮）",
+    "pos": "right"
+   }
+  ]
+ },
+ {
+  "src": "z02-tools-menu.png",
+  "out": "zm-04-tools-menu",
+  "crop": [
+   0,
+   0,
+   760,
+   320
+  ],
+  "marks": [
+   {
+    "box": [
+     133,
+     6,
+     163,
+     30
+    ],
+    "n": 1,
+    "label": "工具",
+    "pos": "right"
+   },
+   {
+    "box": [
+     135,
+     104,
+     333,
+     124
+    ],
+    "n": 2,
+    "label": "附加元件",
+    "pos": "right"
+   }
+  ]
+ },
+ {
+  "src": "z04-gear.png",
+  "out": "zm-05-gear",
+  "crop": [
+   300,
+   150,
+   1302,
+   560
+  ],
+  "marks": [
+   {
+    "box": [
+     1241,
+     220,
+     1272,
+     250
+    ],
+    "n": 1
+   },
+   {
+    "box": [
+     1000,
+     323,
+     1268,
+     345
+    ],
+    "n": 2,
+    "label": "Install Plugin From File…",
+    "pos": "below"
+   },
+   {
+    "arrow": [
+     1160,
+     265,
+     1256,
+     240
+    ]
+   }
+  ]
+ },
+ {
+  "src": "z05-pick-xpi.png",
+  "out": "zm-06-pick-xpi",
+  "crop": [
+   239,
+   90,
+   1366,
+   915
+  ],
+  "marks": [
+   {
+    "box": [
+     392,
+     164,
+     1361,
+     185
+    ],
+    "n": 1,
+    "label": "選剛剛下載的 .xpi",
+    "pos": "below"
+   },
+   {
+    "box": [
+     1274,
+     874,
+     1357,
+     905
+    ],
+    "n": 2,
+    "label": "Open",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "z06-installed.png",
+  "out": "zm-07-installed",
+  "crop": [
+   300,
+   150,
+   1302,
+   560
+  ],
+  "marks": [
+   {
+    "box": [
+     612,
+     322,
+     1270,
+     390
+    ],
+    "label": "出現 ZotMax、開關是藍色＝裝好了",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "z07-wiz1-welcome.png",
+  "out": "zm-08-wiz1",
+  "crop": [
+   430,
+   22,
+   1172,
+   980
+  ],
+  "marks": [
+   {
+    "box": [
+     1082,
+     914,
+     1147,
+     937
+    ],
+    "n": 1,
+    "label": "開始設定",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "z08-wiz2-mode.png",
+  "out": "zm-09-wiz2",
+  "crop": [
+   430,
+   22,
+   1172,
+   980
+  ],
+  "marks": [
+   {
+    "box": [
+     455,
+     172,
+     717,
+     257
+    ],
+    "n": 1,
+    "label": "新手選「研究生引導」",
+    "pos": "below"
+   },
+   {
+    "box": [
+     1096,
+     914,
+     1147,
+     937
+    ],
+    "n": 2,
+    "label": "下一步",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "z12-vault-set.png",
+  "out": "zm-10-wiz3",
+  "crop": [
+   430,
+   22,
+   1172,
+   980
+  ],
+  "marks": [
+   {
+    "box": [
+     455,
+     249,
+     717,
+     300
+    ],
+    "n": 1,
+    "label": "兩個都要（或只選一個）",
+    "pos": "right"
+   },
+   {
+    "box": [
+     897,
+     374,
+     987,
+     397
+    ],
+    "n": 2,
+    "label": "選 vault 資料夾",
+    "pos": "above"
+   },
+   {
+    "box": [
+     455,
+     672,
+     987,
+     699
+    ],
+    "n": 3,
+    "label": "貼 Notion token（ntn_ 開頭）",
+    "pos": "above"
+   },
+   {
+    "box": [
+     455,
+     732,
+     987,
+     758
+    ],
+    "n": 4
+   },
+   {
+    "box": [
+     455,
+     767,
+     519,
+     790
+    ],
+    "n": 5,
+    "label": "測試連線",
+    "pos": "right"
+   }
+  ]
+ },
+ {
+  "src": "z11-pick-vault.png",
+  "out": "zm-11-pick-vault",
+  "crop": [
+   253,
+   90,
+   1352,
+   915
+  ],
+  "marks": [
+   {
+    "box": [
+     406,
+     164,
+     1348,
+     185
+    ],
+    "n": 1,
+    "label": "選 vault 的那一層資料夾",
+    "pos": "below"
+   },
+   {
+    "box": [
+     1260,
+     874,
+     1343,
+     905
+    ],
+    "n": 2,
+    "label": "Open",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "z14b-wiz4-openrouter.png",
+  "out": "zm-12-wiz4-key",
+  "crop": [
+   430,
+   22,
+   1172,
+   600
+  ],
+  "marks": [
+   {
+    "box": [
+     455,
+     310,
+     887,
+     353
+    ],
+    "n": 1,
+    "label": "選 AI 服務",
+    "pos": "right"
+   },
+   {
+    "box": [
+     455,
+     387,
+     987,
+     413
+    ],
+    "n": 2,
+    "label": "貼 API key",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "z14c-wiz4-webai.png",
+  "out": "zm-13-wiz4-noapi",
+  "crop": [
+   430,
+   22,
+   1172,
+   980
+  ],
+  "marks": [
+   {
+    "box": [
+     456,
+     335,
+     682,
+     354
+    ],
+    "n": 1,
+    "label": "沒有 API key：選這個",
+    "pos": "below"
+   },
+   {
+    "box": [
+     1069,
+     914,
+     1147,
+     937
+    ],
+    "n": 2,
+    "label": "儲存並繼續",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "z17-wand-pmid.png",
+  "out": "zm-14-wand",
+  "crop": [
+   200,
+   74,
+   800,
+   240
+  ],
+  "marks": [
+   {
+    "box": [
+     259,
+     82,
+     284,
+     106
+    ],
+    "n": 1,
+    "label": "魔杖按鈕",
+    "pos": "right"
+   },
+   {
+    "box": [
+     279,
+     150,
+     663,
+     175
+    ],
+    "n": 2,
+    "label": "貼上 PMID 或 DOI，按 Enter",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "z20-item-selected.png",
+  "out": "zm-15-library",
+  "crop": [
+   0,
+   74,
+   1600,
+   420
+  ],
+  "marks": [
+   {
+    "box": [
+     211,
+     151,
+     1234,
+     231
+    ],
+    "label": "文獻進到 Zotero 了",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "z21-zotmax-menu.png",
+  "out": "zm-16-sync-menu",
+  "crop": [
+   200,
+   74,
+   1000,
+   620
+  ],
+  "marks": [
+   {
+    "box": [
+     390,
+     82,
+     430,
+     106
+    ],
+    "n": 1,
+    "label": "ZotMax 按鈕",
+    "pos": "right"
+   },
+   {
+    "box": [
+     397,
+     174,
+     700,
+     196
+    ],
+    "n": 2
+   },
+   {
+    "box": [
+     397,
+     224,
+     700,
+     246
+    ],
+    "n": 3,
+    "label": "或只同步到 Obsidian",
+    "pos": "right"
+   }
+  ]
+ },
+ {
+  "src": "o1-home.png",
+  "out": "zm-17-obsidian-home",
+  "crop": [
+   0,
+   0,
+   1600,
+   1000
+  ],
+  "marks": [
+   {
+    "box": [
+     56,
+     84,
+     332,
+     270
+    ],
+    "n": 1,
+    "label": "ZotMax 建好的資料夾",
+    "pos": "below"
+   },
+   {
+    "box": [
+     618,
+     418,
+     1314,
+     754
+    ],
+    "n": 2,
+    "label": "下一篇讀哪篇、最近加入了什麼",
+    "pos": "left"
+   },
+   {
+    "box": [
+     618,
+     774,
+     1314,
+     1000
+    ],
+    "n": 3,
+    "label": "讀了幾篇、AI 筆記幾篇",
+    "pos": "left"
+   }
+  ]
+ },
+ {
+  "src": "z25-rightclick-zotmax.png",
+  "out": "zm-18-rightclick",
+  "crop": [
+   200,
+   140,
+   1060,
+   915
+  ],
+  "marks": [
+   {
+    "box": [
+     509,
+     467,
+     723,
+     490
+    ],
+    "n": 1,
+    "label": "右鍵 → ZotMax",
+    "pos": "left"
+   },
+   {
+    "box": [
+     731,
+     879,
+     1037,
+     902
+    ],
+    "n": 2,
+    "label": "AI 筆記（複製貼上，免 API key）",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "z26-manual-ai.png",
+  "out": "zm-19-manual-ai",
+  "crop": [
+   440,
+   110,
+   1162,
+   892
+  ],
+  "marks": [
+   {
+    "box": [
+     462,
+     314,
+     604,
+     338
+    ],
+    "n": 1,
+    "label": "複製提示詞",
+    "pos": "right"
+   },
+   {
+    "box": [
+     462,
+     398,
+     738,
+     422
+    ],
+    "n": 2,
+    "label": "打開 AI，貼上送出",
+    "pos": "right"
+   },
+   {
+    "box": [
+     460,
+     560,
+     1075,
+     776
+    ],
+    "n": 3,
+    "label": "把 AI 的回答整段貼回來",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "z28-pasted.png",
+  "out": "zm-20-pasted",
+  "crop": [
+   440,
+   110,
+   1162,
+   892
+  ],
+  "marks": [
+   {
+    "box": [
+     461,
+     736,
+     905,
+     776
+    ],
+    "label": "ZotMax 自動檢查格式",
+    "pos": "above"
+   },
+   {
+    "box": [
+     462,
+     809,
+     1073,
+     833
+    ],
+    "n": 1
+   },
+   {
+    "box": [
+     1018,
+     856,
+     1140,
+     881
+    ],
+    "n": 2,
+    "label": "儲存並同步",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "z29-saved.png",
+  "out": "zm-21-saved",
+  "crop": [
+   1000,
+   74,
+   1600,
+   800
+  ],
+  "marks": [
+   {
+    "box": [
+     1250,
+     206,
+     1558,
+     506
+    ],
+    "label": "重點自動整理好",
+    "pos": "left"
+   },
+   {
+    "box": [
+     1280,
+     702,
+     1576,
+     766
+    ],
+    "label": "可引用句 3 句都對回原文",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "o4-ai-note.png",
+  "out": "zm-22-ai-note",
+  "crop": [
+   344,
+   440,
+   1600,
+   1000
+  ],
+  "marks": [
+   {
+    "box": [
+     631,
+     670,
+     1300,
+     815
+    ],
+    "label": "設計、樣本數、證據等級一眼看完",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "o5-ai-note2.png",
+  "out": "zm-23-ai-note2",
+  "crop": [
+   344,
+   74,
+   1600,
+   850
+  ]
+ }
+]
