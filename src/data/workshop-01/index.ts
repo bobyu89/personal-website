@@ -45,10 +45,10 @@ export const prep = [
   { what: "一台筆電", how: "兩天都要用。" },
   { what: "Claude 或 ChatGPT，已經登入", how: "免費版也可以。兩個都有更好，可以互相比較。" },
   {
-    what: "Zotero 10＋ZotMax",
-    how: "第 3 站要用。照安裝精靈一步一步裝。",
-    href: "https://bobyu89.github.io/ZotMax/",
-    label: "ZotMax 安裝精靈",
+    what: "Zotero 10＋ZotMax（要用 Notion 的話也準備好）",
+    how: "第 3 站要用。照「工具準備站」的截圖一步一步裝，大約 20 分鐘。",
+    href: "tools/",
+    label: "打開工具準備站",
   },
   {
     what: "Obsidian",
@@ -61,8 +61,8 @@ export const prep = [
 
 export const stations = [
   { no: 1, title: "把臨床疑問寫成 PICO", output: "一句 PICO 問題，加上刪掉的版本", ready: true },
-  { no: 2, title: "找文獻：檢索式自己跑", output: "一張可以重跑的檢索紀錄表", ready: false },
-  { no: 3, title: "讀文獻：筆記長在 Obsidian", output: "三篇有評讀、能回到原文的筆記", ready: false },
+  { no: 2, title: "找文獻：檢索式自己跑", output: "一張可以重跑的檢索紀錄表", ready: true },
+  { no: 3, title: "讀文獻：筆記長在 Obsidian", output: "三篇有評讀、能回到原文的筆記", ready: true },
   { no: 4, title: "整理證據", output: "一張文獻矩陣", ready: false },
   { no: 5, title: "寫作：AI 改語氣，不改主張", output: "一段 APA 7 檢查過的文獻探討", ready: false },
   { no: 6, title: "研究計畫書與補助提案", output: "一份自審紀錄＋AI 使用聲明", ready: false },
@@ -113,4 +113,78 @@ export const s1 = {
     { k: "E", name: "合乎倫理", ask: "會不會讓病人多承受不必要的風險？" },
     { k: "R", name: "相關", ask: "答案出來，會改變臨床上的什麼？" },
   ],
+};
+
+/* ── 第 2 站（太空主題：在文獻宇宙裡找星星） ─────────────── */
+
+export const s2 = {
+  // 每個 PICO 概念變成一團「星系」：同一個星系裡的詞用 OR，星系之間用 AND
+  concepts: [
+    { k: "p", label: "P 對象", hint: "例如：older adults, inpatients, aged" },
+    { k: "i", label: "I 介入／暴露", hint: "例如：bed alarm, exit alarm" },
+    { k: "c", label: "C 比較", hint: "通常不放進檢索式，先寫下來就好" },
+    { k: "o", label: "O 結果", hint: "例如：accidental falls, falls" },
+  ],
+  synonymPrompt: `我的研究問題是：{question}
+
+請把它拆成 P、I、C、O 四個概念。每個概念列出：
+1. 常見的英文同義詞、不同拼法、縮寫
+2. 可能對應的 MeSH 詞，每一個都標註「需要到 MeSH Browser 確認」
+
+不要幫我寫檢索式，也不要推薦任何文獻。`,
+  // 示範用：故意請 AI 直接給文獻，再一篇一篇查
+  fakePrompt: `請給我五篇關於「{topic}」的研究文獻，附上作者、年份、期刊、DOI。`,
+  fakeChecks: ["PubMed 查得到標題", "作者對", "期刊、年份對", "DOI 打得開", "內容真的在講這件事"],
+  tunePrompt: `我在 PubMed 用這個檢索式：
+{query}
+
+找到 {n} 篇，我覺得{feel}。
+請建議我可以怎麼調整（加或拿掉哪些詞、要不要用欄位標籤），每一個調整都說明理由。
+不要推薦任何文獻。`,
+  fakeStudy: {
+    text: "2023 年一項研究請 ChatGPT 寫 84 篇短文獻回顧，逐一查證 636 筆引用：GPT-3.5 有 55% 是編造的，GPT-4 有 18%。就算是真的文獻，也分別有 43% 和 24% 的作者、年份、期刊等資料有錯。",
+    cite: "Walters & Wilder（2023），Scientific Reports, 13, 14045",
+    href: "https://doi.org/10.1038/s41598-023-41032-5",
+  },
+  links: [
+    { label: "MeSH Browser", href: "https://meshb.nlm.nih.gov/" },
+    { label: "PubMed", href: "https://pubmed.ncbi.nlm.nih.gov/" },
+    { label: "ZotMax 醫學文獻快速搜尋", href: "https://bobyu89.github.io/ZotMax/search.html" },
+  ],
+};
+
+/* ── 第 3 站（黑魔法森林主題：解讀魔法書） ───────────────── */
+
+export const s3 = {
+  // 研究設計 → 對應的評讀工具（JBI、CASP 都有的就兩個都列）
+  designs: [
+    { id: "rct", label: "隨機對照試驗（RCT）", tool: "JBI RCT 評讀表／CASP RCT" },
+    { id: "quasi", label: "類實驗研究", tool: "JBI 類實驗研究評讀表" },
+    { id: "cohort", label: "世代研究", tool: "JBI 世代研究評讀表／CASP 世代研究" },
+    { id: "cc", label: "病例對照研究", tool: "JBI 病例對照研究評讀表／CASP 病例對照" },
+    { id: "cross", label: "橫斷性研究", tool: "JBI 分析性橫斷研究評讀表" },
+    { id: "qual", label: "質性研究", tool: "JBI 質性研究評讀表／CASP 質性研究" },
+    { id: "sr", label: "系統性回顧", tool: "JBI 系統性回顧評讀表／CASP 系統性回顧" },
+    { id: "other", label: "其他／不確定", tool: "先問老師，或對照 JBI 的工具清單" },
+  ],
+  steps: ["加進 Zotero", "ZotMax 同步到 Obsidian", "自己評讀完", "AI 摘要逐句對回原文"],
+  summaryPrompt: `附件是一篇研究文獻。請用繁體中文寫一份研讀摘要，包含：研究目的、研究設計、對象與人數、介入或暴露、主要結果（含數字）、作者的結論、研究限制。
+
+規則：
+1. 每一句後面標註原文的頁碼與段落，例如［p.4 結果第 2 段］。
+2. 原文沒有寫的，不要補充，直接寫「原文未提及」。
+3. 不要評論研究品質，評讀我自己做。`,
+  verdicts: [
+    { id: "yes", label: "原文有寫" },
+    { id: "infer", label: "AI 自己推論的" },
+    { id: "no", label: "原文找不到" },
+  ],
+  links: [
+    { label: "工具準備站（截圖教學）", href: "../tools/" },
+    { label: "ZotMax 安裝精靈", href: "https://bobyu89.github.io/ZotMax/" },
+    { label: "ZotMax 文獻評讀表", href: "https://bobyu89.github.io/ZotMax/appraisal.html" },
+    { label: "JBI 評讀工具", href: "https://jbi.global/critical-appraisal-tools" },
+    { label: "CASP 評讀工具", href: "https://casp-uk.net/casp-tools-checklists/" },
+  ],
+  homework: "今晚的小作業：從第 2 站的檢索結果再挑 6 篇摘要，加進 Zotero（20 分鐘內做得完）。明天第 4 站要用它們做文獻矩陣。",
 };

@@ -22,6 +22,21 @@ const DECKS = [
     out: "public/files/workshop-01/s1-slides",
     title: "第 1 站　把臨床疑問寫成 PICO",
   },
+  {
+    url: "/workshop/ai-research/2/slides/",
+    out: "public/files/workshop-01/s2-slides",
+    title: "第 2 站　找文獻：檢索式自己跑",
+  },
+  {
+    url: "/workshop/ai-research/3/slides/",
+    out: "public/files/workshop-01/s3-slides",
+    title: "第 3 站　讀文獻：筆記長在 Obsidian",
+  },
+  {
+    url: "/workshop/ai-research/tools/slides/",
+    out: "public/files/workshop-01/tools-slides",
+    title: "工具準備站：從下載到第一篇 AI 筆記",
+  },
 ];
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -57,6 +72,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
           location.hash = `#${k + 1}`;
           document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("on", j === k));
           document.querySelector(".hud").style.display = "none";
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
         }, i);
         await wait(300);
         const png = await page.screenshot({ type: "jpeg", quality: 88 });

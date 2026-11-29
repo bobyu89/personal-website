@@ -1,0 +1,597 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import { workshop, s3 } from "../../../../data/workshop-01";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}workshop/${workshop.slug}/`;
+---
+
+<Base title={`第 3 站學習單｜${workshop.title}｜Bob 的學習森林`} description="第 3 站：讀文獻，筆記長在 Obsidian。網頁學習單，寫的內容只存在你自己的瀏覽器。" current="new">
+  <div class="wrap ws" data-ws>
+    <p class="crumb"><a href={root}>← 回工作坊</a></p>
+
+    <header class="ws-head">
+      <p class="eyebrow">第 3 站　學習單</p>
+      <h1>讀文獻：筆記長在 Obsidian</h1>
+      <p class="lede">在黑魔法森林裡讀三本魔法書：收進 Zotero、用 ZotMax 變成 Obsidian 筆記、自己評讀，AI 摘要的每一句都要對回原文。這裡打的字只存在這台電腦的瀏覽器。</p>
+      <p class="actions">
+        <button type="button" class="btn btn-primary" data-print>存成 PDF／列印</button>
+        <button type="button" class="btn btn-quiet" data-clear>全部清除</button>
+        {s3.links.map((l) => <a class="btn btn-quiet" href={l.href.startsWith("http") ? l.href : `${root}tools/`} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener">{l.label}{l.href.startsWith("http") ? " ↗" : ""}</a>)}
+      </p>
+    </header>
+
+    <section class="card sec">
+      <h2><span class="n">1</span>三本魔法書</h2>
+      <p class="hint" data-from-s2>第 2 站在同一台電腦上挑過的 PMID 會自動帶進來。</p>
+      <div class="books">
+        {
+          [0, 1, 2].map((i) => (
+            <article class="book">
+              <h3>第 {i + 1} 篇</h3>
+              <div class="row2">
+                <label>PMID<input data-k={`pmid-${i}`} inputmode="numeric" /></label>
+                <a class="pm" data-pm={i} href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">在 PubMed 打開 ↗</a>
+              </div>
+              <label>標題（或你記得住的短名）<input data-k={`title-${i}`} /></label>
+              <label>研究設計
+                <select data-k={`design-${i}`}>
+                  <option value="">請選擇</option>
+                  {s3.designs.map((d) => <option value={d.id}>{d.label}</option>)}
+                </select>
+              </label>
+              <p class="tool" data-tool={i}></p>
+              <div class="steps">
+                {s3.steps.map((t, j) => (
+                  <label>
+                    <input type="checkbox" data-k={`step-${i}-${j}`} />
+                    {t}
+                  </label>
+                ))}
+              </div>
+              <div class="light" role="radiogroup" aria-label={`第 ${i + 1} 篇評讀燈號`}>
+                <span>評讀燈號</span>
+                <label class="g"><input type="radio" name={`light-${i}`} value="g" data-k={`light-${i}`} />可以用</label>
+                <label class="y"><input type="radio" name={`light-${i}`} value="y" data-k={`light-${i}`} />小心用</label>
+                <label class="r"><input type="radio" name={`light-${i}`} value="r" data-k={`light-${i}`} />先不用</label>
+              </div>
+              <label>評讀時最在意的一點<input data-k={`why-${i}`} placeholder="例如：沒有盲化、流失率高、樣本很小" /></label>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">2</span>請 AI 寫摘要（每一句都要標頁碼）</h2>
+      <p class="hint">上傳一篇 PDF 到 Claude 或 ChatGPT，貼上這段。不想上傳全文的話，用 ZotMax：在文獻上按右鍵 → ZotMax ▸「AI 筆記（複製貼上，免 API key）」。上傳前先確認文章的授權，開放取用的文章最安全。</p>
+      <pre class="prompt" data-out="sum"></pre>
+      <p class="actions">
+        <button type="button" class="btn btn-primary" data-copy="sum">複製提示詞</button>
+        <a class="btn btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">開 Claude ↗</a>
+        <a class="btn btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT ↗</a>
+        <span class="copied" data-copied="sum" aria-live="polite"></span>
+      </p>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">3</span>咒語的幻影：逐句對回原文</h2>
+      <p class="hint">至少挑 5 句，照 AI 標的頁碼翻回原文。原文沒寫、AI 自己推論的句子，就是幻影。</p>
+      <ol class="echo">
+        {
+          [0, 1, 2, 3, 4].map((i) => (
+            <li>
+              <textarea rows="2" data-k={`ai-${i}`} placeholder="貼上 AI 摘要裡的一句"></textarea>
+              <div class="row2">
+                <label>AI 標的頁碼<input data-k={`page-${i}`} placeholder="p.4 結果第 2 段" /></label>
+                <div class="vs" role="radiogroup" aria-label={`第 ${i + 1} 句核對結果`}>
+                  {s3.verdicts.map((v) => (
+                    <label class={v.id}>
+                      <input type="radio" name={`v-${i}`} value={v.id} data-k={`v-${i}`} />
+                      {v.label}
+                    </label>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="tally" data-tally></p>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">4</span>互看：換一本書，挑兩句檢查</h2>
+      <p class="hint">把一篇交給旁邊的人，請他從你的 AI 摘要挑兩句，自己翻原文找。</p>
+      <div class="row2">
+        <label>對方找到幾句？<select data-k="peer"><option value="">請選擇</option><option value="2">兩句都找到</option><option value="1">找到一句</option><option value="0">都找不到</option></select></label>
+        <label>找不到的原因<input data-k="peer-why" placeholder="頁碼錯、原文沒寫、翻譯走樣……" /></label>
+      </div>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">5</span>帶到明天</h2>
+      <p class="hw">{s3.homework}</p>
+      <p class="fill">
+        今天讀完，我最想記住的一件事是<input data-k="takeaway" placeholder="……" />。
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { s3 } from "../../../../data/workshop-01";
+  const KEY = "forest-ws01-s3";
+  let st: Record<string, any> = {};
+  try {
+    st = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+  } catch {
+    st = {};
+  }
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(st));
+    } catch {}
+  };
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const fields = Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("[data-k]"));
+
+  // 第 2 站挑的 3 篇 PMID 自動帶進來
+  try {
+    const s2 = JSON.parse(localStorage.getItem("forest-ws01-s2") || "{}");
+    let got = 0;
+    [0, 1, 2].forEach((i) => {
+      if (!st[`pmid-${i}`] && s2[`pmid-${i}`]) {
+        st[`pmid-${i}`] = s2[`pmid-${i}`];
+        got++;
+      }
+    });
+    if (got) $("[data-from-s2]").textContent = `已經從第 2 站帶入 ${got} 篇 PMID。`;
+  } catch {}
+
+  fields.forEach((el) => {
+    const k = el.dataset.k!;
+    if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
+      if (el.type === "checkbox") el.checked = !!st[k];
+      else el.checked = st[k] === el.value;
+    } else if (typeof st[k] === "string") el.value = st[k];
+  });
+
+  const val = (k: string) => {
+    const r = document.querySelector<HTMLInputElement>(`[data-k="${k}"][type="radio"]:checked`);
+    if (r) return r.value;
+    const el = document.querySelector<HTMLInputElement>(`[data-k="${k}"]:not([type="radio"])`);
+    if (!el) return "";
+    return el.type === "checkbox" ? (el.checked ? "1" : "") : el.value.trim();
+  };
+
+  const render = () => {
+    [0, 1, 2].forEach((i) => {
+      const id = val(`pmid-${i}`).replace(/\D/g, "");
+      $<HTMLAnchorElement>(`[data-pm="${i}"]`).href = id ? `https://pubmed.ncbi.nlm.nih.gov/${id}/` : "https://pubmed.ncbi.nlm.nih.gov/";
+      const d = s3.designs.find((x) => x.id === val(`design-${i}`));
+      $(`[data-tool="${i}"]`).textContent = d ? `建議的評讀表：${d.tool}` : "選了研究設計，這裡會告訴你用哪一張評讀表。";
+    });
+    $("[data-out=sum]").textContent = s3.summaryPrompt;
+    const vs = [0, 1, 2, 3, 4].map((i) => val(`v-${i}`)).filter(Boolean);
+    const n = (id: string) => vs.filter((x) => x === id).length;
+    $("[data-tally]").textContent = vs.length
+      ? `核對了 ${vs.length} 句：原文有寫 ${n("yes")} 句、AI 推論 ${n("infer")} 句、原文找不到 ${n("no")} 句。`
+      : "";
+  };
+
+  fields.forEach((el) => {
+    const h = () => {
+      const k = el.dataset.k!;
+      st[k] = el instanceof HTMLInputElement && el.type === "checkbox" ? el.checked : el.value;
+      save();
+      render();
+    };
+    el.addEventListener("input", h);
+    el.addEventListener("change", h);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const o = $(`[data-copied="${b.dataset.copy}"]`);
+      try {
+        await navigator.clipboard.writeText($("[data-out=sum]").textContent || "");
+        o.textContent = "已複製";
+      } catch {
+        o.textContent = "請手動選取上面的文字複製";
+      }
+      setTimeout(() => (o.textContent = ""), 2500);
+    }),
+  );
+  $("[data-print]").addEventListener("click", () => window.print());
+  $("[data-clear]").addEventListener("click", () => {
+    if (!confirm("確定要清除這一站寫的所有內容嗎？")) return;
+    st = {};
+    save();
+    fields.forEach((el) => {
+      if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) el.checked = false;
+      else el.value = "";
+    });
+    render();
+  });
+  render();
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.4rem;
+  }
+  .ws-head h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0.2rem 0 0.4rem;
+  }
+  .lede {
+    color: var(--ink-soft);
+    max-width: 44rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .rules {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1.5rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  @media (min-width: 52rem) {
+    .rules {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .rules li {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .rules b {
+    display: block;
+    color: var(--rust-deep);
+  }
+  .sec {
+    padding: clamp(1.1rem, 3vw, 1.8rem);
+    margin-bottom: 1.2rem;
+  }
+  .sec h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+  }
+  .n {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-size: 1rem;
+    background: var(--ginkgo);
+    border: 2px solid var(--ginkgo-deep);
+  }
+  .hint {
+    color: var(--ink-soft);
+  }
+  textarea,
+  input:not([type="radio"]):not([type="checkbox"]) {
+    font: inherit;
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fffdf6;
+    color: var(--ink);
+  }
+  textarea:focus,
+  input:focus {
+    outline: 3px solid #3f6b4d55;
+    border-color: var(--moss);
+  }
+  .moments {
+    margin: 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .moments > li > label:first-child {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    color: var(--moss-deep);
+    cursor: pointer;
+  }
+  .ideas {
+    margin-top: 1rem;
+  }
+  .ideas summary {
+    cursor: pointer;
+    color: var(--rust-deep);
+  }
+  .types {
+    display: grid;
+    gap: 0.7rem;
+  }
+  @media (min-width: 46rem) {
+    .types {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .type {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .type:has(input:checked) {
+    border-color: var(--moss);
+    background: #3f6b4d12;
+  }
+  .type b,
+  .type small {
+    display: block;
+  }
+  .type small {
+    color: var(--ink-soft);
+  }
+  .prompt {
+    white-space: pre-wrap;
+    font-family: var(--sans);
+    font-size: 0.98rem;
+    background: #fffdf6;
+    border: 1.5px dashed var(--line);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin: 0.6rem 0;
+  }
+  .copied {
+    color: var(--moss-deep);
+    font-weight: 700;
+  }
+  .tip {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .grid4 {
+    display: grid;
+    gap: 0.8rem;
+  }
+  @media (min-width: 46rem) {
+    .grid4 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .cell b {
+    display: block;
+    color: var(--moss-deep);
+    margin-bottom: 0.2rem;
+  }
+  .sentence {
+    margin: 1.2rem 0 0.4rem;
+    padding: 0.8rem 1rem;
+    background: #f3cf6340;
+    border-left: 5px solid var(--ginkgo);
+    border-radius: 0 12px 12px 0;
+    font-size: 1.15rem;
+  }
+  .sentence b {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--rust-deep);
+  }
+  .old h3 {
+    font-size: 1.05rem;
+    margin-top: 0.8rem;
+  }
+  .old ol {
+    margin: 0;
+    padding-left: 1.3rem;
+  }
+  .old li {
+    color: var(--ink-soft);
+    margin-bottom: 0.3rem;
+  }
+  .x {
+    margin-left: 0.6rem;
+    font: inherit;
+    font-size: 0.8rem;
+    border: none;
+    background: none;
+    color: var(--rust);
+    cursor: pointer;
+  }
+  .empty {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .finer {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .row {
+    display: grid;
+    gap: 0.3rem 1rem;
+    align-items: center;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  @media (min-width: 52rem) {
+    .row {
+      grid-template-columns: 1.4fr auto 1.2fr;
+    }
+  }
+  .q {
+    margin: 0;
+  }
+  .q b {
+    font-family: var(--display);
+    color: var(--rust);
+    margin-right: 0.3rem;
+  }
+  .q small {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .marks {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .marks label {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+  .fill {
+    line-height: 2.4;
+  }
+  .fill input {
+    width: min(16rem, 100%) !important;
+    display: inline-block;
+    margin: 0 0.3rem;
+  }
+  .books {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .books {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .book {
+    border: 2px dashed var(--line);
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .book h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--moss-deep);
+  }
+  .book label,
+  .row2 label {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .row2 {
+    display: grid;
+    gap: 0.5rem;
+    align-items: end;
+  }
+  @media (min-width: 40rem) {
+    .row2 {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .pm {
+    font-size: 0.9rem;
+    padding-bottom: 0.5rem;
+  }
+  select {
+    font: inherit;
+    padding: 0.5rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fffdf6;
+    color: var(--ink);
+  }
+  .tool {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--rust-deep);
+  }
+  .steps {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .steps label,
+  .light label,
+  .vs label {
+    display: inline-flex !important;
+    grid-template-columns: none;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink) !important;
+    cursor: pointer;
+  }
+  .light {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
+    align-items: center;
+    font-size: 0.92rem;
+  }
+  .light span {
+    color: var(--ink-soft);
+  }
+  .light .g input { accent-color: var(--moss); }
+  .light .y input { accent-color: var(--ginkgo-deep); }
+  .light .r input { accent-color: var(--rust); }
+  .echo {
+    margin: 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .vs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    font-size: 0.92rem;
+    padding-bottom: 0.4rem;
+  }
+  .tally {
+    margin-top: 0.8rem;
+    font-weight: 700;
+    color: var(--moss-deep);
+  }
+  .hw {
+    background: #f3cf6340;
+    border-left: 4px solid var(--ginkgo);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+  }
+  @media print {
+    :global(.top),
+    :global(.foot),
+    :global(.falling),
+    .crumb,
+    .actions,
+    .ideas,
+    .x,
+    .tip {
+      display: none !important;
+    }
+    .sec {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+</style>

@@ -1,0 +1,498 @@
+---
+import "@fontsource/iansui/400.css";
+import "@fontsource/young-serif/400.css";
+import "../../../../../styles/global.css";
+import { workshop } from "../../../../../data/workshop-01";
+import { deckParts, deckSteps, deckCheck } from "../../../../../data/zotmax-deck";
+import { linkage } from "../../../../../data/zotmax-guide";
+import sizes from "../../../../../data/zotmax-img.json";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const img = (n: string) => `${base}img/zotmax/${n}.webp`;
+const dim = (n: string) => (sizes as Record<string, number[]>)[n] || [1200, 800];
+// 很寬的截圖改成上文下圖
+const wide = (n: string) => dim(n)[0] / dim(n)[1] > 1.9;
+const total = deckSteps.length;
+// 依段落排出：段落封面＋該段的每一步
+const flow = deckParts.flatMap((p) => [
+  { kind: "part" as const, p },
+  ...deckSteps.map((s, i) => ({ s, i })).filter((x) => x.s.part === p.no).map((x) => ({ kind: "step" as const, s: x.s, i: x.i })),
+]);
+const nSlides = 3 + flow.length + 1;
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>工具準備站投影｜{workshop.title}</title>
+    <meta name="theme-color" content="#f1e2bf" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <main class="deck" data-deck>
+      <section class="slide" aria-label="封面">
+        <p class="eyebrow">{workshop.title}　第 2 站和第 3 站之間</p>
+        <h1>工具準備站：<br />從下載到第一篇 AI 筆記</h1>
+        <p class="lead">Zotero、ZotMax、Obsidian、Notion，一步一步一起做。<br />每一頁都是實際的畫面，紅框和編號就是要按的地方。</p>
+        <p class="note">大約 30 分鐘。卡住了就舉手，或看網頁版的「卡住的時候」。</p>
+      </section>
+
+      <section class="slide" aria-label="四個工具">
+        <p class="eyebrow">先認識</p>
+        <h2>四個工具，各做一件事</h2>
+        <div class="tools4">
+          <div><b>Zotero</b><small>書櫃</small><p class="d">收文獻：書目、PDF、劃線</p></div>
+          <div><b>ZotMax</b><small>外掛</small><p class="d">把文獻整理成筆記，請 AI 先寫研讀筆記</p></div>
+          <div><b>Obsidian</b><small>思考的筆記本</small><p class="d">筆記是你電腦裡的檔案</p></div>
+          <div><b>Notion</b><small>文獻總表</small><p class="d">一篇一列，可以排序、篩選</p></div>
+        </div>
+        <div class="flow">
+          <span>PubMed</span><b>→</b><span>Zotero</span><b>→</b><span class="zm">ZotMax</span><b>→</b>
+          <span class="fork"><span>Obsidian</span><span>Notion</span></span>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Obsidian 和 Notion 怎麼連動">
+        <p class="eyebrow">先認識</p>
+        <h2>Obsidian 和 Notion 怎麼連動？</h2>
+        <ul class="links-list">{linkage.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
+      </section>
+
+      {
+        flow.map((x) =>
+          x.kind === "part" ? (
+            <section class="slide divider" aria-label={`第 ${x.p.no} 部分`} data-part={x.p.no}>
+              <span class="big-no">{x.p.no}</span>
+              <h1>{x.p.title}</h1>
+              <ol>
+                {deckSteps.filter((s) => s.part === x.p.no).map((s) => (
+                  <li>{s.title}</li>
+                ))}
+              </ol>
+            </section>
+          ) : (
+            <section class="slide" aria-label={x.s.title} data-part={x.s.part}>
+              {wide(x.s.img) ? (
+                <div class="stack">
+                  <div class="txt">
+                    <div>
+                      <span class="num">步驟 {x.i + 1}／{total}</span>
+                      <h2>{x.s.title}</h2>
+                    </div>
+                    <div>
+                      <ol class="do">{x.s.do.map((t) => <li>{t}</li>)}</ol>
+                      {x.s.note && <p class="note">{x.s.note}</p>}
+                      {x.s.warn && <p class="warn">{x.s.warn}</p>}
+                    </div>
+                  </div>
+                  <figure class="shot">
+                    <img src={img(x.s.img)} alt={x.s.title} width={dim(x.s.img)[0]} height={dim(x.s.img)[1]} />
+                  </figure>
+                </div>
+              ) : (
+                <div class="side">
+                  <div>
+                    <span class="num">步驟 {x.i + 1}／{total}</span>
+                    <h2>{x.s.title}</h2>
+                    <ol class="do">{x.s.do.map((t) => <li>{t}</li>)}</ol>
+                    {x.s.note && <p class="note">{x.s.note}</p>}
+                    {x.s.warn && <p class="warn">{x.s.warn}</p>}
+                  </div>
+                  <figure class="shot">
+                    <img src={img(x.s.img)} alt={x.s.title} width={dim(x.s.img)[0]} height={dim(x.s.img)[1]} />
+                  </figure>
+                </div>
+              )}
+            </section>
+          ),
+        )
+      }
+
+      <section class="slide" aria-label="檢查">
+        <p class="eyebrow">做完了嗎？</p>
+        <h2>四個打勾，就可以去第 3 站</h2>
+        <ul class="check">{deckCheck.map((t) => <li>{t}</li>)}</ul>
+        <p class="note">還沒好的，照網頁版「工具準備站」的截圖，課後自己再走一遍。</p>
+      </section>
+    </main>
+
+    <div class="parts" aria-hidden="true" data-parts>
+      {deckParts.map((p) => <span data-p={p.no}>{p.no}　{p.title}</span>)}
+    </div>
+
+    <nav class="hud" aria-label="換頁">
+      <button type="button" data-prev aria-label="上一頁">←</button>
+      <span data-count>1 / {nSlides}</span>
+      <button type="button" data-next aria-label="下一頁">→</button>
+      <button type="button" data-full aria-label="全螢幕">全螢幕</button>
+      <a href={`${base}files/workshop-01/tools-slides.pdf`} download="工具準備站.pdf">下載 PDF</a>
+      <a href={`${base}files/workshop-01/tools-slides.pptx`} download="工具準備站.pptx">下載 PPT</a>
+    </nav>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
+      const count = document.querySelector<HTMLElement>("[data-count]")!;
+      let i = 0;
+      const go = (n: number) => {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, k) => s.classList.toggle("on", k === i));
+        count.textContent = `${i + 1} / ${slides.length}`;
+        history.replaceState(null, "", `#${i + 1}`);
+        // 上方進度：目前在第幾部分
+        const cur = Number(slides[i].dataset.part || 0);
+        document.querySelectorAll<HTMLElement>("[data-p]").forEach((el) => {
+          const n = Number(el.dataset.p);
+          el.classList.toggle("now", n === cur);
+          el.classList.toggle("past", cur > 0 && n < cur);
+        });
+        (document.querySelector("[data-parts]") as HTMLElement).style.visibility = cur ? "visible" : "hidden";
+      };
+      document.addEventListener("keydown", (e) => {
+        if (["ArrowRight", "PageDown", " "].includes(e.key)) (e.preventDefault(), go(i + 1));
+        if (["ArrowLeft", "PageUp"].includes(e.key)) (e.preventDefault(), go(i - 1));
+        if (e.key === "Home") go(0);
+        if (e.key === "End") go(slides.length - 1);
+        if (e.key === "f" || e.key === "F") toggleFull();
+      });
+      const toggleFull = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+      };
+      document.querySelector("[data-prev]")!.addEventListener("click", () => go(i - 1));
+      document.querySelector("[data-next]")!.addEventListener("click", () => go(i + 1));
+      document.querySelector("[data-full]")!.addEventListener("click", toggleFull);
+      let x0 = 0;
+      addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+      addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+      });
+      go((parseInt(location.hash.slice(1)) || 1) - 1);
+      addEventListener("hashchange", () => go((parseInt(location.hash.slice(1)) || 1) - 1));
+    </script>
+
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      .slide {
+        position: fixed;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        padding: 5vh 6vw 9vh;
+        background-color: var(--kraft);
+        font-size: clamp(1rem, min(2.1vw, 3.7vh), 3rem);
+      }
+      .slide.on {
+        display: flex;
+        animation: in 0.5s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          translate: 0 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .slide.on {
+          animation: none;
+        }
+      }
+      h1 {
+        font-size: 2.5em;
+        line-height: 1.2;
+        margin-bottom: 0.4em;
+      }
+      h2 {
+        font-size: 1.75em;
+        line-height: 1.3;
+        margin: 0 0 0.5em;
+      }
+      .eyebrow {
+        font-size: 0.72em;
+      }
+      .lead {
+        color: var(--ink-soft);
+        line-height: 1.7;
+      }
+      /* 上方的四段進度 */
+      .parts {
+        position: absolute;
+        top: 2.2vh;
+        left: 6vw;
+        right: 6vw;
+        display: flex;
+        gap: 0.5vw;
+        font-size: 0.55em;
+      }
+      .parts span {
+        flex: 1;
+        padding: 0.25em 0.6em;
+        border-radius: 999px;
+        background: #fbf4e2aa;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .parts span.now {
+        background: var(--moss);
+        color: #fff;
+      }
+      .parts span.past {
+        background: #3f6b4d33;
+        color: var(--moss-deep);
+      }
+      .side {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+        gap: 3vw;
+        align-items: center;
+        min-height: 0;
+      }
+      .stack {
+        display: grid;
+        gap: 2vh;
+        min-height: 0;
+      }
+      .stack .txt {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 0 3vw;
+        align-items: start;
+      }
+      .stack h2 {
+        margin: 0;
+      }
+      .num {
+        display: inline-block;
+        font-family: var(--display);
+        color: var(--rust);
+        font-size: 0.7em;
+        margin-bottom: 0.3em;
+      }
+      .do {
+        margin: 0;
+        padding-left: 1.3em;
+        display: grid;
+        gap: 0.35em;
+        line-height: 1.45;
+      }
+      .do li::marker {
+        color: var(--rust);
+        font-family: var(--display);
+      }
+      .note,
+      .warn {
+        margin: 0.8em 0 0;
+        padding: 0.4em 0.7em;
+        border-radius: 0 10px 10px 0;
+        font-size: 0.78em;
+        line-height: 1.5;
+      }
+      .note {
+        background: #f3cf6340;
+        border-left: 4px solid var(--ginkgo);
+      }
+      .warn {
+        background: #b4552d14;
+        border-left: 4px solid var(--rust);
+      }
+      .shot {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 0;
+      }
+      .shot img {
+        display: block;
+        max-width: 100%;
+        max-height: 74vh;
+        width: auto;
+        height: auto;
+        border-radius: 10px;
+        border: 2px solid var(--line);
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .stack .shot img {
+        max-height: 56vh;
+      }
+      .divider {
+        align-items: flex-start;
+      }
+      .divider .big-no {
+        font-family: var(--display);
+        font-size: 4.2em;
+        line-height: 1;
+        margin-top: 0.4em;
+        color: var(--ginkgo-deep);
+      }
+      .divider ol {
+        margin: 0.4em 0 0;
+        padding-left: 1.3em;
+        color: var(--ink-soft);
+        columns: 2;
+        column-gap: 4vw;
+        font-size: 0.85em;
+        line-height: 1.7;
+      }
+      .tools4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.4vw;
+        margin: 0.8em 0;
+      }
+      .tools4 div {
+        background: var(--paper);
+        border-radius: 16px;
+        padding: 0.8em;
+        box-shadow: var(--shadow);
+      }
+      .tools4 b {
+        display: block;
+        font-size: 1.15em;
+      }
+      .tools4 .d {
+        margin: 0.3em 0 0;
+        font-size: 0.75em;
+        color: var(--ink-soft);
+      }
+      .tools4 small {
+        color: var(--rust);
+        font-size: 0.75em;
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4em;
+        font-size: 0.85em;
+      }
+      .flow span {
+        padding: 0.3em 0.7em;
+        border-radius: 12px;
+        background: var(--paper);
+        border: 2px solid var(--line);
+      }
+      .flow .zm {
+        border-color: var(--moss);
+      }
+      .flow b {
+        color: var(--rust);
+      }
+      .flow .fork {
+        display: inline-grid;
+        gap: 0.3em;
+        border: none;
+        background: none;
+        padding: 0;
+      }
+      .links-list {
+        margin: 0;
+        padding-left: 1.3em;
+        display: grid;
+        gap: 0.45em;
+        line-height: 1.5;
+      }
+      .check {
+        list-style: none;
+        margin: 0.4em 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5em;
+      }
+      .check li::before {
+        content: "☐ ";
+        color: var(--moss);
+      }
+      .hud {
+        position: fixed;
+        right: 2vw;
+        bottom: 2vh;
+        display: flex;
+        gap: 0.4rem;
+        align-items: center;
+        font-size: 0.9rem;
+        opacity: 0.55;
+        transition: opacity 0.2s;
+      }
+      .hud:hover {
+        opacity: 1;
+      }
+      .hud a {
+        font: inherit;
+        color: var(--ink);
+        text-decoration: none;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        border-radius: 999px;
+        padding: 0.2rem 0.7rem;
+      }
+      .hud button {
+        font: inherit;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        border-radius: 999px;
+        padding: 0.2rem 0.7rem;
+        cursor: pointer;
+      }
+      @media (max-width: 48rem) {
+        [data-full] {
+          display: none;
+        }
+        .side,
+        .tools4 {
+          grid-template-columns: 1fr !important;
+        }
+        .shot img {
+          max-height: 45vh !important;
+        }
+        .slide {
+          overflow-y: auto;
+          justify-content: flex-start;
+        }
+      }
+      /* 列印／匯出 PDF：每一頁一張 1920×1080 */
+      @media print {
+        @page {
+          size: 1920px 1080px;
+          margin: 0;
+        }
+        html,
+        body {
+          height: auto;
+          overflow: visible;
+        }
+        .hud {
+          display: none !important;
+        }
+        .slide {
+          display: flex !important;
+          position: relative;
+          inset: auto;
+          width: 1920px;
+          height: 1080px;
+          padding: 54px 115px 97px;
+          font-size: 40px;
+          animation: none !important;
+          break-after: page;
+          overflow: hidden;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .shot img {
+          max-height: 800px;
+        }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,503 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import { workshop } from "../../../../data/workshop-01";
+import { guideMeta, tools, linkage, parts, trouble } from "../../../../data/zotmax-guide";
+import sizes from "../../../../data/zotmax-img.json";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}workshop/${workshop.slug}/`;
+const img = (n: string) => `${base}img/zotmax/${n}.webp`;
+const dim = (n: string) => (sizes as Record<string, number[]>)[n] || [1200, 800];
+const allSteps = parts.flatMap((p) => p.steps.map((s) => s.id));
+---
+
+<Base title={`${guideMeta.title}｜Bob 的學習森林`} description={`${guideMeta.sub}。每一步都有實際操作的截圖。`} current="new">
+  <div class="wrap guide" data-guide>
+    <p class="crumb"><a href={root}>← 回工作坊</a></p>
+
+    <header class="g-head">
+      <p class="eyebrow">第 2 站和第 3 站之間　工具準備站</p>
+      <h1>{guideMeta.title}</h1>
+      <p class="lede">{guideMeta.sub}。每一步都附上實際操作的截圖，紅框和編號就是要按的地方。</p>
+      <div class="bar">
+        <div class="os" role="radiogroup" aria-label="你的電腦">
+          <span>你的電腦：</span>
+          <label><input type="radio" name="os" value="win" checked />Windows</label>
+          <label><input type="radio" name="os" value="mac" />Mac</label>
+        </div>
+        <p class="progress" aria-live="polite"><b data-done>0</b>／{allSteps.length} 步完成</p>
+      </div>
+      <p class="ver">{guideMeta.version}。之後版本的畫面可能略有不同。</p>
+      <p class="deck-links">
+        <a class="btn btn-primary" href={`${root}tools/slides/`} target="_blank" rel="noopener">開投影頁（帶著大家一步一步做）↗</a>
+        <a class="btn btn-quiet" href={`${base}files/workshop-01/tools-slides.pdf`} download="工具準備站.pdf">下載 PDF</a>
+        <a class="btn btn-quiet" href={`${base}files/workshop-01/tools-slides.pptx`} download="工具準備站.pptx">下載 PPT</a>
+      </p>
+    </header>
+
+    <section class="card intro">
+      <h2>先認識四個工具</h2>
+      <ul class="tools">
+        {
+          tools.map((t) => (
+            <li>
+              <b>{t.name}</b>
+              <span class="role">{t.role}</span>
+              <p>{t.what}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <figure class="flow" aria-label="資料怎麼流：PubMed 的文獻收進 Zotero，ZotMax 同時寫到 Obsidian 和 Notion">
+        <span class="node">PubMed／期刊網站</span>
+        <span class="arr">→</span>
+        <span class="node main">Zotero<small>書櫃</small></span>
+        <span class="arr">→</span>
+        <span class="node zm">ZotMax<small>外掛</small></span>
+        <span class="arr">→</span>
+        <span class="fork">
+          <span class="node">Obsidian<small>思考的筆記本</small></span>
+          <span class="node">Notion<small>文獻總表</small></span>
+        </span>
+      </figure>
+      <h3>Obsidian 和 Notion 怎麼連動？</h3>
+      <ul class="link">{linkage.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <nav class="toc card" aria-label="目錄">
+      <b>目錄</b>
+      <ol>
+        {
+          parts.map((p) => (
+            <li>
+              <a href={`#${p.id}`}>{p.title}</a>
+            </li>
+          ))
+        }
+        <li><a href="#trouble">卡住的時候</a></li>
+      </ol>
+    </nav>
+
+    {
+      parts.map((p) => (
+        <section class="part" id={p.id}>
+          <h2>
+            <span class="pn">{p.no}</span>
+            {p.title}
+          </h2>
+          <p class="plede">{p.lede}</p>
+          {p.steps.map((s) => (
+            <article class="card step" id={`step-${s.id}`}>
+              <div class="sh">
+                <h3>{s.title}</h3>
+                <label class="done">
+                  <input type="checkbox" data-step={s.id} />
+                  做完了
+                </label>
+              </div>
+              <p class="why">{s.why}</p>
+              <ol class="items">
+                {s.items.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ol>
+              {s.warn && <p class="warn">{s.warn}</p>}
+              {s.tip && <p class="tip">{s.tip}</p>}
+              <div class="shots">
+                {s.shots.map((sh) => (
+                  <figure class={`shot ${sh.os ? "os-" + sh.os : ""}`} style={`max-width:${Math.min(52, Math.max(24, dim(sh.img)[0] / 16))}rem`}>
+                    <a href={img(sh.img)} target="_blank" rel="noopener" aria-label="開大圖">
+                      <img src={img(sh.img)} alt={sh.alt} width={dim(sh.img)[0]} height={dim(sh.img)[1]} loading="lazy" decoding="async" />
+                    </a>
+                    {sh.caption && <figcaption>{sh.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+              {s.links && (
+                <p class="links">
+                  {s.links.map((l) => (
+                    <a class="btn btn-quiet" href={l.href} target="_blank" rel="noopener">
+                      {l.label} ↗
+                    </a>
+                  ))}
+                </p>
+              )}
+            </article>
+          ))}
+        </section>
+      ))
+    }
+
+    <section class="part" id="trouble">
+      <h2><span class="pn">?</span>卡住的時候</h2>
+      <div class="card faq">
+        {
+          trouble.map((t) => (
+            <details>
+              <summary>{t.q}</summary>
+              <p>{t.a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="next">
+        都裝好了？<a href={`${root}3/`}>前往第 3 站：讀文獻，筆記長在 Obsidian →</a>
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const KEY = "forest-ws01-tools";
+  let st: { os?: string; done?: string[] } = {};
+  try {
+    st = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+  } catch {
+    st = {};
+  }
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(st));
+    } catch {}
+  };
+  const root = document.querySelector<HTMLElement>("[data-guide]")!;
+  // 電腦：先用瀏覽器猜，使用者選過就記住
+  const guess = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "mac" : "win";
+  const setOs = (os: string) => {
+    root.dataset.os = os;
+    document.querySelectorAll<HTMLInputElement>('input[name="os"]').forEach((r) => (r.checked = r.value === os));
+  };
+  setOs(st.os || guess);
+  document.querySelectorAll<HTMLInputElement>('input[name="os"]').forEach((r) =>
+    r.addEventListener("change", () => {
+      st.os = r.value;
+      save();
+      setOs(r.value);
+    }),
+  );
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>("[data-step]"));
+  const done = new Set(st.done || []);
+  const sync = () => {
+    boxes.forEach((b) => b.closest(".step")!.classList.toggle("is-done", b.checked));
+    document.querySelector("[data-done]")!.textContent = String(boxes.filter((b) => b.checked).length);
+  };
+  boxes.forEach((b) => {
+    b.checked = done.has(b.dataset.step!);
+    b.addEventListener("change", () => {
+      st.done = boxes.filter((x) => x.checked).map((x) => x.dataset.step!);
+      save();
+      sync();
+    });
+  });
+  sync();
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.4rem;
+  }
+  .g-head h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    margin: 0.2rem 0 0.4rem;
+  }
+  .lede {
+    color: var(--ink-soft);
+    max-width: 46rem;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    align-items: center;
+    margin: 0.8rem 0 0.3rem;
+  }
+  .os {
+    display: flex;
+    gap: 0.4rem 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .os label {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    padding: 0.25rem 0.8rem;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .os label:has(input:checked) {
+    border-color: var(--moss);
+    background: #3f6b4d14;
+  }
+  .os input {
+    accent-color: var(--moss);
+  }
+  .progress {
+    margin: 0;
+    color: var(--moss-deep);
+  }
+  .progress b {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    color: var(--rust);
+  }
+  .deck-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.6rem 0 1rem;
+  }
+  .ver {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .card {
+    padding: clamp(1.1rem, 3vw, 1.8rem);
+    margin-bottom: 1.2rem;
+  }
+  .intro h2,
+  .intro h3 {
+    font-size: 1.3rem;
+  }
+  .intro h3 {
+    margin-top: 1.2rem;
+  }
+  .tools {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+  @media (min-width: 52rem) {
+    .tools {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .tools li {
+    border: 2px dashed var(--line);
+    border-radius: 14px;
+    padding: 0.7rem 0.9rem;
+  }
+  .tools b {
+    font-size: 1.15rem;
+  }
+  .role {
+    display: block;
+    color: var(--rust);
+    font-size: 0.9rem;
+  }
+  .tools p {
+    margin: 0.3rem 0 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .flow {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .node {
+    display: inline-grid;
+    text-align: center;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    background: var(--kraft);
+    border: 2px solid var(--line);
+    line-height: 1.3;
+  }
+  .node small {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .node.main {
+    border-color: var(--rust);
+  }
+  .node.zm {
+    border-color: var(--moss);
+    background: #3f6b4d14;
+  }
+  .arr {
+    color: var(--rust);
+    font-weight: 700;
+  }
+  .fork {
+    display: inline-grid;
+    gap: 0.4rem;
+  }
+  .link {
+    margin: 0;
+    padding-left: 1.3rem;
+  }
+  .link li {
+    margin-bottom: 0.3rem;
+  }
+  .toc b {
+    margin-right: 0.8rem;
+  }
+  .toc ol {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .part {
+    margin-top: 2rem;
+    scroll-margin-top: 4rem;
+  }
+  .part > h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+  }
+  .pn {
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    background: var(--ginkgo);
+    border: 2px solid var(--ginkgo-deep);
+  }
+  .plede {
+    color: var(--ink-soft);
+  }
+  .step {
+    scroll-margin-top: 4rem;
+  }
+  .sh {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+  }
+  .sh h3 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+  .done {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-weight: 700;
+    color: var(--moss-deep);
+    cursor: pointer;
+  }
+  .done input {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--moss);
+  }
+  .step.is-done {
+    background: #f6ecd0;
+  }
+  .why {
+    color: var(--rust-deep);
+    margin: 0.4rem 0 0.6rem;
+  }
+  .items {
+    margin: 0 0 0.8rem;
+    padding-left: 1.3rem;
+  }
+  .items li {
+    margin-bottom: 0.3rem;
+  }
+  .warn,
+  .tip {
+    padding: 0.5rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .warn {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+  }
+  .tip {
+    background: #f3cf6340;
+    border-left: 4px solid var(--ginkgo);
+  }
+  .shots {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.8rem;
+  }
+  /* 截圖一張一列，標註的字才看得清楚；窄圖不要撐滿 */
+  .shot {
+    max-width: 52rem;
+  }
+  .shot {
+    margin: 0;
+  }
+  .shot a {
+    display: block;
+    cursor: zoom-in;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+  }
+  .shot figcaption {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
+  }
+  [data-os="win"] .os-mac,
+  [data-os="mac"] .os-win {
+    display: none;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.8rem 0 0;
+  }
+  .links .btn {
+    font-size: 0.92rem;
+    padding: 0.35rem 0.9rem;
+  }
+  .faq details {
+    border-bottom: 1px dashed var(--line);
+    padding: 0.5rem 0;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .faq p {
+    margin: 0.4rem 0 0;
+    color: var(--ink-soft);
+  }
+  .next {
+    font-size: 1.1rem;
+    margin-top: 1rem;
+  }
+  @media print {
+    .crumb,
+    .bar,
+    .toc,
+    .done,
+    .links {
+      display: none !important;
+    }
+    .card {
+      box-shadow: none;
+      break-inside: avoid-page;
+    }
+    .os-mac {
+      display: none;
+    }
+  }
+</style>
