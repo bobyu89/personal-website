@@ -14,7 +14,7 @@ const rows = Array.from({ length: 9 }, (_, i) => i);
     <header class="ws-head">
       <p class="eyebrow">第 4 站　學習單</p>
       <h1>整理證據：畫一張航海圖</h1>
-      <p class="lede">一篇文獻是一條魚，文獻矩陣才是航海圖。把九條魚放上同一張圖，找出洋流：結果為什麼不一樣。這裡打的字只存在這台電腦的瀏覽器。</p>
+      <p class="lede">一篇文獻是一條魚，文獻矩陣才是航海圖。把九條魚放上同一張圖，找出分岔：結果為什麼不一樣。這裡打的字只存在這台電腦的瀏覽器。</p>
       <p class="actions">
         <button type="button" class="btn btn-primary" data-print>存成 PDF／列印</button>
         <button type="button" class="btn btn-quiet" data-clear>全部清除</button>
@@ -70,7 +70,7 @@ const rows = Array.from({ length: 9 }, (_, i) => i);
     </section>
 
     <section class="card sec">
-      <h2><span class="n">2</span>找洋流：結果為什麼不一樣？</h2>
+      <h2><span class="n">2</span>找分岔：結果為什麼不一樣？</h2>
       <p class="hint">提示詞裡已經放好你的矩陣。貼到 Claude 或 ChatGPT。AI 的每一個推測，都要對得上矩陣的某一欄；它提到矩陣以外的研究，就是游出地圖了。</p>
       <pre class="prompt" data-out="cur"></pre>
       <p class="actions">
@@ -79,7 +79,7 @@ const rows = Array.from({ length: 9 }, (_, i) => i);
         <a class="btn btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT ↗</a>
         <span class="copied" data-copied="cur" aria-live="polite"></span>
       </p>
-      <label class="wide">AI 找到的洋流裡，我同意的是<textarea rows="2" data-k="agree"></textarea></label>
+      <label class="wide">AI 找到的分岔裡，我同意的是<textarea rows="2" data-k="agree"></textarea></label>
       <label class="wide">我不同意、或它游出地圖的是<textarea rows="2" data-k="disagree"></textarea></label>
     </section>
 
@@ -204,7 +204,7 @@ const rows = Array.from({ length: 9 }, (_, i) => i);
     const dirs = rs.map((r) => v(`m-${r}-dir`)).filter(Boolean);
     const n = (id: string) => dirs.filter((d) => d === id).length;
     $("[data-tally]").textContent = rs.length
-      ? `航海圖上有 ${rs.length} 條魚。方向：有效 ${n("up")}、無差異 ${n("eq")}、有害 ${n("down")}、不一致 ${n("mix")}${n("up") && n("eq") ? "。有效和無差異同時出現，這裡就有洋流。" : "。"}`
+      ? `航海圖上有 ${rs.length} 條魚。方向：有效 ${n("up")}、無差異 ${n("eq")}、有害 ${n("down")}、不一致 ${n("mix")}${n("up") && n("eq") ? "。有效和無差異同時出現，這裡魚群分岔了。" : "。"}`
       : "";
     $("[data-out=cur]").textContent = s4.currentPrompt.replace("{matrix}", matrixMd() || "（先在第 1 步填好矩陣）");
 
