@@ -63,7 +63,7 @@ export const stations = [
   { no: 1, title: "把臨床疑問寫成 PICO", output: "一句 PICO 問題，加上刪掉的版本", ready: true },
   { no: 2, title: "找文獻：檢索式自己跑", output: "一張可以重跑的檢索紀錄表", ready: true },
   { no: 3, title: "讀文獻：筆記長在 Obsidian", output: "三篇有評讀、能回到原文的筆記", ready: true },
-  { no: 4, title: "整理證據", output: "一張文獻矩陣", ready: false },
+  { no: 4, title: "整理證據", output: "一張文獻矩陣", ready: true },
   { no: 5, title: "寫作：AI 改語氣，不改主張", output: "一段 APA 7 檢查過的文獻探討", ready: false },
   { no: 6, title: "研究計畫書與補助提案", output: "一份自審紀錄＋AI 使用聲明", ready: false },
 ];
@@ -187,4 +187,60 @@ export const s3 = {
     { label: "CASP 評讀工具", href: "https://casp-uk.net/casp-tools-checklists/" },
   ],
   homework: "今晚的小作業：從第 2 站的檢索結果再挑 6 篇摘要，加進 Zotero（20 分鐘內做得完）。明天第 4 站要用它們做文獻矩陣。",
+};
+
+/* ── 第 4 站（海洋主題：畫一張航海圖） ─────────────────────── */
+
+export const s4 = {
+  // 文獻矩陣的欄位（Garrard 的 Matrix Method）
+  cols: [
+    { k: "who", label: "作者（年）", w: 9 },
+    { k: "design", label: "研究設計", w: 8 },
+    { k: "n", label: "樣本數", w: 5 },
+    { k: "setting", label: "場域／國家", w: 9 },
+    { k: "i", label: "介入／暴露", w: 11 },
+    { k: "c", label: "比較", w: 8 },
+    { k: "o", label: "結果指標", w: 10 },
+    { k: "find", label: "主要發現（含數字）", w: 16 },
+    { k: "dir", label: "方向", w: 6 },
+    { k: "light", label: "評讀", w: 6 },
+  ],
+  dirs: [
+    { id: "up", label: "有效" },
+    { id: "eq", label: "無差異" },
+    { id: "down", label: "有害" },
+    { id: "mix", label: "不一致" },
+  ],
+  lights: [
+    { id: "g", label: "可以用" },
+    { id: "y", label: "小心用" },
+    { id: "r", label: "先不用" },
+  ],
+  currentPrompt: `下面是我整理的文獻矩陣（每一列是一篇研究）：
+
+{matrix}
+
+請幫我：
+1. 找出結果互相矛盾的研究（例如有的有效、有的無差異），列出是哪幾篇。
+2. 對每一組矛盾，列出「可能的原因」，只能從矩陣裡看得到的差異推測（研究設計、對象、場域、介入強度、結果指標、追蹤時間）。
+3. 每一個推測都標明「矩陣裡的哪一欄支持這個推測」。
+
+規則：不要加入矩陣以外的研究或數據；不要下結論說哪一篇是對的。`,
+  prisma: [
+    { k: "id", label: "資料庫找到的紀錄" },
+    { k: "dup", label: "篩選前移除（重複等）" },
+    { k: "ex1", label: "看標題摘要後排除" },
+    { k: "nr", label: "找不到全文" },
+    { k: "ex2", label: "讀全文後排除" },
+  ],
+  synth: [
+    { k: "say", label: "目前的證據大致說" },
+    { k: "split", label: "不一致的地方是" },
+    { k: "why", label: "我認為可能的原因是" },
+    { k: "gap", label: "還沒有被回答的是" },
+  ],
+  links: [
+    { label: "工具準備站", href: "../tools/" },
+    { label: "PRISMA 2020 流程圖（官方）", href: "https://www.prisma-statement.org/prisma-2020-flow-diagram" },
+  ],
 };

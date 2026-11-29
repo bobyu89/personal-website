@@ -1,0 +1,650 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import { workshop, s4 } from "../../../../data/workshop-01";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}workshop/${workshop.slug}/`;
+const rows = Array.from({ length: 9 }, (_, i) => i);
+---
+
+<Base title={`第 4 站學習單｜${workshop.title}｜Bob 的學習森林`} description="第 4 站：整理證據。文獻矩陣、找出結果不一致的地方、PRISMA 2020 流程圖。內容只存在你自己的瀏覽器。" current="new">
+  <div class="wrap ws" data-ws>
+    <p class="crumb"><a href={root}>← 回工作坊</a></p>
+
+    <header class="ws-head">
+      <p class="eyebrow">第 4 站　學習單</p>
+      <h1>整理證據：畫一張航海圖</h1>
+      <p class="lede">一篇文獻是一條魚，文獻矩陣才是航海圖。把九條魚放上同一張圖，找出分岔：結果為什麼不一樣。這裡打的字只存在這台電腦的瀏覽器。</p>
+      <p class="actions">
+        <button type="button" class="btn btn-primary" data-print>存成 PDF／列印</button>
+        <button type="button" class="btn btn-quiet" data-clear>全部清除</button>
+        {s4.links.map((l) => <a class="btn btn-quiet" href={l.href.startsWith("http") ? l.href : `${root}tools/`} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener">{l.label}{l.href.startsWith("http") ? " ↗" : ""}</a>)}
+      </p>
+    </header>
+
+    <section class="card sec">
+      <h2><span class="n">1</span>文獻矩陣：一列一篇，一欄一個問題</h2>
+      <p class="hint" data-from-s3>第 3 站在同一台電腦上填過的 3 篇會自動帶進來。昨晚加的 6 篇填在下面。一格一句話就好。</p>
+      <div class="tbl">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th class="no">#</th>
+              {s4.cols.map((c) => <th style={`min-width:${c.w}rem`}>{c.label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr>
+                  <th class="no">{r + 1}</th>
+                  {s4.cols.map((c) => (
+                    <td>
+                      {c.k === "dir" ? (
+                        <select data-k={`m-${r}-${c.k}`} aria-label={`第 ${r + 1} 篇 ${c.label}`}>
+                          <option value="" />
+                          {s4.dirs.map((d) => <option value={d.id}>{d.label}</option>)}
+                        </select>
+                      ) : c.k === "light" ? (
+                        <select data-k={`m-${r}-${c.k}`} aria-label={`第 ${r + 1} 篇 ${c.label}`}>
+                          <option value="" />
+                          {s4.lights.map((d) => <option value={d.id}>{d.label}</option>)}
+                        </select>
+                      ) : (
+                        <textarea rows="2" data-k={`m-${r}-${c.k}`} aria-label={`第 ${r + 1} 篇 ${c.label}`} />
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="tally" data-tally></p>
+      <p class="actions">
+        <button type="button" class="btn btn-quiet" data-copy="md">複製矩陣（貼到 Obsidian 或 AI）</button>
+        <span class="copied" data-copied="md" aria-live="polite"></span>
+      </p>
+      <p class="tip">Obsidian 裡 ZotMax 建好的「90 系統 › Zotero 文獻庫.base」也是一張總表：研究設計、樣本數、證據等級都是欄位，可以排序。數字還是要對回原文。</p>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">2</span>找分岔：結果為什麼不一樣？</h2>
+      <p class="hint">提示詞裡已經放好你的矩陣。貼到 Claude 或 ChatGPT。AI 的每一個推測，都要對得上矩陣的某一欄；它提到矩陣以外的研究，就是游出地圖了。</p>
+      <pre class="prompt" data-out="cur"></pre>
+      <p class="actions">
+        <button type="button" class="btn btn-primary" data-copy="cur">複製提示詞</button>
+        <a class="btn btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">開 Claude ↗</a>
+        <a class="btn btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT ↗</a>
+        <span class="copied" data-copied="cur" aria-live="polite"></span>
+      </p>
+      <label class="wide">AI 找到的分岔裡，我同意的是<textarea rows="2" data-k="agree"></textarea></label>
+      <label class="wide">我不同意、或它游出地圖的是<textarea rows="2" data-k="disagree"></textarea></label>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">3</span>用四句話說你的海</h2>
+      <p class="hint">兩人一組互相說。對方只問一個問題：「這句話，矩陣裡哪一格支持？」</p>
+      <div class="synth">
+        {
+          s4.synth.map((x) => (
+            <label>
+              {x.label}
+              <textarea rows="2" data-k={`s-${x.k}`} />
+            </label>
+          ))
+        }
+      </div>
+      <p class="hint">第四句「還沒有被回答的是」，就是你的研究可以站的位置。下一站寫作會用到這四句話。</p>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">4</span>（做系統性回顧的人）漁網一層一層：PRISMA 2020</h2>
+      <p class="hint">填每一層的篇數，流程圖會自動算出剩下幾篇。這是簡化版，正式論文請用官方的流程圖範本，並寫出排除原因。</p>
+      <div class="pin">
+        {
+          s4.prisma.map((p) => (
+            <label>
+              {p.label}
+              <input data-k={`p-${p.k}`} inputmode="numeric" />
+            </label>
+          ))
+        }
+        <label class="wide">讀全文後排除的原因（例如：不是 RCT 12 篇、對象不符 5 篇）<input data-k="p-why" /></label>
+      </div>
+      <div class="pflow" aria-live="polite">
+        <div class="pb"><small>辨識</small>資料庫找到 <b data-pf="id">—</b> 篇</div>
+        <div class="pside">移除重複等 <b data-pf="dup">—</b></div>
+        <div class="pb"><small>篩選</small>看標題摘要 <b data-pf="scr">—</b> 篇</div>
+        <div class="pside">排除 <b data-pf="ex1">—</b></div>
+        <div class="pb">找全文 <b data-pf="sought">—</b> 篇</div>
+        <div class="pside">找不到全文 <b data-pf="nr">—</b></div>
+        <div class="pb">讀全文評估 <b data-pf="ass">—</b> 篇</div>
+        <div class="pside">排除 <b data-pf="ex2">—</b><span data-pf="why"></span></div>
+        <div class="pb inc"><small>納入</small>最後納入 <b data-pf="inc">—</b> 篇</div>
+      </div>
+      <p class="warn" data-pwarn hidden>篇數算出來是負的，請檢查哪一層填錯了。</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { s4 } from "../../../../data/workshop-01";
+  const KEY = "forest-ws01-s4";
+  let st: Record<string, any> = {};
+  try {
+    st = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+  } catch {
+    st = {};
+  }
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(st));
+    } catch {}
+  };
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const fields = Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("[data-k]"));
+
+  // 第 3 站的 3 篇：標題、研究設計、評讀燈號帶進來
+  const designLabel: Record<string, string> = {
+    rct: "RCT",
+    quasi: "類實驗",
+    cohort: "世代研究",
+    cc: "病例對照",
+    cross: "橫斷性",
+    qual: "質性",
+    sr: "系統性回顧",
+    other: "其他",
+  };
+  try {
+    const s3 = JSON.parse(localStorage.getItem("forest-ws01-s3") || "{}");
+    let got = 0;
+    [0, 1, 2].forEach((i) => {
+      const t = s3[`title-${i}`] || (s3[`pmid-${i}`] ? `PMID ${s3[`pmid-${i}`]}` : "");
+      if (!t) return;
+      if (!st[`m-${i}-who`]) st[`m-${i}-who`] = t;
+      if (!st[`m-${i}-design`] && s3[`design-${i}`]) st[`m-${i}-design`] = designLabel[s3[`design-${i}`]] || "";
+      if (!st[`m-${i}-light`] && s3[`light-${i}`]) st[`m-${i}-light`] = s3[`light-${i}`];
+      got++;
+    });
+    if (got) $("[data-from-s3]").textContent = `已經從第 3 站帶入 ${got} 篇（標題、研究設計、評讀燈號）。作者（年）改成「Shorr（2012）」這種寫法比較好讀。昨晚加的填在下面。`;
+  } catch {}
+
+  fields.forEach((el) => {
+    const k = el.dataset.k!;
+    if (typeof st[k] === "string") el.value = st[k];
+  });
+  const v = (k: string) => {
+    const el = document.querySelector<HTMLInputElement>(`[data-k="${k}"]`);
+    return el ? el.value.trim() : "";
+  };
+  const label = (list: { id: string; label: string }[], id: string) => list.find((x) => x.id === id)?.label || "";
+  const cell = (r: number, k: string) => {
+    const x = v(`m-${r}-${k}`);
+    if (k === "dir") return label(s4.dirs, x);
+    if (k === "light") return label(s4.lights, x);
+    return x.replace(/\n+/g, " ").replace(/\|/g, "／");
+  };
+  const filled = () => [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((r) => s4.cols.some((c) => v(`m-${r}-${c.k}`)));
+  const matrixMd = () => {
+    const rs = filled();
+    if (!rs.length) return "";
+    const head = `| ${s4.cols.map((c) => c.label).join(" | ")} |`;
+    const sep = `| ${s4.cols.map(() => "---").join(" | ")} |`;
+    return [head, sep, ...rs.map((r) => `| ${s4.cols.map((c) => cell(r, c.k) || " ").join(" | ")} |`)].join("\n");
+  };
+  const num = (k: string) => {
+    const x = v(k).replace(/[^\d]/g, "");
+    return x === "" ? null : Number(x);
+  };
+
+  const render = () => {
+    const rs = filled();
+    const dirs = rs.map((r) => v(`m-${r}-dir`)).filter(Boolean);
+    const n = (id: string) => dirs.filter((d) => d === id).length;
+    $("[data-tally]").textContent = rs.length
+      ? `航海圖上有 ${rs.length} 條魚。方向：有效 ${n("up")}、無差異 ${n("eq")}、有害 ${n("down")}、不一致 ${n("mix")}${n("up") && n("eq") ? "。有效和無差異同時出現，這裡魚群分岔了。" : "。"}`
+      : "";
+    $("[data-out=cur]").textContent = s4.currentPrompt.replace("{matrix}", matrixMd() || "（先在第 1 步填好矩陣）");
+
+    const id = num("p-id"), dup = num("p-dup"), ex1 = num("p-ex1"), nr = num("p-nr"), ex2 = num("p-ex2");
+    const scr = id !== null ? id - (dup || 0) : null;
+    const sought = scr !== null ? scr - (ex1 || 0) : null;
+    const ass = sought !== null ? sought - (nr || 0) : null;
+    const inc = ass !== null ? ass - (ex2 || 0) : null;
+    const show: Record<string, number | null> = { id, dup, ex1, nr, ex2, scr, sought, ass, inc };
+    Object.entries(show).forEach(([k, x]) => ($(`[data-pf="${k}"]`).textContent = x === null ? "—" : String(x)));
+    $("[data-pf=why]").textContent = v("p-why") ? `（${v("p-why")}）` : "";
+    ($("[data-pwarn]") as HTMLElement).hidden = ![scr, sought, ass, inc].some((x) => x !== null && x < 0);
+  };
+
+  fields.forEach((el) => {
+    const h = () => {
+      st[el.dataset.k!] = el.value;
+      save();
+      render();
+    };
+    el.addEventListener("input", h);
+    el.addEventListener("change", h);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const which = b.dataset.copy!;
+      const text = which === "md" ? matrixMd() : $("[data-out=cur]").textContent || "";
+      const o = $(`[data-copied="${which}"]`);
+      try {
+        await navigator.clipboard.writeText(text);
+        o.textContent = text ? "已複製" : "矩陣還是空的";
+      } catch {
+        o.textContent = "請手動選取文字複製";
+      }
+      setTimeout(() => (o.textContent = ""), 2500);
+    }),
+  );
+  $("[data-print]").addEventListener("click", () => window.print());
+  $("[data-clear]").addEventListener("click", () => {
+    if (!confirm("確定要清除這一站寫的所有內容嗎？")) return;
+    st = {};
+    save();
+    fields.forEach((el) => (el.value = ""));
+    render();
+  });
+  render();
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.4rem;
+  }
+  .ws-head h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0.2rem 0 0.4rem;
+  }
+  .lede {
+    color: var(--ink-soft);
+    max-width: 44rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .rules {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1.5rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  @media (min-width: 52rem) {
+    .rules {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .rules li {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .rules b {
+    display: block;
+    color: var(--rust-deep);
+  }
+  .sec {
+    padding: clamp(1.1rem, 3vw, 1.8rem);
+    margin-bottom: 1.2rem;
+  }
+  .sec h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+  }
+  .n {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-size: 1rem;
+    background: var(--ginkgo);
+    border: 2px solid var(--ginkgo-deep);
+  }
+  .hint {
+    color: var(--ink-soft);
+  }
+  textarea,
+  input:not([type="radio"]):not([type="checkbox"]) {
+    font: inherit;
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fffdf6;
+    color: var(--ink);
+  }
+  textarea:focus,
+  input:focus {
+    outline: 3px solid #3f6b4d55;
+    border-color: var(--moss);
+  }
+  .moments {
+    margin: 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .moments > li > label:first-child {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    color: var(--moss-deep);
+    cursor: pointer;
+  }
+  .ideas {
+    margin-top: 1rem;
+  }
+  .ideas summary {
+    cursor: pointer;
+    color: var(--rust-deep);
+  }
+  .types {
+    display: grid;
+    gap: 0.7rem;
+  }
+  @media (min-width: 46rem) {
+    .types {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .type {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .type:has(input:checked) {
+    border-color: var(--moss);
+    background: #3f6b4d12;
+  }
+  .type b,
+  .type small {
+    display: block;
+  }
+  .type small {
+    color: var(--ink-soft);
+  }
+  .prompt {
+    white-space: pre-wrap;
+    font-family: var(--sans);
+    font-size: 0.98rem;
+    background: #fffdf6;
+    border: 1.5px dashed var(--line);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin: 0.6rem 0;
+  }
+  .copied {
+    color: var(--moss-deep);
+    font-weight: 700;
+  }
+  .tip {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .grid4 {
+    display: grid;
+    gap: 0.8rem;
+  }
+  @media (min-width: 46rem) {
+    .grid4 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .cell b {
+    display: block;
+    color: var(--moss-deep);
+    margin-bottom: 0.2rem;
+  }
+  .sentence {
+    margin: 1.2rem 0 0.4rem;
+    padding: 0.8rem 1rem;
+    background: #f3cf6340;
+    border-left: 5px solid var(--ginkgo);
+    border-radius: 0 12px 12px 0;
+    font-size: 1.15rem;
+  }
+  .sentence b {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--rust-deep);
+  }
+  .old h3 {
+    font-size: 1.05rem;
+    margin-top: 0.8rem;
+  }
+  .old ol {
+    margin: 0;
+    padding-left: 1.3rem;
+  }
+  .old li {
+    color: var(--ink-soft);
+    margin-bottom: 0.3rem;
+  }
+  .x {
+    margin-left: 0.6rem;
+    font: inherit;
+    font-size: 0.8rem;
+    border: none;
+    background: none;
+    color: var(--rust);
+    cursor: pointer;
+  }
+  .empty {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .finer {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .row {
+    display: grid;
+    gap: 0.3rem 1rem;
+    align-items: center;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  @media (min-width: 52rem) {
+    .row {
+      grid-template-columns: 1.4fr auto 1.2fr;
+    }
+  }
+  .q {
+    margin: 0;
+  }
+  .q b {
+    font-family: var(--display);
+    color: var(--rust);
+    margin-right: 0.3rem;
+  }
+  .q small {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .marks {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .marks label {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+  .fill {
+    line-height: 2.4;
+  }
+  .fill input {
+    width: min(16rem, 100%) !important;
+    display: inline-block;
+    margin: 0 0.3rem;
+  }
+  .tbl {
+    overflow-x: auto;
+    margin: 0.6rem 0;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+  }
+  .matrix {
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .matrix th,
+  .matrix td {
+    border-bottom: 1px dashed var(--line);
+    border-right: 1px dashed var(--line);
+    padding: 0.25rem;
+    vertical-align: top;
+    text-align: left;
+  }
+  .matrix thead th {
+    background: #1f6f7a18;
+    color: var(--moss-deep);
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 0.4rem 0.5rem;
+  }
+  .matrix .no {
+    width: 2rem;
+    text-align: center;
+    color: var(--rust);
+    font-family: var(--display);
+  }
+  .matrix textarea,
+  .matrix select {
+    width: 100%;
+    font-size: 0.88rem;
+    padding: 0.3rem 0.4rem !important;
+    resize: vertical;
+  }
+  select {
+    font: inherit;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: #fffdf6;
+    color: var(--ink);
+  }
+  .tally {
+    font-weight: 700;
+    color: var(--moss-deep);
+  }
+  .wide {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .synth {
+    display: grid;
+    gap: 0.7rem;
+  }
+  @media (min-width: 52rem) {
+    .synth {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .synth label,
+  .pin label {
+    display: grid;
+    gap: 0.2rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .pin {
+    display: grid;
+    gap: 0.6rem;
+  }
+  @media (min-width: 52rem) {
+    .pin {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .pin .wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .pflow {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+  .pb,
+  .pside {
+    padding: 0.5rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+  .pb {
+    border: 2px solid var(--moss);
+    background: #fffdf6;
+  }
+  .pb small {
+    display: block;
+    color: var(--rust);
+    font-size: 0.78rem;
+  }
+  .pb.inc {
+    background: #3f6b4d18;
+  }
+  .pside {
+    border: 1.5px dashed var(--line);
+    color: var(--ink-soft);
+    align-self: center;
+  }
+  .pflow b {
+    font-family: var(--display);
+    color: var(--ink);
+  }
+  .warn {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+  }
+  @media print {
+    :global(.top),
+    :global(.foot),
+    :global(.falling),
+    .crumb,
+    .actions,
+    .ideas,
+    .x,
+    .tip {
+      display: none !important;
+    }
+    .sec {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+</style>

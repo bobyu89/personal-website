@@ -1,0 +1,767 @@
+---
+import fs from "node:fs";
+import "@fontsource/iansui/400.css";
+import "@fontsource/young-serif/400.css";
+import "../../../../../styles/global.css";
+import { workshop, s4 } from "../../../../../data/workshop-01";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+// 插圖放在 public/img/forest/s4/，還沒放進來的頁面就只顯示文字
+const art = (n: string) => (fs.existsSync(`public/img/forest/s4/s4-${n}.webp`) ? `${base}img/forest/s4/s4-${n}.webp` : "");
+const pics = {
+  cover: art("01-boat"),
+  chart: art("02-chart"),
+  draw: art("03-draw"),
+  current: art("04-current"),
+  fish: art("05-fish"),
+  net: art("06-net"),
+  tell: art("07-tell"),
+  harbor: art("08-harbor"),
+};
+const flies = Array.from({ length: 36 }, (_, i) => ({
+  x: (i * 41.3) % 100,
+  y: 40 + ((i * 57.7) % 60),
+  r: 5 + ((i * 13) % 5) * 3,
+  d: -((i * 1.7) % 9),
+}));
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第 4 站投影｜{workshop.title}</title>
+    <meta name="theme-color" content="#0f3644" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body class="space">
+    <div class="sky" aria-hidden="true">
+      {flies.map((s) => <i style={`left:${s.x}%;top:${s.y}%;width:${s.r}px;height:${s.r}px;animation-delay:${s.d}s`} />)}
+    </div>
+    <main class="deck" data-deck>
+      <section class="slide" aria-label="第 1 頁">
+        <div class={pics.cover ? "two" : ""}>
+          <div>
+            <p class="eyebrow">{workshop.title}　第 4 站</p>
+            <h1>整理證據：<br />畫一張航海圖</h1>
+            <p class="lead">昨天撈到九條魚。一條一條看都很清楚，<br />放在一起，你說得出這片海發生什麼事嗎？</p>
+          </div>
+          {pics.cover && <img class="art" src={pics.cover} alt="熊、兔子、狗坐在小船上，船上的桶子裡有九條魚" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 2 頁">
+        <div class={pics.chart ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">0–10 分　開場</p>
+            <h2>一列一篇，一欄一個問題</h2>
+            <table class="mx">
+              <thead><tr><th>作者（年）</th><th>設計</th><th>樣本</th><th>介入</th><th>發現</th><th>方向</th></tr></thead>
+              <tbody>
+                <tr><td>A（2012）</td><td>RCT</td><td>27 672</td><td>離床警報器</td><td>跌倒率無差異</td><td>無差異</td></tr>
+                <tr><td>B（示意）</td><td>類實驗</td><td>…</td><td>…</td><td>…</td><td>有效</td></tr>
+                <tr><td class="dim">C、D、E…</td><td class="dim">…</td><td class="dim">…</td><td class="dim">…</td><td class="dim">…</td><td class="dim">…</td></tr>
+              </tbody>
+            </table>
+            <p class="src">文獻矩陣：Garrard 的 Matrix Method。A 是第 3 站示範的 Shorr 等人（2012）；B 以下是示意。</p>
+          </div>
+          {pics.chart && <img class="art" src={pics.chart} alt="熊攤開一張大海圖，上面畫滿格子" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 3 頁">
+        <div class={pics.draw ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">10–25 分　示範一</p>
+            <h2>畫航海圖</h2>
+            <ol class="steps">
+              <li>學習單自動帶入第 3 站的 3 篇</li>
+              <li>從 Obsidian 的 ZotMax 筆記，一格一格抄進矩陣</li>
+              <li>AI 筆記的數字要對回原文，<b>不要直接相信</b></li>
+              <li>Obsidian 的「Zotero 文獻庫.base」也是一張可排序的總表</li>
+            </ol>
+            <p class="foot-note">欄位要一致；用詞不一樣先照抄，那就是線索。</p>
+          </div>
+          {pics.draw && <img class="art" src={pics.draw} alt="兔子用鵝毛筆在海圖的格子裡寫字" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 4 頁">
+        <div class={pics.current ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">25–35 分　示範二</p>
+            <h2>找分岔：結果為什麼不一樣？</h2>
+            <ol class="steps">
+              <li>把矩陣和「找分岔提示詞」一起貼給 AI</li>
+              <li>AI 列出結果互相矛盾的研究，和可能的原因</li>
+              <li>每一個推測，都要對得上矩陣的某一欄</li>
+            </ol>
+            <div class="verdicts">
+              <div><b>對得上欄位</b>可以拿來寫</div>
+              <div class="ghost"><b>引用矩陣以外的研究</b>游出地圖了</div>
+            </div>
+          </div>
+          {pics.current && <img class="art" src={pics.current} alt="兩群魚往相反方向游，小綠鳥在上面盤旋，狗拿著望遠鏡觀察" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 5 頁">
+        <div class={pics.fish ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">35–70 分　實作</p>
+            <h2>九條魚放上同一張圖</h2>
+            <ol class="steps">
+              <li>補完第 3 站的 3 篇</li>
+              <li>放上昨晚加的 6 篇（只有摘要也可以，註明）</li>
+              <li>每一列選方向：有效／無差異／有害／不一致</li>
+              <li>複製矩陣，用找分岔提示詞問 AI</li>
+              <li>自己判斷，寫四句話的綜整</li>
+            </ol>
+          </div>
+          {pics.fish && <img class="art" src={pics.fish} alt="九條不同的魚排成整齊的格子，熊在旁邊數" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 6 頁">
+        <div class={pics.net ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">35–70 分　做系統性回顧的人</p>
+            <h2>漁網一層一層：PRISMA 2020</h2>
+            <div class="net">
+              <div>辨識<small>資料庫找到的紀錄，扣掉重複</small></div>
+              <div>篩選<small>看標題摘要，排除不相關</small></div>
+              <div>全文評估<small>找不到全文、讀全文後排除（寫原因）</small></div>
+              <div>納入<small>最後留下來的研究</small></div>
+            </div>
+            <p class="src">Page et al.（2021），BMJ, 372, n71。學習單的計數器會自動算每一層剩幾篇。</p>
+          </div>
+          {pics.net && <img class="art" src={pics.net} alt="三層漁網，越往下網眼越細，最下面只留下幾條魚" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 7 頁">
+        <div class={pics.tell ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">70–80 分　兩人互看</p>
+            <h2>用四句話說你的海</h2>
+            <ul class="four">{s4.synth.map((x) => <li>{x.label}＿＿＿</li>)}</ul>
+            <p class="foot-note">對方只問一句：「這句話，矩陣裡哪一格支持？」</p>
+          </div>
+          {pics.tell && <img class="art" src={pics.tell} alt="兔子和狗坐在船邊，指著海圖討論" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 8 頁">
+        <div class={pics.harbor ? "two" : ""}>
+          <div>
+            <p class="eyebrow">80–90 分　收尾</p>
+            <h2>帶到下一站</h2>
+            <p class="big">「還沒有被回答的是＿＿」，<br />就是你的研究可以站的位置。</p>
+            <p class="foot-note">第 5 站：用這四句話，寫成一段文獻探討。</p>
+          </div>
+          {pics.harbor && <img class="art" src={pics.harbor} alt="小船靠近燈塔，三隻拿著捲起來的海圖準備上岸" />}
+        </div>
+      </section>
+    </main>
+
+    <nav class="hud" aria-label="換頁">
+      <button type="button" data-prev aria-label="上一頁">←</button>
+      <span data-count>1 / 8</span>
+      <button type="button" data-next aria-label="下一頁">→</button>
+      <button type="button" data-full aria-label="全螢幕">全螢幕</button>
+      <a href={`${base}files/workshop-01/s4-slides.pdf`} download="第4站_整理證據.pdf">下載 PDF</a>
+      <a href={`${base}files/workshop-01/s4-slides.pptx`} download="第4站_整理證據.pptx">下載 PPT</a>
+    </nav>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
+      const count = document.querySelector<HTMLElement>("[data-count]")!;
+      let i = 0;
+      const go = (n: number) => {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, k) => s.classList.toggle("on", k === i));
+        count.textContent = `${i + 1} / ${slides.length}`;
+        history.replaceState(null, "", `#${i + 1}`);
+      };
+      document.addEventListener("keydown", (e) => {
+        if (["ArrowRight", "PageDown", " "].includes(e.key)) (e.preventDefault(), go(i + 1));
+        if (["ArrowLeft", "PageUp"].includes(e.key)) (e.preventDefault(), go(i - 1));
+        if (e.key === "Home") go(0);
+        if (e.key === "End") go(slides.length - 1);
+        if (e.key === "f" || e.key === "F") toggleFull();
+      });
+      const toggleFull = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+      };
+      document.querySelector("[data-prev]")!.addEventListener("click", () => go(i - 1));
+      document.querySelector("[data-next]")!.addEventListener("click", () => go(i + 1));
+      document.querySelector("[data-full]")!.addEventListener("click", toggleFull);
+      let x0 = 0;
+      addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+      addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+      });
+      go((parseInt(location.hash.slice(1)) || 1) - 1);
+    </script>
+
+    <style>
+      :root {
+        --night: #0f3644;
+        --night-2: #174656;
+        --cream: #eef3ec;
+        --cream-soft: #b7cbc8;
+        --gold: #f2c46d;
+        --violet: #6fc3c0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body.space {
+        overflow: hidden;
+        background: var(--night);
+        color: var(--cream);
+      }
+      .sky {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+      /* 氣泡：從下往上慢慢浮 */
+      .sky i {
+        position: absolute;
+        border-radius: 50%;
+        border: 1.5px solid #cfeee9aa;
+        background: radial-gradient(circle at 35% 35%, #ffffff55, #ffffff08 60%);
+        opacity: 0.5;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .sky i {
+          animation: rise 9s linear infinite;
+        }
+      }
+      @keyframes rise {
+        0% {
+          translate: 0 0;
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.55;
+        }
+        100% {
+          translate: 12px -40vh;
+          opacity: 0;
+        }
+      }
+      .slide {
+        position: fixed;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        padding: 5vh 6vw 9vh;
+        font-size: clamp(1rem, min(2.1vw, 3.7vh), 3rem);
+      }
+      .slide.on {
+        display: flex;
+        animation: in 0.5s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          translate: 0 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .slide.on {
+          animation: none;
+        }
+      }
+      h1 {
+        font-size: 2.5em;
+        line-height: 1.2;
+        margin-bottom: 0.5em;
+      }
+      h2 {
+        font-size: 2.1em;
+        margin-bottom: 0.5em;
+      }
+      .eyebrow {
+        font-size: 0.75em;
+        color: var(--gold);
+      }
+      .lead {
+        color: var(--cream-soft);
+        line-height: 1.7;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 4vw;
+        align-items: center;
+      }
+      .two.wide {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 3vw;
+      }
+      .art {
+        width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+      }
+      .foot-note {
+        margin-top: 1em;
+        color: var(--gold);
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5em 0.4em;
+        margin: 0.4em 0 0.6em;
+      }
+      .flow span {
+        border: 2px solid var(--violet);
+        border-radius: 14px;
+        padding: 0.35em 0.7em;
+        background: #a98bd618;
+        text-align: center;
+        line-height: 1.3;
+      }
+      .flow span small {
+        display: block;
+        font-size: 0.65em;
+        color: var(--cream-soft);
+      }
+      .flow b {
+        color: var(--gold);
+      }
+      .verdicts {
+        display: grid;
+        gap: 0.5em;
+        margin: 0.6em 0;
+      }
+      .verdicts div {
+        border-left: 5px solid var(--violet);
+        padding: 0.2em 0.8em;
+        background: #ffffff08;
+        border-radius: 0 12px 12px 0;
+      }
+      .verdicts div b {
+        color: var(--gold);
+        margin-right: 0.5em;
+      }
+      .verdicts .ghost {
+        border-color: #d98a8a;
+      }
+      .mx {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.62em;
+        margin: 0.4em 0;
+      }
+      .mx th,
+      .mx td {
+        border: 1.5px solid #6fc3c055;
+        padding: 0.35em 0.5em;
+        text-align: left;
+      }
+      .mx thead th {
+        background: #6fc3c022;
+        color: var(--gold);
+      }
+      .mx td.dim {
+        color: var(--cream-soft);
+      }
+      .net {
+        display: grid;
+        gap: 0.3em;
+        font-size: 0.78em;
+        max-width: 34em;
+      }
+      .net div {
+        border: 2px solid var(--violet);
+        border-radius: 12px;
+        padding: 0.25em 0.8em;
+        background: #6fc3c014;
+      }
+      .net div:nth-child(2) { margin-left: 1.5em; }
+      .net div:nth-child(3) { margin-left: 3em; }
+      .net div:nth-child(4) { margin-left: 4.5em; border-color: var(--gold); background: #f2c46d22; }
+      .net small {
+        color: var(--cream-soft);
+        margin-left: 0.5em;
+      }
+      .four {
+        list-style: none;
+        margin: 0.3em 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45em;
+      }
+      .four li {
+        border-left: 5px solid var(--violet);
+        padding: 0.15em 0.8em;
+        background: #ffffff08;
+        border-radius: 0 12px 12px 0;
+      }
+      .four li:last-child {
+        border-color: var(--gold);
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.35em 2vw;
+        font-size: 0.78em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tools li {
+        border-bottom: 1.5px dashed #a98bd655;
+        padding-bottom: 0.25em;
+      }
+      .tools b {
+        display: block;
+        color: var(--gold);
+      }
+      .tools span {
+        color: var(--cream-soft);
+        font-size: 0.85em;
+      }
+      .hw {
+        margin-top: 1em;
+        padding: 0.6em 0.9em;
+        border: 2px dashed var(--violet);
+        border-radius: 14px;
+        font-size: 0.85em;
+        color: var(--cream);
+      }
+      .gal4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.2vw;
+      }
+      .gal4 div {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        background: radial-gradient(circle, #f3e6c822 0%, #f3e6c808 60%, transparent 70%);
+        border: 2px dashed #e9c25a88;
+        font-size: 0.85em;
+      }
+      .gal4 b {
+        display: block;
+        font-family: var(--display);
+        font-size: 2em;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .gal4 small {
+        display: block;
+        font-size: 0.7em;
+        color: var(--cream-soft);
+      }
+      .gal4 .dim {
+        opacity: 0.5;
+      }
+      .steps {
+        margin: 0;
+        padding-left: 1.3em;
+        display: grid;
+        gap: 0.45em;
+        line-height: 1.5;
+      }
+      .steps b {
+        color: var(--gold);
+      }
+      .checks {
+        list-style: none;
+        padding: 0;
+        margin: 0.4em 0 0.8em;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35em 0.6em;
+        font-size: 0.8em;
+      }
+      .checks li {
+        border: 1.5px solid #e9c25a88;
+        border-radius: 999px;
+        padding: 0.1em 0.7em;
+      }
+      .checks li::before {
+        content: "☐ ";
+        color: var(--gold);
+      }
+      .stat {
+        display: flex;
+        gap: 2.5vw;
+      }
+      .stat b {
+        display: block;
+        font-family: var(--display);
+        font-size: 2.3em;
+        color: var(--gold);
+        line-height: 1.1;
+      }
+      .stat span {
+        font-size: 0.8em;
+        color: var(--cream-soft);
+      }
+      .src {
+        margin-top: 0.8em;
+        font-size: 0.6em;
+        color: var(--cream-soft);
+      }
+      .venn {
+        position: relative;
+        width: min(100%, 60vh);
+        aspect-ratio: 1.15;
+        margin: 0 auto;
+        font-size: min(1em, 3.2vw);
+      }
+      .venn .c {
+        position: absolute;
+        width: 58%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        background: #e9c25a14;
+        display: grid;
+        place-content: start center;
+        padding-top: 9%;
+        text-align: center;
+        font-family: var(--display);
+        font-size: 1.4em;
+        color: var(--gold);
+      }
+      .venn .c small {
+        font-family: var(--sans);
+        font-size: 0.42em;
+        line-height: 1.4;
+        color: var(--cream);
+      }
+      .venn .p {
+        left: 0;
+        top: 0;
+        place-content: start start;
+        padding: 16% 0 0 13%;
+        text-align: left;
+      }
+      .venn .i {
+        right: 0;
+        top: 0;
+        place-content: start end;
+        padding: 16% 13% 0 0;
+        text-align: right;
+      }
+      .venn .o {
+        left: 21%;
+        bottom: 0;
+        place-content: end center;
+        padding: 0 0 13%;
+      }
+      .venn .hit {
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        background: var(--gold);
+        color: var(--night);
+        border-radius: 999px;
+        padding: 0.15em 0.7em;
+        font-size: 0.7em;
+        white-space: nowrap;
+        box-shadow: 0 0 24px #e9c25a99;
+      }
+      .big {
+        font-size: 1.35em;
+        line-height: 1.7;
+      }
+      .gold {
+        color: var(--gold);
+      }
+      .hud {
+        position: fixed;
+        right: 2vw;
+        bottom: 2vh;
+        display: flex;
+        gap: 0.4rem;
+        align-items: center;
+        font-size: 0.9rem;
+        opacity: 0.6;
+        transition: opacity 0.2s;
+        color: var(--cream);
+      }
+      .hud:hover {
+        opacity: 1;
+      }
+      .hud a,
+      .hud button {
+        font: inherit;
+        color: var(--cream);
+        text-decoration: none;
+        border: 1.5px solid #f3e6c855;
+        background: var(--night-2);
+        border-radius: 999px;
+        padding: 0.2rem 0.7rem;
+        cursor: pointer;
+      }
+      @media (max-width: 48rem) {
+        [data-full] {
+          display: none;
+        }
+        h1 {
+          font-size: 2.1em;
+        }
+        .two,
+        .two.wide {
+          grid-template-columns: 1fr;
+        }
+        .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5em 0.4em;
+        margin: 0.4em 0 0.6em;
+      }
+      .flow span {
+        border: 2px solid var(--violet);
+        border-radius: 14px;
+        padding: 0.35em 0.7em;
+        background: #a98bd618;
+        text-align: center;
+        line-height: 1.3;
+      }
+      .flow span small {
+        display: block;
+        font-size: 0.65em;
+        color: var(--cream-soft);
+      }
+      .flow b {
+        color: var(--gold);
+      }
+      .verdicts {
+        display: grid;
+        gap: 0.5em;
+        margin: 0.6em 0;
+      }
+      .verdicts div {
+        border-left: 5px solid var(--violet);
+        padding: 0.2em 0.8em;
+        background: #ffffff08;
+        border-radius: 0 12px 12px 0;
+      }
+      .verdicts div b {
+        color: var(--gold);
+        margin-right: 0.5em;
+      }
+      .verdicts .ghost {
+        border-color: #d98a8a;
+      }
+      .mx {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.62em;
+        margin: 0.4em 0;
+      }
+      .mx th,
+      .mx td {
+        border: 1.5px solid #6fc3c055;
+        padding: 0.35em 0.5em;
+        text-align: left;
+      }
+      .mx thead th {
+        background: #6fc3c022;
+        color: var(--gold);
+      }
+      .mx td.dim {
+        color: var(--cream-soft);
+      }
+      .net {
+        display: grid;
+        gap: 0.3em;
+        font-size: 0.78em;
+        max-width: 34em;
+      }
+      .net div {
+        border: 2px solid var(--violet);
+        border-radius: 12px;
+        padding: 0.25em 0.8em;
+        background: #6fc3c014;
+      }
+      .net div:nth-child(2) { margin-left: 1.5em; }
+      .net div:nth-child(3) { margin-left: 3em; }
+      .net div:nth-child(4) { margin-left: 4.5em; border-color: var(--gold); background: #f2c46d22; }
+      .net small {
+        color: var(--cream-soft);
+        margin-left: 0.5em;
+      }
+      .four {
+        list-style: none;
+        margin: 0.3em 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45em;
+      }
+      .four li {
+        border-left: 5px solid var(--violet);
+        padding: 0.15em 0.8em;
+        background: #ffffff08;
+        border-radius: 0 12px 12px 0;
+      }
+      .four li:last-child {
+        border-color: var(--gold);
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.35em 2vw;
+        font-size: 0.78em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tools li {
+        border-bottom: 1.5px dashed #a98bd655;
+        padding-bottom: 0.25em;
+      }
+      .tools b {
+        display: block;
+        color: var(--gold);
+      }
+      .tools span {
+        color: var(--cream-soft);
+        font-size: 0.85em;
+      }
+      .hw {
+        margin-top: 1em;
+        padding: 0.6em 0.9em;
+        border: 2px dashed var(--violet);
+        border-radius: 14px;
+        font-size: 0.85em;
+        color: var(--cream);
+      }
+      .gal4 {
+          grid-template-columns: repeat(2, 1fr);
+          max-width: 70vw;
+        }
+        .art {
+          max-height: 30vh;
+        }
+        .venn {
+          width: 100%;
+        }
+        .slide {
+          overflow-y: auto;
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </body>
+</html>
