@@ -40,10 +40,10 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
         <div class={pics.cover ? "two" : ""}>
           <div>
             <p class="eyebrow">{workshop.title}　第 5 站</p>
-            <h1>寫作：<br />AI 改語氣，不改主張</h1>
+            <h1>寫作：<br />AI 改語氣，<br />不改主張</h1>
             <p class="lead">每一句是一股毛線，一段文獻探討是一件毛衣。<br />段落你自己先織完，AI 才能碰。</p>
           </div>
-          {pics.cover && <img class="art" src={pics.cover} alt="熊、兔子、狗在溫暖的毛線工坊裡，旁邊堆著一籃一籃的毛線球" />}
+          {pics.cover && <img class="art" src={pics.cover} alt="熊、兔子、狗圍著圓木桌，桌上一籃毛線球，兔子剛起針，狗舉起一顆毛線球" />}
         </div>
       </section>
 
@@ -57,7 +57,7 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
             </ul>
             <p class="foot-note">第 4 站的四句話，就是這四股線。</p>
           </div>
-          {pics.yarn && <img class="art" src={pics.yarn} alt="四顆不同顏色的毛線球，線頭被兔子拉在一起" />}
+          {pics.yarn && <img class="art" src={pics.yarn} alt="兔子把四股不同顏色的毛線扭成一股，接到桌上的織片" />}
         </div>
       </section>
 
@@ -73,7 +73,7 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
             </div>
             <p class="foot-note">其他句子都只是在支持這個圖案。</p>
           </div>
-          {pics.pattern && <img class="art" src={pics.pattern} alt="熊拿著一張圖案設計稿，對照著織到一半的毛衣" />}
+          {pics.pattern && <img class="art" src={pics.pattern} alt="熊對照方格圖案稿，旁邊的織片織出一模一樣的葉子圖案" />}
         </div>
       </section>
 
@@ -81,14 +81,14 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
         <div class={pics.tidy ? "two wide" : ""}>
           <div>
             <p class="eyebrow">25–40 分　示範二</p>
-            <h2>AI 可以整理線，不能換圖案</h2>
+            <h2>AI 可以整理線，<br />不能換圖案</h2>
             <div class="diffdemo">
               增加離床警報器的使用<del>，可能不足以</del><ins>並無法</ins>減少住院病人跌倒<ins>，因此醫院應停止使用</ins>（Shorr et al., 2012）。
               <small>示意：<ins>綠色</ins>是 AI 加的字，<del>紅色</del>是 AI 刪的字。語氣變強，還多了一個你沒有寫的結論。</small>
             </div>
             <p class="foot-note">學習單的比對器會提醒：引用不見、新的引用、數字變了、語氣變強。</p>
           </div>
-          {pics.tidy && <img class="art" src={pics.tidy} alt="小綠鳥幫忙把毛線捲整齊，兔子在旁邊檢查圖案有沒有變" />}
+          {pics.tidy && <img class="art" src={pics.tidy} alt="小綠鳥把亂掉的毛線捲成一顆球，狗把織著葉子圖案的織片抱在胸前" />}
         </div>
       </section>
 
@@ -105,7 +105,7 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
               <li>決定接受哪些修改，寫成最後的版本</li>
             </ol>
           </div>
-          {pics.knit && <img class="art" src={pics.knit} alt="三隻坐在搖椅上，各自拿著棒針專心織毛衣" />}
+          {pics.knit && <img class="art" src={pics.knit} alt="兔子坐在扶手椅上專心織毛線，旁邊有一杯茶和小筆記本" />}
         </div>
       </section>
 
@@ -117,7 +117,7 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
             <ol class="steps small-steps">{s5.apa.map((t) => <li>{t}</li>)}</ol>
             <p class="src">American Psychological Association（2020），Publication manual（7th ed.）。</p>
           </div>
-          {pics.label && <img class="art" src={pics.label} alt="狗在每一件毛衣上縫上小小的標籤" />}
+          {pics.label && <img class="art" src={pics.label} alt="熊在毛衣領口內縫上一塊空白布標，桌上有針插、剪刀、捲尺" />}
         </div>
       </section>
 
@@ -130,7 +130,7 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
             <ul class="four">{s5.log.map((x) => <li>{x.label}＿＿＿</li>)}</ul>
             <p class="foot-note">最後記下 AI 使用紀錄，第 6 站會用到。</p>
           </div>
-          {pics.swap && <img class="art" src={pics.swap} alt="兔子和狗交換織好的毛衣，互相檢查針腳" />}
+          {pics.swap && <img class="art" src={pics.swap} alt="兔子和狗各自拿起對方的織片，狗指著其中一排針腳發問" />}
         </div>
       </section>
 
@@ -140,9 +140,9 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
             <p class="eyebrow">收尾</p>
             <h2>帶到下一站</h2>
             <p class="big">一段你自己織的文獻探討，<br />和一份 AI 使用紀錄。</p>
-            <p class="foot-note">第 6 站：用審稿人的眼睛先審自己，寫 AI 使用聲明。</p>
+            <p class="foot-note">第 6 站：用審稿人的眼睛先審自己，<br />寫 AI 使用聲明。</p>
           </div>
-          {pics.done && <img class="art" src={pics.done} alt="三隻穿著剛織好的新毛衣，開心地展示" />}
+          {pics.done && <img class="art" src={pics.done} alt="熊、兔子、狗一起撐開一件織好的毛衣，小綠鳥停在熊的肩上" />}
         </div>
       </section>
     </main>
@@ -213,7 +213,10 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
         pointer-events: none;
       }
       /* 針織紋：淡淡的 V 字 */
-      .sky {
+      /* 紋路畫在每一頁自己身上，插圖的 multiply 才疊得到（頁面有動畫，會自成一層） */
+      .sky,
+      .slide {
+        background-color: var(--night);
         background-image: repeating-linear-gradient(60deg, #c9a87a1a 0 2px, transparent 2px 14px),
           repeating-linear-gradient(-60deg, #c9a87a1a 0 2px, transparent 2px 14px);
       }
@@ -272,6 +275,7 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
         width: 100%;
         max-height: 70vh;
         object-fit: contain;
+        mix-blend-mode: multiply;
       }
       .foot-note {
         margin-top: 1em;
