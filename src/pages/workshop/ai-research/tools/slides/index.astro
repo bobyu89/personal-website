@@ -215,6 +215,7 @@ const nSlides = 3 + flow.length + 1;
         font-size: 1.75em;
         line-height: 1.3;
         margin: 0 0 0.5em;
+        text-wrap: balance;
       }
       .eyebrow {
         font-size: 0.72em;
@@ -257,6 +258,12 @@ const nSlides = 3 + flow.length + 1;
         gap: 3vw;
         align-items: center;
         min-height: 0;
+      }
+      /* 左欄窄：標題字小一點，只在空白或標點斷行，不把「進到」拆開 */
+      .side h2 {
+        font-size: 1.5em;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
       }
       .stack {
         display: grid;
