@@ -1,0 +1,842 @@
+---
+import fs from "node:fs";
+import "@fontsource/iansui/400.css";
+import "@fontsource/young-serif/400.css";
+import "../../../../../styles/global.css";
+import { workshop, s5 } from "../../../../../data/workshop-01";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+// 插圖放在 public/img/forest/s5/，還沒放進來的頁面就只顯示文字
+const art = (n: string) => (fs.existsSync(`public/img/forest/s5/s5-${n}.webp`) ? `${base}img/forest/s5/s5-${n}.webp` : "");
+const pics = {
+  cover: art("01-workshop"),
+  yarn: art("02-yarn"),
+  pattern: art("03-pattern"),
+  tidy: art("04-tidy"),
+  knit: art("05-knit"),
+  label: art("06-label"),
+  swap: art("07-swap"),
+  done: art("08-sweater"),
+};
+const colors = ["#c9963a", "#3f6b4d", "#b4552d", "#7a5a8c"];
+const flies: { x: number; y: number; r: number; d: number }[] = [];
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第 5 站投影｜{workshop.title}</title>
+    <meta name="theme-color" content="#f3e6cf" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body class="space">
+    <div class="sky" aria-hidden="true">
+      {flies.map((s) => <i style={`left:${s.x}%;top:${s.y}%`} />)}
+    </div>
+    <main class="deck" data-deck>
+      <section class="slide" aria-label="第 1 頁">
+        <div class={pics.cover ? "two" : ""}>
+          <div>
+            <p class="eyebrow">{workshop.title}　第 5 站</p>
+            <h1>寫作：<br />AI 改語氣，<br />不改主張</h1>
+            <p class="lead">每一句是一股毛線，一段文獻探討是一件毛衣。<br />段落你自己先織完，AI 才能碰。</p>
+          </div>
+          {pics.cover && <img class="art" src={pics.cover} alt="熊、兔子、狗圍著圓木桌，桌上一籃毛線球，兔子剛起針，狗舉起一顆毛線球" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 2 頁">
+        <div class={pics.yarn ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">0–10 分　開場</p>
+            <h2>四股線，織一段</h2>
+            <ul class="yarn">
+              {s5.frame.map((f, i) => <li><b style={`background:${colors[i]}`}>{i + 1}</b><span>{f.label}<small>{f.hint}</small></span></li>)}
+            </ul>
+            <p class="foot-note">第 4 站的四句話，就是這四股線。</p>
+          </div>
+          {pics.yarn && <img class="art" src={pics.yarn} alt="兔子把四股不同顏色的毛線扭成一股，接到桌上的織片" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 3 頁">
+        <div class={pics.pattern ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">10–25 分　示範一</p>
+            <h2>每一段只有一個圖案</h2>
+            <p class="lead">主張句：這一段要讓讀者相信什麼？只能一句。</p>
+            <div class="diffdemo">
+              增加離床警報器的使用，可能不足以減少住院病人跌倒（Shorr et al., 2012）。
+              <small>例：Shorr 等人（2012）的群集隨機試驗中，警報器使用率大增，但跌倒率沒有差異。</small>
+            </div>
+            <p class="foot-note">其他句子都只是在支持這個圖案。</p>
+          </div>
+          {pics.pattern && <img class="art" src={pics.pattern} alt="熊對照方格圖案稿，旁邊的織片織出一模一樣的葉子圖案" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 4 頁">
+        <div class={pics.tidy ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">25–40 分　示範二</p>
+            <h2>AI 可以整理線，<br />不能換圖案</h2>
+            <div class="diffdemo">
+              增加離床警報器的使用<del>，可能不足以</del><ins>並無法</ins>減少住院病人跌倒<ins>，因此醫院應停止使用</ins>（Shorr et al., 2012）。
+              <small>示意：<ins>綠色</ins>是 AI 加的字，<del>紅色</del>是 AI 刪的字。語氣變強，還多了一個你沒有寫的結論。</small>
+            </div>
+            <p class="foot-note">學習單的比對器會提醒：引用不見、新的引用、數字變了、語氣變強。</p>
+          </div>
+          {pics.tidy && <img class="art" src={pics.tidy} alt="小綠鳥把亂掉的毛線捲成一顆球，狗把織著葉子圖案的織片抱在胸前" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 5 頁">
+        <div class={pics.knit ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">40–70 分　實作</p>
+            <h2>織你自己的一段</h2>
+            <ol class="steps">
+              <li>骨架四格補完整，證據都附（作者，年份）</li>
+              <li>組成段落，自己先讀一遍</li>
+              <li>潤飾提示詞 → AI</li>
+              <li>AI 版本貼回比對器，處理每一個提醒</li>
+              <li>決定接受哪些修改，寫成最後的版本</li>
+            </ol>
+          </div>
+          {pics.knit && <img class="art" src={pics.knit} alt="兔子坐在扶手椅上專心織毛線，旁邊有一杯茶和小筆記本" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 6 頁">
+        <div class={pics.label ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">40–70 分　實作</p>
+            <h2>APA 7 六個檢查點</h2>
+            <ol class="steps small-steps">{s5.apa.map((t) => <li>{t}</li>)}</ol>
+            <p class="src">American Psychological Association（2020），Publication manual（7th ed.）。</p>
+          </div>
+          {pics.label && <img class="art" src={pics.label} alt="熊在毛衣領口內縫上一塊空白布標，桌上有針插、剪刀、捲尺" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 7 頁">
+        <div class={pics.swap ? "two wide" : ""}>
+          <div>
+            <p class="eyebrow">70–90 分　互看與收尾</p>
+            <h2>「這句的證據是哪一篇？」</h2>
+            <p class="lead">交換段落，對方指著每一句問。說不出來的句子，要刪，或補引用。</p>
+            <ul class="four">{s5.log.map((x) => <li>{x.label}＿＿＿</li>)}</ul>
+            <p class="foot-note">最後記下 AI 使用紀錄，第 6 站會用到。</p>
+          </div>
+          {pics.swap && <img class="art" src={pics.swap} alt="兔子和狗各自拿起對方的織片，狗指著其中一排針腳發問" />}
+        </div>
+      </section>
+
+      <section class="slide" aria-label="第 8 頁">
+        <div class={pics.done ? "two" : ""}>
+          <div>
+            <p class="eyebrow">收尾</p>
+            <h2>帶到下一站</h2>
+            <p class="big">一段你自己織的文獻探討，<br />和一份 AI 使用紀錄。</p>
+            <p class="foot-note">第 6 站：用審稿人的眼睛先審自己，<br />寫 AI 使用聲明。</p>
+          </div>
+          {pics.done && <img class="art" src={pics.done} alt="熊、兔子、狗一起撐開一件織好的毛衣，小綠鳥停在熊的肩上" />}
+        </div>
+      </section>
+    </main>
+
+    <nav class="hud" aria-label="換頁">
+      <button type="button" data-prev aria-label="上一頁">←</button>
+      <span data-count>1 / 8</span>
+      <button type="button" data-next aria-label="下一頁">→</button>
+      <button type="button" data-full aria-label="全螢幕">全螢幕</button>
+      <a href={`${base}files/workshop-01/s5-slides.pdf`} download="第5站_寫作.pdf">下載 PDF</a>
+      <a href={`${base}files/workshop-01/s5-slides.pptx`} download="第5站_寫作.pptx">下載 PPT</a>
+    </nav>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
+      const count = document.querySelector<HTMLElement>("[data-count]")!;
+      let i = 0;
+      const go = (n: number) => {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, k) => s.classList.toggle("on", k === i));
+        count.textContent = `${i + 1} / ${slides.length}`;
+        history.replaceState(null, "", `#${i + 1}`);
+      };
+      document.addEventListener("keydown", (e) => {
+        if (["ArrowRight", "PageDown", " "].includes(e.key)) (e.preventDefault(), go(i + 1));
+        if (["ArrowLeft", "PageUp"].includes(e.key)) (e.preventDefault(), go(i - 1));
+        if (e.key === "Home") go(0);
+        if (e.key === "End") go(slides.length - 1);
+        if (e.key === "f" || e.key === "F") toggleFull();
+      });
+      const toggleFull = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+      };
+      document.querySelector("[data-prev]")!.addEventListener("click", () => go(i - 1));
+      document.querySelector("[data-next]")!.addEventListener("click", () => go(i + 1));
+      document.querySelector("[data-full]")!.addEventListener("click", toggleFull);
+      let x0 = 0;
+      addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+      addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+      });
+      go((parseInt(location.hash.slice(1)) || 1) - 1);
+    </script>
+
+    <style>
+      :root {
+        --night: #f3e6cf;
+        --night-2: #fbf4e4;
+        --cream: #4a3424;
+        --cream-soft: #7a6150;
+        --gold: #b4552d;
+        --violet: #3f6b4d;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body.space {
+        overflow: hidden;
+        background: var(--night);
+        color: var(--cream);
+      }
+      .sky {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+      /* 針織紋：淡淡的 V 字 */
+      /* 紋路畫在每一頁自己身上，插圖的 multiply 才疊得到（頁面有動畫，會自成一層） */
+      .sky,
+      .slide {
+        background-color: var(--night);
+        background-image: repeating-linear-gradient(60deg, #c9a87a1a 0 2px, transparent 2px 14px),
+          repeating-linear-gradient(-60deg, #c9a87a1a 0 2px, transparent 2px 14px);
+      }
+      .slide {
+        position: fixed;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        padding: 5vh 6vw 9vh;
+        font-size: clamp(1rem, min(2.1vw, 3.7vh), 3rem);
+      }
+      .slide.on {
+        display: flex;
+        animation: in 0.5s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          translate: 0 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .slide.on {
+          animation: none;
+        }
+      }
+      h1 {
+        font-size: 2.5em;
+        line-height: 1.2;
+        margin-bottom: 0.5em;
+      }
+      h2 {
+        font-size: 2.1em;
+        margin-bottom: 0.5em;
+      }
+      .eyebrow {
+        font-size: 0.75em;
+        color: var(--gold);
+      }
+      .lead {
+        color: var(--cream-soft);
+        line-height: 1.7;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 4vw;
+        align-items: center;
+      }
+      .two.wide {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 3vw;
+      }
+      .art {
+        width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+      }
+      .foot-note {
+        margin-top: 1em;
+        color: var(--gold);
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5em 0.4em;
+        margin: 0.4em 0 0.6em;
+      }
+      .flow span {
+        border: 2px solid var(--violet);
+        border-radius: 14px;
+        padding: 0.35em 0.7em;
+        background: #a98bd618;
+        text-align: center;
+        line-height: 1.3;
+      }
+      .flow span small {
+        display: block;
+        font-size: 0.65em;
+        color: var(--cream-soft);
+      }
+      .flow b {
+        color: var(--gold);
+      }
+      .verdicts {
+        display: grid;
+        gap: 0.5em;
+        margin: 0.6em 0;
+      }
+      .verdicts div {
+        border-left: 5px solid var(--violet);
+        padding: 0.2em 0.8em;
+        background: #ffffff08;
+        border-radius: 0 12px 12px 0;
+      }
+      .verdicts div b {
+        color: var(--gold);
+        margin-right: 0.5em;
+      }
+      .verdicts .ghost {
+        border-color: #d98a8a;
+      }
+      .diffdemo {
+        font-size: 0.95em;
+        line-height: 2.1;
+        padding: 0.6em 0.9em;
+        border-radius: 14px;
+        background: #fffaf0;
+        border: 2px dashed #c9a87a;
+      }
+      .diffdemo ins {
+        background: #3f6b4d2e;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .diffdemo del {
+        background: #b4552d22;
+        color: #8f4322;
+      }
+      .diffdemo small {
+        display: block;
+        font-size: 0.6em;
+        color: var(--cream-soft);
+        line-height: 1.5;
+      }
+      .yarn {
+        list-style: none;
+        margin: 0.3em 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45em;
+      }
+      .yarn li {
+        display: grid;
+        grid-template-columns: 1.6em 1fr;
+        gap: 0.5em;
+        align-items: start;
+      }
+      .yarn li b {
+        width: 1.5em;
+        height: 1.5em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 0.85em;
+      }
+      .yarn small {
+        display: block;
+        color: var(--cream-soft);
+        font-size: 0.75em;
+      }
+      .mx {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.62em;
+        margin: 0.4em 0;
+      }
+      .mx th,
+      .mx td {
+        border: 1.5px solid #6fc3c055;
+        padding: 0.35em 0.5em;
+        text-align: left;
+      }
+      .mx thead th {
+        background: #6fc3c022;
+        color: var(--gold);
+      }
+      .mx td.dim {
+        color: var(--cream-soft);
+      }
+      .net {
+        display: grid;
+        gap: 0.3em;
+        font-size: 0.78em;
+        max-width: 34em;
+      }
+      .net div {
+        border: 2px solid var(--violet);
+        border-radius: 12px;
+        padding: 0.25em 0.8em;
+        background: #6fc3c014;
+      }
+      .net div:nth-child(2) { margin-left: 1.5em; }
+      .net div:nth-child(3) { margin-left: 3em; }
+      .net div:nth-child(4) { margin-left: 4.5em; border-color: var(--gold); background: #f2c46d22; }
+      .net small {
+        color: var(--cream-soft);
+        margin-left: 0.5em;
+      }
+      .small-steps {
+        font-size: 0.85em;
+      }
+      .four {
+        list-style: none;
+        margin: 0.3em 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45em;
+      }
+      .four li {
+        border-left: 5px solid var(--violet);
+        padding: 0.15em 0.8em;
+        background: #ffffff08;
+        border-radius: 0 12px 12px 0;
+      }
+      .four li:last-child {
+        border-color: var(--gold);
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.35em 2vw;
+        font-size: 0.78em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tools li {
+        border-bottom: 1.5px dashed #a98bd655;
+        padding-bottom: 0.25em;
+      }
+      .tools b {
+        display: block;
+        color: var(--gold);
+      }
+      .tools span {
+        color: var(--cream-soft);
+        font-size: 0.85em;
+      }
+      .hw {
+        margin-top: 1em;
+        padding: 0.6em 0.9em;
+        border: 2px dashed var(--violet);
+        border-radius: 14px;
+        font-size: 0.85em;
+        color: var(--cream);
+      }
+      .gal4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.2vw;
+      }
+      .gal4 div {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        background: radial-gradient(circle, #f3e6c822 0%, #f3e6c808 60%, transparent 70%);
+        border: 2px dashed #e9c25a88;
+        font-size: 0.85em;
+      }
+      .gal4 b {
+        display: block;
+        font-family: var(--display);
+        font-size: 2em;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .gal4 small {
+        display: block;
+        font-size: 0.7em;
+        color: var(--cream-soft);
+      }
+      .gal4 .dim {
+        opacity: 0.5;
+      }
+      .steps {
+        margin: 0;
+        padding-left: 1.3em;
+        display: grid;
+        gap: 0.45em;
+        line-height: 1.5;
+      }
+      .steps b {
+        color: var(--gold);
+      }
+      .checks {
+        list-style: none;
+        padding: 0;
+        margin: 0.4em 0 0.8em;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35em 0.6em;
+        font-size: 0.8em;
+      }
+      .checks li {
+        border: 1.5px solid #e9c25a88;
+        border-radius: 999px;
+        padding: 0.1em 0.7em;
+      }
+      .checks li::before {
+        content: "☐ ";
+        color: var(--gold);
+      }
+      .stat {
+        display: flex;
+        gap: 2.5vw;
+      }
+      .stat b {
+        display: block;
+        font-family: var(--display);
+        font-size: 2.3em;
+        color: var(--gold);
+        line-height: 1.1;
+      }
+      .stat span {
+        font-size: 0.8em;
+        color: var(--cream-soft);
+      }
+      .src {
+        margin-top: 0.8em;
+        font-size: 0.6em;
+        color: var(--cream-soft);
+      }
+      .venn {
+        position: relative;
+        width: min(100%, 60vh);
+        aspect-ratio: 1.15;
+        margin: 0 auto;
+        font-size: min(1em, 3.2vw);
+      }
+      .venn .c {
+        position: absolute;
+        width: 58%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        background: #e9c25a14;
+        display: grid;
+        place-content: start center;
+        padding-top: 9%;
+        text-align: center;
+        font-family: var(--display);
+        font-size: 1.4em;
+        color: var(--gold);
+      }
+      .venn .c small {
+        font-family: var(--sans);
+        font-size: 0.42em;
+        line-height: 1.4;
+        color: var(--cream);
+      }
+      .venn .p {
+        left: 0;
+        top: 0;
+        place-content: start start;
+        padding: 16% 0 0 13%;
+        text-align: left;
+      }
+      .venn .i {
+        right: 0;
+        top: 0;
+        place-content: start end;
+        padding: 16% 13% 0 0;
+        text-align: right;
+      }
+      .venn .o {
+        left: 21%;
+        bottom: 0;
+        place-content: end center;
+        padding: 0 0 13%;
+      }
+      .venn .hit {
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        background: var(--gold);
+        color: var(--night);
+        border-radius: 999px;
+        padding: 0.15em 0.7em;
+        font-size: 0.7em;
+        white-space: nowrap;
+        box-shadow: 0 0 24px #e9c25a99;
+      }
+      .big {
+        font-size: 1.35em;
+        line-height: 1.7;
+      }
+      .gold {
+        color: var(--gold);
+      }
+      .hud {
+        position: fixed;
+        right: 2vw;
+        bottom: 2vh;
+        display: flex;
+        gap: 0.4rem;
+        align-items: center;
+        font-size: 0.9rem;
+        opacity: 0.6;
+        transition: opacity 0.2s;
+        color: var(--cream);
+      }
+      .hud:hover {
+        opacity: 1;
+      }
+      .hud a,
+      .hud button {
+        font: inherit;
+        color: var(--cream);
+        text-decoration: none;
+        border: 1.5px solid #f3e6c855;
+        background: var(--night-2);
+        border-radius: 999px;
+        padding: 0.2rem 0.7rem;
+        cursor: pointer;
+      }
+      @media (max-width: 48rem) {
+        [data-full] {
+          display: none;
+        }
+        h1 {
+          font-size: 2.1em;
+        }
+        .two,
+        .two.wide {
+          grid-template-columns: 1fr;
+        }
+        .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5em 0.4em;
+        margin: 0.4em 0 0.6em;
+      }
+      .flow span {
+        border: 2px solid var(--violet);
+        border-radius: 14px;
+        padding: 0.35em 0.7em;
+        background: #a98bd618;
+        text-align: center;
+        line-height: 1.3;
+      }
+      .flow span small {
+        display: block;
+        font-size: 0.65em;
+        color: var(--cream-soft);
+      }
+      .flow b {
+        color: var(--gold);
+      }
+      .verdicts {
+        display: grid;
+        gap: 0.5em;
+        margin: 0.6em 0;
+      }
+      .verdicts div {
+        border-left: 5px solid var(--violet);
+        padding: 0.2em 0.8em;
+        background: #ffffff08;
+        border-radius: 0 12px 12px 0;
+      }
+      .verdicts div b {
+        color: var(--gold);
+        margin-right: 0.5em;
+      }
+      .verdicts .ghost {
+        border-color: #d98a8a;
+      }
+      .diffdemo {
+        font-size: 0.95em;
+        line-height: 2.1;
+        padding: 0.6em 0.9em;
+        border-radius: 14px;
+        background: #fffaf0;
+        border: 2px dashed #c9a87a;
+      }
+      .diffdemo ins {
+        background: #3f6b4d2e;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .diffdemo del {
+        background: #b4552d22;
+        color: #8f4322;
+      }
+      .diffdemo small {
+        display: block;
+        font-size: 0.6em;
+        color: var(--cream-soft);
+        line-height: 1.5;
+      }
+      .yarn {
+        list-style: none;
+        margin: 0.3em 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45em;
+      }
+      .yarn li {
+        display: grid;
+        grid-template-columns: 1.6em 1fr;
+        gap: 0.5em;
+        align-items: start;
+      }
+      .yarn li b {
+        width: 1.5em;
+        height: 1.5em;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 0.85em;
+      }
+      .yarn small {
+        display: block;
+        color: var(--cream-soft);
+        font-size: 0.75em;
+      }
+      .mx {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.62em;
+        margin: 0.4em 0;
+      }
+      .mx th,
+      .mx td {
+        border: 1.5px solid #6fc3c055;
+        padding: 0.35em 0.5em;
+        text-align: left;
+      }
+      .mx thead th {
+        background: #6fc3c022;
+        color: var(--gold);
+      }
+      .mx td.dim {
+        color: var(--cream-soft);
+      }
+      .net {
+        display: grid;
+        gap: 0.3em;
+        font-size: 0.78em;
+        max-width: 34em;
+      }
+      .net div {
+        border: 2px solid var(--violet);
+        border-radius: 12px;
+        padding: 0.25em 0.8em;
+        background: #6fc3c014;
+      }
+      .net div:nth-child(2) { margin-left: 1.5em; }
+      .net div:nth-child(3) { margin-left: 3em; }
+      .net div:nth-child(4) { margin-left: 4.5em; border-color: var(--gold); background: #f2c46d22; }
+      .net small {
+        color: var(--cream-soft);
+        margin-left: 0.5em;
+      }
+      .small-steps {
+        font-size: 0.85em;
+      }
+      .four {
+        list-style: none;
+        margin: 0.3em 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45em;
+      }
+      .four li {
+        border-left: 5px solid var(--violet);
+        padding: 0.15em 0.8em;
+        background: #ffffff08;
+        border-radius: 0 12px 12px 0;
+      }
+      .four li:last-child {
+        border-color: var(--gold);
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.35em 2vw;
+        font-size: 0.78em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tools li {
+        border-bottom: 1.5px dashed #a98bd655;
+        padding-bottom: 0.25em;
+      }
+      .tools b {
+        display: block;
+        color: var(--gold);
+      }
+      .tools span {
+        color: var(--cream-soft);
+        font-size: 0.85em;
+      }
+      .hw {
+        margin-top: 1em;
+        padding: 0.6em 0.9em;
+        border: 2px dashed var(--violet);
+        border-radius: 14px;
+        font-size: 0.85em;
+        color: var(--cream);
+      }
+      .gal4 {
+          grid-template-columns: repeat(2, 1fr);
+          max-width: 70vw;
+        }
+        .art {
+          max-height: 30vh;
+        }
+        .venn {
+          width: 100%;
+        }
+        .slide {
+          overflow-y: auto;
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </body>
+</html>
