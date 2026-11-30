@@ -1,12 +1,12 @@
 /**
  * 01 AI 陪你做研究：兩天工作坊的資料。
- * 議程、課前清單、每一站的提示詞都在這裡；講稿在 s1-script.md（之後 s2…s6）。
+ * 議程、課前清單、每一站的提示詞都在這裡；講稿在 s1-script.md（之後 s2…s5）。
  */
 
 export const workshop = {
   slug: "ai-research",
   title: "AI 陪你做研究",
-  sub: "兩天工作坊：從一個臨床疑問，走到一份自審過的研究計畫",
+  sub: "兩天工作坊：從一個臨床疑問，走到一段自己寫、AI 只幫忙潤飾的文獻探討",
   tools: "Claude 或 ChatGPT（免費版也可以）",
   topicRule: "題目自己找：從你在臨床上卡住的那一刻開始。",
 };
@@ -28,15 +28,13 @@ export const agenda = [
   },
   {
     day: "第二天",
-    theme: "從證據到寫成計畫",
+    theme: "從證據到寫成文獻探討",
     rows: [
       { time: "09:00–09:15", what: "回顧第一天", station: 0 },
       { time: "09:15–10:45", what: "第 4 站　整理證據", station: 4 },
       { time: "10:45–11:05", what: "休息", station: 0 },
       { time: "11:05–12:35", what: "第 5 站　寫作：AI 改語氣，不改主張", station: 5 },
-      { time: "12:35–13:35", what: "午餐", station: 0 },
-      { time: "13:35–15:05", what: "第 6 站　研究計畫書與補助提案", station: 6 },
-      { time: "15:05–15:30", what: "成果分享、收尾", station: 0 },
+      { time: "12:35–13:05", what: "成果分享、收尾", station: 0 },
     ],
   },
 ];
@@ -65,7 +63,6 @@ export const stations = [
   { no: 3, title: "讀文獻：筆記長在 Obsidian", output: "三篇有評讀、能回到原文的筆記", ready: true },
   { no: 4, title: "整理證據", output: "一張文獻矩陣", ready: true },
   { no: 5, title: "寫作：AI 改語氣，不改主張", output: "一段 APA 7 檢查過的文獻探討", ready: true },
-  { no: 6, title: "研究計畫書與補助提案", output: "一份自審紀錄＋AI 使用聲明", ready: false },
 ];
 
 /* ── 第 1 站 ─────────────────────────────────────────── */

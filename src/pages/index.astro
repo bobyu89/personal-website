@@ -116,7 +116,7 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.sub
       <div class="grid">
         {
           openCourses.map((c, i) => (
-            <a class="card item reveal" href={c.href} rel="noopener" style={`transition-delay:${i * 60}ms`}>
+            <a class="card item reveal" href={href(c.href)} rel={ext(c.href) ? "noopener" : undefined} style={`transition-delay:${i * 60}ms`}>
               <Leaf tone={c.tone} size="2.4rem" rotate={20} class="corner" />
               <span class="tag">{c.tag}</span>
               <h3>{c.title}</h3>
