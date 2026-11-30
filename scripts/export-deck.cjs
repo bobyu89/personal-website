@@ -38,6 +38,11 @@ const DECKS = [
     title: "第 4 站　整理證據",
   },
   {
+    url: "/workshop/ai-research/5/slides/",
+    out: "public/files/workshop-01/s5-slides",
+    title: "第 5 站　寫作：AI 改語氣，不改主張",
+  },
+  {
     url: "/workshop/ai-research/tools/slides/",
     out: "public/files/workshop-01/tools-slides",
     title: "工具準備站：從下載到第一篇 AI 筆記",

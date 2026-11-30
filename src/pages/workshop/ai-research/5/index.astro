@@ -1,0 +1,637 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import { workshop, s5 } from "../../../../data/workshop-01";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}workshop/${workshop.slug}/`;
+---
+
+<Base title={`第 5 站學習單｜${workshop.title}｜Bob 的學習森林`} description="第 5 站：寫作，AI 改語氣不改主張。段落骨架、潤飾提示詞、前後比對器、APA 7 檢查清單。內容只存在你自己的瀏覽器。" current="new">
+  <div class="wrap ws" data-ws>
+    <p class="crumb"><a href={root}>← 回工作坊</a></p>
+
+    <header class="ws-head">
+      <p class="eyebrow">第 5 站　學習單</p>
+      <h1>寫作：AI 改語氣，不改主張</h1>
+      <p class="lede">每一句是一股毛線，一段文獻探討是一件毛衣。段落你自己先織完，AI 只能把線整理順；圖案（主張）改了，就拆掉重來。這裡打的字只存在這台電腦的瀏覽器。</p>
+      <p class="actions">
+        <button type="button" class="btn btn-primary" data-print>存成 PDF／列印</button>
+        <button type="button" class="btn btn-quiet" data-clear>全部清除</button>
+        {s5.links.map((l) => <a class="btn btn-quiet" href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+      </p>
+    </header>
+
+    <section class="card sec">
+      <h2><span class="n">1</span>段落骨架：四股線</h2>
+      <p class="hint" data-from-s4>第 4 站在同一台電腦上寫過的四句話會自動帶進來。改成完整的句子，每一句證據都要附（作者，年份）。</p>
+      <div class="frame">
+        {
+          s5.frame.map((f, i) => (
+            <label>
+              <b>{i + 1}　{f.label}</b>
+              <small>{f.hint}</small>
+              <textarea rows="3" data-k={`f-${f.k}`} />
+            </label>
+          ))
+        }
+      </div>
+      <p class="actions">
+        <button type="button" class="btn btn-primary" data-join>組成段落</button>
+      </p>
+      <label class="wide"><b>我的段落</b>（可以直接修改）<textarea rows="7" data-k="mine" placeholder="按「組成段落」，四股線會接成一段"></textarea></label>
+      <p class="count" data-count-mine></p>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">2</span>請 AI 潤飾（不改主張）</h2>
+      <p class="hint">提示詞裡已經放好你的段落。貼到 Claude 或 ChatGPT。</p>
+      <pre class="prompt" data-out="pol"></pre>
+      <p class="actions">
+        <button type="button" class="btn btn-primary" data-copy="pol">複製提示詞</button>
+        <a class="btn btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">開 Claude ↗</a>
+        <a class="btn btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">開 ChatGPT ↗</a>
+        <span class="copied" data-copied="pol" aria-live="polite"></span>
+      </p>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">3</span>比對器：AI 改了什麼？</h2>
+      <p class="hint">把 AI 改好的段落貼在這裡（不要貼它的修改說明）。<ins>綠色</ins>是 AI 加的字，<del>紅色劃線</del>是 AI 刪的字。</p>
+      <textarea rows="7" data-k="ai" placeholder="貼上 AI 的版本"></textarea>
+      <div class="alerts" data-alerts aria-live="polite"></div>
+      <div class="diff" data-diff></div>
+      <label class="wide"><b>最後的版本</b>（你決定接受哪些修改）<textarea rows="7" data-k="final"></textarea></label>
+      <p class="actions">
+        <button type="button" class="btn btn-quiet" data-take="mine">從我的版本開始</button>
+        <button type="button" class="btn btn-quiet" data-take="ai">從 AI 的版本開始</button>
+        <button type="button" class="btn btn-quiet" data-copy="final">複製最後的版本</button>
+        <span class="copied" data-copied="final" aria-live="polite"></span>
+      </p>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">4</span>APA 7 檢查清單</h2>
+      <ul class="apa">
+        {
+          s5.apa.map((t, i) => (
+            <li>
+              <label>
+                <input type="checkbox" data-k={`apa-${i}`} />
+                {t}
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="hint">引用多的人，可以用 apa7-master Skill 檢查文中引用和參考文獻有沒有對上。</p>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">5</span>互看：這句的證據是哪一篇？</h2>
+      <p class="hint">交換段落。對方指著每一句問：「這句的證據是哪一篇？」說不出來的句子，要刪，或補引用。</p>
+      <label class="wide">被問倒的句子<textarea rows="2" data-k="peer"></textarea></label>
+    </section>
+
+    <section class="card sec">
+      <h2><span class="n">6</span>AI 使用紀錄（第 6 站會用到）</h2>
+      <div class="frame">
+        {
+          s5.log.map((x) => (
+            <label>
+              <b>{x.label}</b>
+              <textarea rows="2" data-k={`log-${x.k}`} />
+            </label>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { s5 } from "../../../../data/workshop-01";
+  const KEY = "forest-ws01-s5";
+  let st: Record<string, any> = {};
+  try {
+    st = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+  } catch {
+    st = {};
+  }
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(st));
+    } catch {}
+  };
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const fields = Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-k]"));
+
+  // 第 4 站的四句話帶進骨架
+  try {
+    const s4 = JSON.parse(localStorage.getItem("forest-ws01-s4") || "{}");
+    let got = 0;
+    const map: Record<string, string> = { claim: s4["s-say"], split: [s4["s-split"], s4["s-why"]].filter(Boolean).join("；"), gap: s4["s-gap"] };
+    Object.entries(map).forEach(([k, val]) => {
+      if (val && !st[`f-${k}`]) {
+        st[`f-${k}`] = val;
+        got++;
+      }
+    });
+    if (got) $("[data-from-s4]").textContent = `已經從第 4 站帶入 ${got} 格。改成完整的句子，每一句證據都要附（作者，年份）。`;
+  } catch {}
+
+  fields.forEach((el) => {
+    const k = el.dataset.k!;
+    if (el instanceof HTMLInputElement && el.type === "checkbox") el.checked = !!st[k];
+    else if (typeof st[k] === "string") el.value = st[k];
+  });
+  const v = (k: string) => {
+    const el = document.querySelector<HTMLInputElement>(`[data-k="${k}"]`);
+    return el ? el.value.trim() : "";
+  };
+
+  // ── 比對 ───────────────────────────────────────
+  const tokens = (s: string) => s.match(/[A-Za-z]+|\d+(?:\.\d+)?|\s+|[\s\S]/g) || [];
+  const diff = (a: string[], b: string[]) => {
+    const n = a.length, m = b.length;
+    if (n * m > 4_000_000) return null;
+    const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const out: { t: "=" | "+" | "-"; s: string }[] = [];
+    let i = 0, j = 0;
+    const push = (t: "=" | "+" | "-", s: string) => {
+      const last = out[out.length - 1];
+      if (last && last.t === t) last.s += s;
+      else out.push({ t, s });
+    };
+    while (i < n && j < m) {
+      if (a[i] === b[j]) push("=", a[i++]), j++;
+      else if (dp[i + 1][j] >= dp[i][j + 1]) push("-", a[i++]);
+      else push("+", b[j++]);
+    }
+    while (i < n) push("-", a[i++]);
+    while (j < m) push("+", b[j++]);
+    return out;
+  };
+  const cites = (s: string) =>
+    new Map((s.match(/[（(][^（）()]*?\d{4}[a-z]?[^（）()]*?[）)]/g) || []).map((c) => [c.replace(/\s+/g, "").replace(/（/g, "(").replace(/）/g, ")").replace(/，/g, ","), c.trim()] as [string, string]));
+  const nums = (s: string) => {
+    const noCite = s.replace(/[（(][^（）()]*?\d{4}[a-z]?[^（）()]*?[）)]/g, "");
+    return (noCite.match(/\d+(?:\.\d+)?%?/g) || []).sort();
+  };
+  const strong = ["顯著", "證實", "證明", "必然", "一定", "明顯", "大幅", "確實", "充分", "毫無疑問", "強烈"];
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const render = () => {
+    const mine = v("mine");
+    $("[data-out=pol]").textContent = s5.polishPrompt.replace("{para}", mine || "（先在第 1 步組成段落）");
+    $("[data-count-mine]").textContent = mine ? `${mine.replace(/\s/g, "").length} 字，引用 ${cites(mine).size} 處` : "";
+    const ai = v("ai");
+    const box = $("[data-diff]"), al = $("[data-alerts]");
+    if (!mine || !ai) {
+      box.innerHTML = "";
+      al.innerHTML = "";
+      return;
+    }
+    const d = diff(tokens(mine), tokens(ai));
+    box.innerHTML = d
+      ? d.map((x) => (x.t === "=" ? esc(x.s) : x.t === "+" ? `<ins>${esc(x.s)}</ins>` : `<del>${esc(x.s)}</del>`)).join("")
+      : "段落太長，比對器先不比對。請分成兩段再試。";
+    const ca = cites(mine), cb = cites(ai);
+    const lost = [...ca].filter(([k]) => !cb.has(k)).map(([, c]) => c), added = [...cb].filter(([k]) => !ca.has(k)).map(([, c]) => c);
+    const na = nums(mine), nb = nums(ai);
+    const numChanged = na.join("|") !== nb.join("|");
+    const newStrong = strong.filter((w) => ai.includes(w) && !mine.includes(w));
+    const items: string[] = [];
+    if (lost.length) items.push(`<li class="bad">引用不見了：${esc(lost.join("、"))}</li>`);
+    if (added.length) items.push(`<li class="bad">出現新的引用：${esc(added.join("、"))}（你沒寫的，先查證或刪掉）</li>`);
+    if (numChanged) items.push(`<li class="bad">數字變了：你的是 ${esc(na.join("、") || "沒有")}；AI 的是 ${esc(nb.join("、") || "沒有")}</li>`);
+    if (newStrong.length) items.push(`<li class="mid">語氣可能變強了：AI 加了「${esc(newStrong.join("」「"))}」</li>`);
+    if (!items.length) items.push(`<li class="ok">引用、數字都一樣，也沒有加強語氣的字。還是要一句一句讀：主張有沒有變？</li>`);
+    al.innerHTML = `<ul>${items.join("")}</ul>`;
+  };
+
+  fields.forEach((el) => {
+    const h = () => {
+      st[el.dataset.k!] = el instanceof HTMLInputElement && el.type === "checkbox" ? el.checked : el.value;
+      save();
+      render();
+    };
+    el.addEventListener("input", h);
+    el.addEventListener("change", h);
+  });
+  const setVal = (k: string, val: string) => {
+    const el = $(`[data-k="${k}"]`) as HTMLTextAreaElement;
+    el.value = val;
+    st[k] = val;
+    save();
+    render();
+  };
+  $("[data-join]").addEventListener("click", () => {
+    const parts = s5.frame.map((f) => v(`f-${f.k}`)).filter(Boolean).map((t) => (/[。！？.!?]$/.test(t) ? t : t + "。"));
+    if (!parts.length) return;
+    if (v("mine") && !confirm("要用骨架重新組成段落嗎？目前「我的段落」會被取代。")) return;
+    setVal("mine", parts.join(""));
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-take]").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (v("final") && !confirm("「最後的版本」會被取代，確定嗎？")) return;
+      setVal("final", v(b.dataset.take!));
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const which = b.dataset.copy!;
+      const text = which === "pol" ? $("[data-out=pol]").textContent || "" : v("final");
+      const o = $(`[data-copied="${which}"]`);
+      try {
+        await navigator.clipboard.writeText(text);
+        o.textContent = text ? "已複製" : "還是空的";
+      } catch {
+        o.textContent = "請手動選取文字複製";
+      }
+      setTimeout(() => (o.textContent = ""), 2500);
+    }),
+  );
+  $("[data-print]").addEventListener("click", () => window.print());
+  $("[data-clear]").addEventListener("click", () => {
+    if (!confirm("確定要清除這一站寫的所有內容嗎？")) return;
+    st = {};
+    save();
+    fields.forEach((el) => {
+      if (el instanceof HTMLInputElement && el.type === "checkbox") el.checked = false;
+      else el.value = "";
+    });
+    render();
+  });
+  render();
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.4rem;
+  }
+  .ws-head h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0.2rem 0 0.4rem;
+  }
+  .lede {
+    color: var(--ink-soft);
+    max-width: 44rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .rules {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1.5rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  @media (min-width: 52rem) {
+    .rules {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .rules li {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .rules b {
+    display: block;
+    color: var(--rust-deep);
+  }
+  .sec {
+    padding: clamp(1.1rem, 3vw, 1.8rem);
+    margin-bottom: 1.2rem;
+  }
+  .sec h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+  }
+  .n {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-size: 1rem;
+    background: var(--ginkgo);
+    border: 2px solid var(--ginkgo-deep);
+  }
+  .hint {
+    color: var(--ink-soft);
+  }
+  textarea,
+  input:not([type="radio"]):not([type="checkbox"]) {
+    font: inherit;
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fffdf6;
+    color: var(--ink);
+  }
+  textarea:focus,
+  input:focus {
+    outline: 3px solid #3f6b4d55;
+    border-color: var(--moss);
+  }
+  .moments {
+    margin: 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .moments > li > label:first-child {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    color: var(--moss-deep);
+    cursor: pointer;
+  }
+  .ideas {
+    margin-top: 1rem;
+  }
+  .ideas summary {
+    cursor: pointer;
+    color: var(--rust-deep);
+  }
+  .types {
+    display: grid;
+    gap: 0.7rem;
+  }
+  @media (min-width: 46rem) {
+    .types {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .type {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .type:has(input:checked) {
+    border-color: var(--moss);
+    background: #3f6b4d12;
+  }
+  .type b,
+  .type small {
+    display: block;
+  }
+  .type small {
+    color: var(--ink-soft);
+  }
+  .prompt {
+    white-space: pre-wrap;
+    font-family: var(--sans);
+    font-size: 0.98rem;
+    background: #fffdf6;
+    border: 1.5px dashed var(--line);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin: 0.6rem 0;
+  }
+  .copied {
+    color: var(--moss-deep);
+    font-weight: 700;
+  }
+  .tip {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .grid4 {
+    display: grid;
+    gap: 0.8rem;
+  }
+  @media (min-width: 46rem) {
+    .grid4 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .cell b {
+    display: block;
+    color: var(--moss-deep);
+    margin-bottom: 0.2rem;
+  }
+  .sentence {
+    margin: 1.2rem 0 0.4rem;
+    padding: 0.8rem 1rem;
+    background: #f3cf6340;
+    border-left: 5px solid var(--ginkgo);
+    border-radius: 0 12px 12px 0;
+    font-size: 1.15rem;
+  }
+  .sentence b {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--rust-deep);
+  }
+  .old h3 {
+    font-size: 1.05rem;
+    margin-top: 0.8rem;
+  }
+  .old ol {
+    margin: 0;
+    padding-left: 1.3rem;
+  }
+  .old li {
+    color: var(--ink-soft);
+    margin-bottom: 0.3rem;
+  }
+  .x {
+    margin-left: 0.6rem;
+    font: inherit;
+    font-size: 0.8rem;
+    border: none;
+    background: none;
+    color: var(--rust);
+    cursor: pointer;
+  }
+  .empty {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .finer {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .row {
+    display: grid;
+    gap: 0.3rem 1rem;
+    align-items: center;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  @media (min-width: 52rem) {
+    .row {
+      grid-template-columns: 1.4fr auto 1.2fr;
+    }
+  }
+  .q {
+    margin: 0;
+  }
+  .q b {
+    font-family: var(--display);
+    color: var(--rust);
+    margin-right: 0.3rem;
+  }
+  .q small {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .marks {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .marks label {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+  .fill {
+    line-height: 2.4;
+  }
+  .fill input {
+    width: min(16rem, 100%) !important;
+    display: inline-block;
+    margin: 0 0.3rem;
+  }
+  .frame {
+    display: grid;
+    gap: 0.8rem;
+  }
+  @media (min-width: 52rem) {
+    .frame {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .frame label,
+  .wide {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .frame b,
+  .wide b {
+    color: var(--moss-deep);
+  }
+  .frame small {
+    color: var(--ink-soft);
+  }
+  .wide {
+    margin-top: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .count {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 0.3rem 0 0;
+  }
+  ins {
+    background: #3f6b4d2e;
+    text-decoration: underline;
+    text-decoration-color: var(--moss);
+    text-underline-offset: 3px;
+  }
+  del {
+    background: #b4552d22;
+    color: var(--rust-deep);
+  }
+  .diff {
+    margin-top: 0.8rem;
+    padding: 0.9rem 1rem;
+    border: 1.5px dashed var(--line);
+    border-radius: 12px;
+    background: #fffdf6;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .diff:empty {
+    display: none;
+  }
+  .alerts ul {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .alerts li {
+    padding: 0.45rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+  .alerts .bad {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+  }
+  .alerts .mid {
+    background: #f3cf6340;
+    border-left: 4px solid var(--ginkgo);
+  }
+  .alerts .ok {
+    background: #3f6b4d14;
+    border-left: 4px solid var(--moss);
+  }
+  .apa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .apa label {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .apa input {
+    margin-top: 0.35rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--moss);
+    flex: none;
+  }
+  @media print {
+    :global(.top),
+    :global(.foot),
+    :global(.falling),
+    .crumb,
+    .actions,
+    .ideas,
+    .x,
+    .tip {
+      display: none !important;
+    }
+    .sec {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+</style>

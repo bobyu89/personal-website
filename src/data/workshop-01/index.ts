@@ -64,7 +64,7 @@ export const stations = [
   { no: 2, title: "找文獻：檢索式自己跑", output: "一張可以重跑的檢索紀錄表", ready: true },
   { no: 3, title: "讀文獻：筆記長在 Obsidian", output: "三篇有評讀、能回到原文的筆記", ready: true },
   { no: 4, title: "整理證據", output: "一張文獻矩陣", ready: true },
-  { no: 5, title: "寫作：AI 改語氣，不改主張", output: "一段 APA 7 檢查過的文獻探討", ready: false },
+  { no: 5, title: "寫作：AI 改語氣，不改主張", output: "一段 APA 7 檢查過的文獻探討", ready: true },
   { no: 6, title: "研究計畫書與補助提案", output: "一份自審紀錄＋AI 使用聲明", ready: false },
 ];
 
@@ -242,5 +242,44 @@ export const s4 = {
   links: [
     { label: "工具準備站", href: "../tools/" },
     { label: "PRISMA 2020 流程圖（官方）", href: "https://www.prisma-statement.org/prisma-2020-flow-diagram" },
+  ],
+};
+
+/* ── 第 5 站（毛線工坊主題：織一段文獻探討） ─────────────── */
+
+export const s5 = {
+  // 段落骨架：四股線織成一段
+  frame: [
+    { k: "claim", label: "主張句", hint: "這一段要讓讀者相信什麼？一句話。", from: "say" },
+    { k: "evid", label: "證據句（附引用）", hint: "哪幾篇支持？寫出（作者，年份）。", from: "" },
+    { k: "split", label: "分岔與原因", hint: "哪裡不一致？可能的原因？", from: "split" },
+    { k: "gap", label: "缺口", hint: "還沒被回答的是什麼？（你的研究要站的位置）", from: "gap" },
+  ],
+  polishPrompt: `下面是我寫的一段文獻探討。請幫我把文字改得更通順、更像學術寫作。
+
+規則：
+1. 不要改變任何主張、結論或因果方向。
+2. 不要加入我沒寫的事實、數字、研究或引用。
+3. 所有（作者，年份）的引用原樣保留，不要改、不要刪、不要新增。
+4. 改完後，條列你改了哪些地方、為什麼改。
+
+我的段落：
+{para}`,
+  apa: [
+    "文中引用格式一致：（作者，年份）或 作者（年份）",
+    "1–2 位作者每次都列出；3 位以上從第一次就寫「第一作者等」／「et al.」",
+    "同一個括號引用多篇時，依第一作者姓氏排序，用分號隔開",
+    "文中每一個引用，參考文獻都找得到；參考文獻每一篇，文中都有引用",
+    "直接引用原句時，加上頁碼",
+    "參考文獻有 DOI 的，寫成 https://doi.org/ 開頭的網址",
+  ],
+  log: [
+    { k: "tool", label: "我用了哪個 AI" },
+    { k: "did", label: "AI 幫我做了什麼" },
+    { k: "kept", label: "我沒有接受的修改" },
+  ],
+  links: [
+    { label: "APA 7 官方：文中引用", href: "https://apastyle.apa.org/style-grammar-guidelines/citations" },
+    { label: "apa7-master Skill", href: "https://github.com/bobyu89/nursing-claude-skills" },
   ],
 };
