@@ -3,7 +3,7 @@ import "@fontsource/iansui/400.css";
 import "@fontsource/young-serif/400.css";
 import "../../../../../styles/global.css";
 import { course, trio } from "../../../../../data/obsidian-course";
-import { wsParts, wsSteps, wsRules, demoDois, dailyFlow, wsCheck } from "../../../../../data/obsidian-course/workshop";
+import { wsParts, wsSteps, wsRules, demoDois, dailyFlow, wsCheck, openrouterIntro } from "../../../../../data/obsidian-course/workshop";
 import sizes from "../../../../../data/obsidian-course/img.json";
 
 // 實體工作坊投影：帶學員一步一步做完。畫面都是實際操作的截圖。
@@ -55,15 +55,43 @@ const flow = wsParts.flatMap((p) => [
       {
         flow.map((x) =>
           x.kind === "part" ? (
-            <section class="slide divider" aria-label={`第 ${x.p.no} 段`} data-part={x.p.no}>
-              <span class="big-no">{x.p.no}</span>
-              <h1>{x.p.title}</h1>
-              <ol class="part-list">
-                {wsSteps.filter((s) => s.part === x.p.no).map((s) => (
-                  <li>{s.title}</li>
-                ))}
-              </ol>
-            </section>
+            <>
+              <section class="slide divider" aria-label={`第 ${x.p.no} 段`} data-part={x.p.no}>
+                <span class="big-no">{x.p.no}</span>
+                <h1>{x.p.title}</h1>
+                <ol class="part-list">
+                  {wsSteps.filter((s) => s.part === x.p.no).map((s) => (
+                    <li>{s.title}</li>
+                  ))}
+                </ol>
+              </section>
+              {x.p.no === 3 && (
+                <>
+                  <section class="slide" aria-label="OpenRouter 是什麼" data-part="3">
+                    <div class="side">
+                      <div>
+                        <p class="eyebrow">先認識</p>
+                        <h2>OpenRouter 是什麼？</h2>
+                        <p class="lead">像一張<b>悠遊卡</b>：一張卡，就能搭很多家公司的車，有些路線還免費。</p>
+                        <dl class="kv">{openrouterIntro.what.map((w) => <><dt>{w.k}</dt><dd>{w.d}</dd></>)}</dl>
+                      </div>
+                      <figure class="shot"><img src={pic("ws-or-home")} alt="OpenRouter 首頁：The future is multi-model，600+ models" /></figure>
+                    </div>
+                  </section>
+                  <section class="slide" aria-label="為什麼用 OpenRouter" data-part="3">
+                    <div class="side">
+                      <div>
+                        <p class="eyebrow">先認識</p>
+                        <h2>為什麼用它？</h2>
+                        <dl class="kv">{openrouterIntro.why.map((w) => <><dt>{w.k}</dt><dd>{w.d}</dd></>)}</dl>
+                        <p class="warn">{openrouterIntro.caution}</p>
+                      </div>
+                      <figure class="shot"><img src={pic("ws-or-free")} alt="OpenRouter 的免費模型路由 openrouter/free，ZotMax 預設用它" /><figcaption class="src">{openrouterIntro.source}</figcaption></figure>
+                    </div>
+                  </section>
+                </>
+              )}
+            </>
           ) : (
             <section class="slide" aria-label={x.s.title} data-part={x.s.part}>
               <div class={wide(x.s.img) ? "stack" : "side"}>
@@ -71,6 +99,7 @@ const flow = wsParts.flatMap((p) => [
                   <div>
                     <span class="num">步驟 {x.i + 1}／{total}</span>
                     <h2>{x.s.title}</h2>
+                    <p class="why"><b>為什麼</b>{x.s.why}</p>
                   </div>
                   <div>
                     <ol class="do">{x.s.do.map((t) => <li>{t}</li>)}</ol>
@@ -584,6 +613,35 @@ const flow = wsParts.flatMap((p) => [
         display: grid;
         gap: 0.3em;
         font-size: 0.72em;
+      }
+      .why {
+        margin: -0.2em 0 0.7em;
+        font-size: 0.82em;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+      .why b {
+        display: inline-block;
+        margin-right: 0.5em;
+        padding: 0 0.5em;
+        border-radius: 999px;
+        background: var(--moss);
+        color: #fff;
+        font-size: 0.8em;
+        font-weight: 400;
+      }
+      .kv {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.5em 1em;
+        margin: 0.8em 0 0;
+      }
+      .kv dt {
+        color: var(--rust);
+        font-family: var(--display);
+      }
+      .kv dd {
+        margin: 0;
       }
       .do.big {
         font-size: 1.1em;

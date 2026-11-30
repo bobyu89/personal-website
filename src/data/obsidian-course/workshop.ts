@@ -13,6 +13,8 @@
 export interface WsStep {
   part: number;
   title: string;
+  /** 為什麼要做這一步：一句話 */
+  why: string;
   do: string[];
   img: string;
   /** 圖在哪個資料夾：oc＝obsidian-course，zm＝zotmax */
@@ -26,7 +28,7 @@ export interface WsStep {
 export const wsParts = [
   { no: 1, title: "裝好 Obsidian 和 Zotero" },
   { no: 2, title: "裝 ZotMax" },
-  { no: 3, title: "申請 OpenRouter API key" },
+  { no: 3, title: "認識 OpenRouter，拿 API key" },
   { no: 4, title: "跑設定精靈" },
   { no: 5, title: "讓 AI 寫讀書筆記" },
   { no: 6, title: "自己查核" },
@@ -35,9 +37,9 @@ export const wsParts = [
 
 /** 開場的三條規則 */
 export const wsRules = [
-  { t: "不放病人資料", d: "筆記、Zotero、送給 AI 的內容，都不能有病人資料，去掉名字的也不行。" },
-  { t: "API key 不外流", d: "它跟信用卡一樣，誰拿到誰就能用。不要貼到群組、簡報或截圖裡。" },
-  { t: "AI 寫的是初稿", d: "每一句都要對回原文。今天最後一段就是在練這件事。" },
+  { t: "不放病人資料", d: "去掉名字的也不行。" },
+  { t: "API key 不外流", d: "它像信用卡，誰拿到誰能用。" },
+  { t: "AI 寫的是初稿", d: "每一句都要對回原文。" },
 ];
 
 /** 三篇開放取用的示範文獻（跟課前準備頁相同） */
@@ -47,208 +49,245 @@ export const demoDois = [
   { doi: "10.1186/s12877-024-04882-w", what: "Xiong 等（2024），長者害怕跌倒的盛行率與危險因子，BMC Geriatrics" },
 ];
 
+/** OpenRouter 介紹（第 3 段開頭的兩頁） */
+export const openrouterIntro = {
+  what: [
+    { k: "一張卡", d: "一個帳號、一把 key" },
+    { k: "很多家", d: "OpenAI、Anthropic、Google、NVIDIA… 600 多種模型" },
+    { k: "有免費的", d: "免費模型不用錢，也不用綁信用卡" },
+  ],
+  why: [
+    { k: "不用花錢", d: "免費模型每天 50 次，上課夠用" },
+    { k: "不用綁卡", d: "學員不會卡在信用卡這一關" },
+    { k: "隨時換模型", d: "改一個設定就好，不用重新申請" },
+  ],
+  caution: "免費模型可能保留你送出的內容：病人資料一律不送。",
+  source: "額度：OpenRouter 官方文件 Limits；模型數：openrouter.ai 首頁（2026-11-30）",
+};
+
 export const wsSteps: WsStep[] = [
   /* 1 裝好 Obsidian 和 Zotero */
   {
     part: 1,
     title: "下載 Obsidian",
-    do: ["打開 obsidian.md/download", "按「Download for Windows」（Mac 會顯示 Mac 版）", "照一般程式安裝"],
+    why: "Obsidian 是筆記本，AI 寫好的讀書筆記會放進來。",
+    do: ["打開 obsidian.md/download", "按 Download for Windows", "照一般程式安裝"],
     img: "ws-ob-download",
-    note: "線上課已經裝好的，這一段可以跳過，幫旁邊的人。",
+    note: "線上課裝好了的，跳過這段。",
   },
   {
     part: 1,
     title: "建立儲存庫",
-    do: ["打開 Obsidian，選「建立新的儲存庫」→「建立」", "儲存庫名稱：研究筆記", "位置：按「瀏覽」"],
+    why: "儲存庫就是放筆記的資料夾。",
+    do: ["按「建立新的儲存庫」", "名稱：研究筆記", "位置：按「瀏覽」"],
     img: "ob-02-vault",
   },
   {
     part: 1,
     title: "位置選「文件」",
-    do: ["左邊點「文件」", "按「選擇資料夾」", "回到 Obsidian，按「建立」"],
+    why: "放在好找的地方，等一下 ZotMax 要找到它。",
+    do: ["左邊點「文件」", "按「選擇資料夾」", "回到 Obsidian 按「建立」"],
     img: "ws-ob-picker",
-    note: "路徑會是 C:\\Users\\你的名字\\Documents\\研究筆記。等一下 ZotMax 要找到它。",
   },
   {
     part: 1,
-    title: "建 PARA 四個資料夾",
-    do: ["按「新增資料夾」", "建「1 專案」「2 領域」「3 資源」「4 封存」"],
+    title: "建四個資料夾",
+    why: "PARA：照「要拿來做什麼」分類，之後好找。",
+    do: ["按「新增資料夾」", "1 專案、2 領域、3 資源、4 封存"],
     img: "ob-04-new-folder",
-    note: "ZotMax 會自己多建一個「Zotero」資料夾，放文獻筆記。",
+    note: "ZotMax 會自己再建一個「Zotero」資料夾。",
   },
   {
     part: 1,
     title: "下載 Zotero 10",
-    do: ["打開 zotero.org/download", "左邊下載 Zotero 10，照一般程式安裝", "右邊的 Connector 也裝起來"],
+    why: "Zotero 是書櫃，幫你收文獻、記好作者年份。",
+    do: ["打開 zotero.org/download", "下載 Zotero 10，安裝", "右邊的 Connector 也裝"],
     img: "zm-01-zotero-win",
     from: "zm",
   },
   {
     part: 1,
-    title: "放三篇文獻進 Zotero",
-    do: ["① 按上方的魔術棒", "② 貼上 DOI，按 Enter", "三篇都加進來"],
+    title: "放三篇文獻",
+    why: "書櫃要先有書，AI 才有東西可以讀。",
+    do: ["① 按魔術棒", "② 貼上 DOI，按 Enter", "三篇都加進來"],
     img: "ws-add-doi",
     dois: true,
-    note: "有開放取用的 PDF，Zotero 會自動下載。",
+    note: "有開放取用的 PDF，Zotero 會自己下載。",
   },
 
   /* 2 裝 ZotMax */
   {
     part: 2,
-    title: "下載 ZotMax（.xpi 檔）",
-    do: ["打開 ZotMax 的下載頁", "在 Assets 點 zotero-bridge-x.y.z.xpi", "存在「下載」資料夾，不用解壓縮"],
+    title: "下載 ZotMax",
+    why: "ZotMax 是小幫手，把書櫃的文獻搬進筆記本。",
+    do: ["打開 ZotMax 下載頁", "點 zotero-bridge-x.y.z.xpi", "存在「下載」，不用解壓縮"],
     img: "zm-03-zotmax-release",
     from: "zm",
-    warn: "用 Firefox：在連結上按右鍵 →「另存連結為…」。",
+    warn: "用 Firefox：右鍵 →「另存連結為…」。",
   },
   {
     part: 2,
     title: "打開附加元件",
-    do: ["Zotero 上方選單：工具", "附加元件"],
+    why: "ZotMax 是 Zotero 的外掛，要從這裡裝。",
+    do: ["Zotero 選單：工具", "附加元件"],
     img: "zm-04-tools-menu",
     from: "zm",
   },
   {
     part: 2,
     title: "從檔案安裝",
-    do: ["右上角的齒輪", "Install Plugin From File…"],
+    why: "剛剛下載的是檔案，所以選「從檔案」。",
+    do: ["右上角齒輪", "Install Plugin From File…"],
     img: "zm-05-gear",
     from: "zm",
   },
   {
     part: 2,
-    title: "選剛剛下載的 .xpi",
-    do: ["到「下載」資料夾", "選 zotero-bridge-x.y.z.xpi", "按 Open（開啟）"],
+    title: "選 .xpi 檔",
+    why: "就是剛剛下載的那個。",
+    do: ["到「下載」資料夾", "選 zotero-bridge-x.y.z.xpi", "按 Open"],
     img: "zm-06-pick-xpi",
     from: "zm",
   },
   {
     part: 2,
     title: "裝好了",
-    do: ["清單出現 ZotMax", "開關是藍色＝啟用"],
+    why: "開關是藍色，代表 ZotMax 開著。",
+    do: ["清單出現 ZotMax", "開關是藍色"],
     img: "zm-07-installed",
     from: "zm",
-    note: "裝好後 ZotMax 會打開設定精靈。先把它放著，我們先去拿 API key。",
+    note: "設定精靈會跳出來。先放著，去拿 API key。",
   },
 
   /* 3 OpenRouter */
   {
     part: 3,
     title: "到 OpenRouter 註冊",
-    do: ["打開 openrouter.ai", "右上角按「Sign up」"],
+    why: "要有帳號，才能拿 key。",
+    do: ["打開 openrouter.ai", "右上角 Sign up"],
     img: "ws-or-home",
-    note: "OpenRouter：一個帳號，就能用很多家公司的 AI 模型，也有免費的。",
   },
   {
     part: 3,
-    title: "用 Google 帳號登入",
-    do: ["四個圖示裡，按 Google 的「G」", "選你的 Google 帳號"],
+    title: "用 Google 登入",
+    why: "最快，不用另外記密碼。",
+    do: ["按 Google 的「G」", "選你的帳號"],
     img: "ws-or-signin",
-    note: "沒有 Google 帳號也可以在下面填 email。",
   },
   {
     part: 3,
-    title: "到 API keys 頁",
-    do: ["左邊選「Keys」", "右上角按「+ New key」"],
+    title: "到 Keys 頁",
+    why: "key 都在這裡建、在這裡刪。",
+    do: ["左邊選 Keys", "右上角 + New key"],
     img: "ws-or-keys",
-    warn: "剛登入第一次按建立，如果跳出「No user or org id found in auth cookie」：重新整理頁面，再按一次。",
+    warn: "跳出 No user or org id found：重新整理，再按一次。",
   },
   {
     part: 3,
-    title: "填名稱、到期、額度上限",
-    do: ["① Name：AI課程", "② Expiration：30 days", "③ Credit limit：選 Custom amount，填 1"],
+    title: "填三個欄位",
+    why: "設到期和上限：就算 key 外流，損失也有限。",
+    do: ["① Name：AI課程", "② Expiration：30 days", "③ Credit limit：Custom amount，填 1"],
     img: "ws-or-create",
-    note: "三個都是必填。額度上限設 1 美元：就算不小心用到付費模型，最多花 1 美元。",
+    note: "上限 1 美元：最多花 1 美元。",
   },
   {
     part: 3,
     title: "按 Create",
-    do: ["往下捲", "④ 按「Create」"],
+    why: "按下去才會產生 key。",
+    do: ["往下捲", "④ 按 Create"],
     img: "ws-or-create2",
   },
   {
     part: 3,
-    title: "立刻複製、存好",
-    do: ["① sk-or-v1- 開頭的 key 只顯示這一次", "② 按右邊的複製鈕", "先貼到記事本或密碼管理程式"],
+    title: "立刻複製",
+    why: "key 只顯示這一次，關掉就看不到了。",
+    do: ["① sk-or-v1- 開頭", "② 按複製鈕", "貼到記事本存好"],
     img: "ws-or-key-once",
-    warn: "畫面寫著 You will not be able to see it again. 忘了存就刪掉重建一把。",
+    warn: "忘了存：刪掉，再建一把。",
   },
   {
     part: 3,
-    title: "要不要儲值？先不用",
-    do: ["免費模型：沒儲值時每天 50 次，上課夠用", "累計儲值滿 10 美元，免費模型每天 1,000 次", "要儲值時，Credits 頁按「Add credits」"],
+    title: "要儲值嗎？先不用",
+    why: "免費模型每天 50 次，上課夠用。",
+    do: ["不儲值：每天 50 次", "累計儲值滿 10 美元：每天 1,000 次", "要儲值：Credits → Add credits"],
     img: "ws-or-credits",
-    note: "額度來源：OpenRouter 官方文件 Limits（2026-11-30）。",
   },
 
   /* 4 設定精靈 */
   {
     part: 4,
     title: "第 1 步　歡迎",
-    do: ["回到 Zotero 的「ZotMax 設定精靈」", "一共 6 步，大約 3 分鐘", "按「開始設定」"],
+    why: "精靈一步一步帶你接好，大約 3 分鐘。",
+    do: ["回到 Zotero 的設定精靈", "按「開始設定」"],
     img: "ws-wiz1",
-    note: "精靈被 Zotero 蓋住了：從工作列切回來。關掉了：ZotMax 按鈕 › 快速指令（Ctrl+Shift+P）› 打「設定精靈」。",
+    note: "找不到精靈：ZotMax 按鈕 › 快速指令 › 打「設定精靈」。",
   },
   {
     part: 4,
-    title: "第 2 步　選一個起點",
-    do: ["選「研究生引導」（建議新手）", "按「下一步」"],
+    title: "第 2 步　選起點",
+    why: "研究生引導：找文獻和寫作留給你，整理交給它。",
+    do: ["選「研究生引導」", "按「下一步」"],
     img: "ws-wiz2",
-    note: "研究生引導：找文獻與寫作留給你自己，整理、評讀和搜尋連結照常幫你。",
   },
   {
     part: 4,
-    title: "第 3 步　筆記要放在哪裡？",
-    do: ["① 選「Obsidian」", "② 按「選擇資料夾…」，選「文件」裡的「研究筆記」", "③ 看到「是 Obsidian vault」就對了", "④ 按「下一步」"],
+    title: "第 3 步　筆記放哪裡",
+    why: "告訴 ZotMax 筆記本在哪裡。",
+    do: ["① 選 Obsidian", "② 選擇資料夾 → 研究筆記", "③ 看到「是 Obsidian vault」", "④ 下一步"],
     img: "ws-wiz3",
-    warn: "要選「研究筆記」那一層，不是裡面的子資料夾。",
+    warn: "選「研究筆記」那一層，不是裡面的資料夾。",
   },
   {
     part: 4,
-    title: "第 4 步　AI 文獻筆記",
-    do: ["① 服務商選「OpenRouter（有免費模型）」", "② API key 欄貼上剛剛複製的 key", "③ 按「儲存並繼續」"],
+    title: "第 4 步　接上 AI",
+    why: "把 key 交給小幫手，它才能請 AI 寫筆記。",
+    do: ["① 選 OpenRouter", "② 貼上 key", "③ 儲存並繼續"],
     img: "ws-wiz4",
-    note: "這一步沒有選模型的地方，先用預設的免費模型。之後想換，在設定裡改。",
   },
   {
     part: 4,
-    title: "第 5 步　同步一篇看看",
-    do: ["① 按「同步這一篇」", "這次不呼叫 AI，不花錢", "看到「已寫入 Obsidian」，② 按「下一步」"],
+    title: "第 5 步　試一篇",
+    why: "先確認筆記放得進 Obsidian。這次不叫 AI，不花錢。",
+    do: ["① 同步這一篇", "看到「已寫入 Obsidian」", "② 下一步"],
     img: "ws-wiz5",
-    note: "key 能不能用，要等第一次產生 AI 筆記才知道。",
   },
   {
     part: 4,
-    title: "第 6 步　設定好了",
-    do: ["記住這幾個入口：工具列的 ZotMax 按鈕、右側面板、快速指令 Ctrl+Shift+P", "按「完成」"],
+    title: "第 6 步　完成",
+    why: "記住入口，之後自己用得到。",
+    do: ["工具列的 ZotMax 按鈕", "快速指令 Ctrl+Shift+P", "按「完成」"],
     img: "ws-wiz6",
   },
 
   /* 5 AI 寫讀書筆記 */
   {
     part: 5,
-    title: "在文獻上按右鍵",
-    do: ["選一篇文獻，按右鍵", "① ZotMax", "② 「同步到 Notion + Obsidian（沒有 AI 筆記才產生）」"],
+    title: "按右鍵，請 AI 寫",
+    why: "這一項會叫 AI 寫筆記，再同步進 Obsidian。",
+    do: ["在文獻上按右鍵", "① ZotMax", "② 同步到 Notion + Obsidian"],
     img: "ws-menu",
-    note: "名稱寫著 Notion，但只接 Obsidian 也是選這一項：沒有接 Notion 會自動跳過。「只同步到 Obsidian」不會叫 AI。",
+    note: "沒接 Notion 會自動跳過，不用擔心。「只同步到 Obsidian」不會叫 AI。",
   },
   {
     part: 5,
     title: "等 AI 寫完",
-    do: ["右下角顯示「AI 產生筆記中…」", "一篇大約 1 到 3 分鐘", "完成後會跳出提示，寫著完成幾筆"],
+    why: "AI 要讀完整篇，一篇大約 1 到 3 分鐘。",
+    do: ["右下角「AI 產生筆記中…」", "等完成提示"],
     img: "ws-generating",
-    note: "趁等的時候，打開那篇的 PDF 看一下摘要，等一下要對照。",
+    note: "等的時候，先打開 PDF 看摘要。",
   },
   {
     part: 5,
     title: "在 Obsidian 打開",
-    do: ["左邊「Zotero」資料夾裡多了文獻筆記", "① 研究設計、場域、證據等級", "② 一句話　③ PICO　④ 評讀初稿"],
+    why: "一頁看完一篇文獻的重點。",
+    do: ["Zotero 資料夾裡的筆記", "① 研究設計　② 一句話", "③ PICO　④ 評讀初稿"],
     img: "ws-note1",
   },
   {
     part: 5,
     title: "往下看",
-    do: ["主要發現、下一步", "① 點開「AI 文獻筆記」：AI 寫的完整內容", "② 「✍️ 我的筆記」：你的想法寫這裡"],
+    why: "AI 的內容和你的想法分開放。",
+    do: ["① AI 文獻筆記：點開看全部", "② 我的筆記：你寫的放這裡"],
     img: "ws-note2",
     note: "重新同步不會蓋掉「我的筆記」。",
   },
@@ -257,47 +296,41 @@ export const wsSteps: WsStep[] = [
   {
     part: 6,
     title: "AI 也會寫錯",
-    do: ["這篇是系統性回顧", "① AI 卻在括號裡寫 prospective cohort studies", "② 可引用句附頁碼：一句一句對回 PDF"],
+    why: "這是今天實際產生的筆記，不是故意做的錯。",
+    do: ["這篇是系統性回顧", "① AI 卻寫 cohort studies", "② 可引用句有頁碼，可以對"],
     img: "ws-note3",
-    warn: "這是實際產生的筆記，不是故意做的錯誤。AI 寫的是初稿，判斷是你的。",
   },
   {
     part: 6,
     title: "換你查核",
-    do: ["挑一句可引用句，打開 PDF 找到它", "挑一個數字，確認跟原文一樣", "挑一個結論，確認作者真的這樣說", "對不上的，寫在「我的筆記」"],
+    why: "AI 寫初稿，判斷是你的。",
+    do: ["對一句可引用句", "對一個數字", "對一個結論", "對不上的，寫進「我的筆記」"],
     img: "ws-note3",
   },
 
   /* 7 之後怎麼用 */
   {
     part: 7,
-    title: "想換模型、換 key",
-    do: ["Zotero：編輯 › 設定 › ZotMax › AI", "① 服務商　② API key", "③ 模型：空白時用 openrouter/free"],
+    title: "換模型、換 key",
+    why: "免費模型不穩時，可以換一個。",
+    do: ["Zotero：編輯 › 設定 › ZotMax › AI", "① 服務商　② key", "③ 模型：空白＝免費模型"],
     img: "ws-settings",
-    note: "openrouter/free 每次自動挑一個免費模型：不用錢，但品質比較不穩定。",
-  },
-  {
-    part: 7,
-    title: "免費模型從哪裡來",
-    do: ["openrouter/free：免費模型的路由", "每次從免費模型裡挑一個來用", "筆記最上面的屬性會記下這次用了哪一個"],
-    img: "ws-or-free",
-    warn: "免費模型的提供者可能保留你送出的內容，ZotMax 也會送出 PDF 全文。只放開放取用或你自己的文獻。",
   },
 ];
 
 /** 收尾：每天的流程 */
 export const dailyFlow = [
-  "在 PubMed 看到好文獻：用 Connector 存進 Zotero",
-  "在 Zotero 按右鍵 › ZotMax › 同步：AI 先寫讀書筆記",
-  "到 Obsidian 讀筆記，一句一句對回原文",
-  "在「我的筆記」寫你的想法，用 [[ ]] 連到其他筆記",
-  "寫報告時，從筆記拿出來用（第二大腦的「表達」）",
+  "看到好文獻：存進 Zotero",
+  "按右鍵：AI 先寫讀書筆記",
+  "到 Obsidian：一句一句對回原文",
+  "在「我的筆記」寫你的想法",
+  "寫報告時拿出來用",
 ];
 
 export const wsCheck = [
-  "Obsidian 有「研究筆記」儲存庫，裡面有 Zotero 資料夾",
-  "Zotero 有三篇示範文獻",
-  "ZotMax 設定精靈跑完（Obsidian＋OpenRouter）",
+  "Obsidian 裡有 Zotero 資料夾",
+  "Zotero 有三篇文獻",
+  "設定精靈跑完",
   "至少一篇有 AI 讀書筆記",
-  "查核過一句可引用句、一個數字",
+  "查核過一句、一個數字",
 ];
