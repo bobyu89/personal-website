@@ -128,7 +128,7 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
             <h2>「這句的證據是哪一篇？」</h2>
             <p class="lead">交換段落，對方指著每一句問。說不出來的句子，要刪，或補引用。</p>
             <ul class="four">{s5.log.map((x) => <li>{x.label}＿＿＿</li>)}</ul>
-            <p class="foot-note">最後記下 AI 使用紀錄，第 6 站會用到。</p>
+            <p class="foot-note">最後記下 AI 使用紀錄，以後寫 AI 使用聲明會用到。</p>
           </div>
           {pics.swap && <img class="art" src={pics.swap} alt="兔子和狗各自拿起對方的織片，狗指著其中一排針腳發問" />}
         </div>
@@ -138,9 +138,9 @@ const flies: { x: number; y: number; r: number; d: number }[] = [];
         <div class={pics.done ? "two" : ""}>
           <div>
             <p class="eyebrow">收尾</p>
-            <h2>帶到下一站</h2>
+            <h2>帶回家</h2>
             <p class="big">一段你自己織的文獻探討，<br />和一份 AI 使用紀錄。</p>
-            <p class="foot-note">第 6 站：用審稿人的眼睛先審自己，<br />寫 AI 使用聲明。</p>
+            <p class="foot-note">交報告、投稿時，AI 使用紀錄<br />就是你的 AI 使用聲明底稿。</p>
           </div>
           {pics.done && <img class="art" src={pics.done} alt="熊、兔子、狗一起撐開一件織好的毛衣，小綠鳥停在熊的肩上" />}
         </div>

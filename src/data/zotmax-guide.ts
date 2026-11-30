@@ -190,17 +190,30 @@ export const parts: Part[] = [
   {
     id: "ai",
     no: "3",
-    title: "AI 要怎麼用：申請 API key，或完全不用",
-    lede: "設定精靈第 4 步會問你 AI 怎麼用。三種選法都可以，之後也能改。",
+    title: "AI 要怎麼用：API key 是什麼、怎麼申請，或完全不用",
+    lede: "設定精靈第 4 步會問你 AI 怎麼用。先弄懂 API key 是什麼，再決定要不要申請；課堂上不申請也完全可以。",
     steps: [
+      {
+        id: "ai-what",
+        title: "API key 是什麼",
+        why: "一句話：API key 是一串很長的密碼，讓 ZotMax 這類程式用你的帳號去叫 AI，不用你自己開網頁、複製貼上。",
+        items: [
+          "打個比方：網頁版 ChatGPT、Claude 像自己去餐廳點餐，要坐在那裡等、自己端回來；API key 像一張綁了你帳戶的外送會員卡，交給 ZotMax，它就能幫你點、幫你送回 Obsidian。",
+          "用多少付多少：照送出去和拿回來的字數（token）計費，跟 ChatGPT Plus、Claude Pro 的月費是分開的兩本帳。有訂閱，也不能拿來當 API key。",
+          "所以要先在帳號裡儲值。沒儲值的 key 建好了也叫不動。",
+          "誰拿到這串密碼，就能花你的錢。它只會顯示一次，不要貼在群組、簡報或截圖裡。",
+        ],
+        shots: [],
+        tip: "不想處理這些也沒關係：選「不用 key：網頁版 AI（複製貼上）」，一樣做得出 AI 筆記。課堂上就用這個。",
+      },
       {
         id: "ai-choose",
         title: "三種選法",
-        why: "ChatGPT Plus、Claude Pro 這類訂閱不能當 API key 用；但可以用「網頁版 AI」免 key 的方式。",
+        why: "精靈第 4 步選一種就好，之後在 ZotMax 設定裡隨時可以改。",
         items: [
           "不想花錢、不想申請：選「不用 key：網頁版 AI（複製貼上）」，把提示詞貼到 ChatGPT 或 Claude 網頁，再把回答貼回來。課堂上用這個。",
           "想自動產生、不花錢：用 OpenRouter 的免費模型。到 openrouter.ai/keys 用 Google 帳號登入，按 Create API Key，複製 sk-or- 開頭的金鑰。沒有儲值時每天約 50 篇。",
-          "要穩定品質、一次很多篇：用 Claude（console.anthropic.com）或 OpenAI（platform.openai.com）的 API key，先儲值，依用量付費。",
+          "要穩定品質、一次很多篇：用 Claude（platform.claude.com）或 OpenAI（platform.openai.com）的 API key，先儲值，依用量付費。申請步驟在下面。",
           "拿到金鑰後，回到精靈選服務商、貼上 API key，按「儲存並繼續」。",
         ],
         shots: [
@@ -208,12 +221,31 @@ export const parts: Part[] = [
           { img: "zm-12-wiz4-key", alt: "設定精靈第 4 步：選 OpenRouter，下面的欄位貼 API key" },
           { img: "zs-ai", alt: "ZotMax 安裝精靈網頁上申請 API 金鑰的步驟" },
         ],
-        warn: "API key 只會顯示一次，跟密碼一樣，存在密碼管理程式，不要貼到公開的地方。免費模型的提供者可能保留送出的內容，不要送任何病人資料。",
+        warn: "免費模型的提供者可能保留送出的內容。不管用哪一種，都不要送任何病人資料。",
         links: [
           { label: "OpenRouter Keys", href: "https://openrouter.ai/keys" },
-          { label: "Claude API（Anthropic Console）", href: "https://console.anthropic.com" },
+          { label: "Claude Console", href: "https://platform.claude.com" },
           { label: "OpenAI API keys", href: "https://platform.openai.com/api-keys" },
         ],
+      },
+      {
+        id: "ai-anthropic",
+        title: "申請 Claude 的 API key（Anthropic）",
+        why: "四個畫面就做完。記得先儲值，key 才叫得動。",
+        items: [
+          "登入 platform.claude.com，左邊選「API 金鑰」，右上角按「建立金鑰」。",
+          "「您的程式碼在哪裡執行？」選「其他地方」。另外三種是不用金鑰的登入方式，這裡用不到。",
+          "名稱取一個看得懂的（例如「AI課程」）；到期時間預設 30 天，可以照課程長度調整；範圍用「預設工作區」；按「建立金鑰」。",
+          "按「複製金鑰」，貼到安全的地方存好，再按「完成」。關掉之後就看不到了。",
+        ],
+        shots: [
+          { img: "ak-anthropic-1", alt: "Claude Console 的 API 金鑰頁面：左邊「API 金鑰」和右上角「建立金鑰」框起來", caption: "① 左邊選「API 金鑰」　② 右上角「建立金鑰」" },
+          { img: "ak-anthropic-2", alt: "「連接至 Claude API」視窗，四個選項裡框起「其他地方」", caption: "① 選「其他地方」" },
+          { img: "ak-anthropic-3", alt: "「建立 API 金鑰」視窗：名稱填 AI課程、到期時間 30 天、範圍預設工作區、建立金鑰按鈕", caption: "① 名稱　② 到期時間　③ 範圍　④ 建立金鑰" },
+          { img: "ak-anthropic-4", alt: "「儲存您的 API 金鑰」視窗：提醒只顯示一次，複製金鑰和完成按鈕", caption: "① 只顯示這一次　② 複製金鑰　③ 存好才按完成" },
+        ],
+        warn: "金鑰只會顯示這一次。到期或外流了，回到這一頁刪掉、再建一把新的就好。",
+        links: [{ label: "Claude Console", href: "https://platform.claude.com" }],
       },
     ],
   },
