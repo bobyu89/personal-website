@@ -47,7 +47,14 @@ const DECKS = [
     out: "public/files/workshop-01/tools-slides",
     title: "工具準備站：從下載到第一篇 AI 筆記",
   },
+  {
+    url: "/workshop/obsidian/online/slides/",
+    out: "public/files/obsidian-course/online-slides",
+    title: "Obsidian 研究筆記課　線上課",
+  },
 ];
+// 只輸出網址裡有這段字的投影，例如 node scripts/export-deck.cjs obsidian
+const only = process.argv[2];
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -67,7 +74,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     }
     if (!up) throw new Error("astro preview 沒有起來");
 
-    for (const deck of DECKS) {
+    for (const deck of DECKS.filter((d) => !only || d.url.includes(only))) {
       const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce" });
       await page.goto(`http://localhost:${PORT}${deck.url}`, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready);

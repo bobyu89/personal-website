@@ -61,9 +61,9 @@ export const openCourses: Link[] = [
   },
   {
     title: "Obsidian 研究筆記課",
-    sub: "線上課＋實體課",
-    text: "給護理研究生與老師：一堂線上課、一堂實體課，17 堂簡報當課後參考，整門課攤開成一張學習白板。",
-    href: "https://bobyu89.github.io/obsidian-research-notes/",
+    sub: "線上課＋實體工作坊",
+    text: "給護理研究生與老師：線上課學第二大腦、Markdown、Zotero；實體工作坊把 Zotero、ZotMax、Obsidian 串起來，請 AI 先寫讀書筆記。",
+    href: "workshop/obsidian/",
     tag: "研究筆記",
     tone: "moss",
   },
@@ -143,7 +143,7 @@ export const paths = [
     who: "我在寫論文、讀很多文獻",
     steps: [
       { label: "ZotMax", href: "https://bobyu89.github.io/ZotMax/" },
-      { label: "Obsidian 研究筆記課", href: "https://bobyu89.github.io/obsidian-research-notes/" },
+      { label: "Obsidian 研究筆記課", href: "workshop/obsidian/" },
       { label: "白話統計學", href: "https://bobyu89.github.io/Statistics-in-Plain-English/" },
       { label: "01 AI 陪你做研究", href: "courses/ai-research-writing/" },
     ],

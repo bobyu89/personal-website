@@ -106,7 +106,7 @@ export const courses: Course[] = [
     ],
     uses: [
       { label: "ZotMax", href: "https://bobyu89.github.io/ZotMax/" },
-      { label: "Obsidian 研究筆記課", href: "https://bobyu89.github.io/obsidian-research-notes/" },
+      { label: "Obsidian 研究筆記課", href: "workshop/obsidian/" },
       { label: "nursing-claude-skills", href: "https://github.com/bobyu89/nursing-claude-skills" },
       { label: "bob-research-skills", href: "https://github.com/bobyu89/bob-research-skills" },
     ],
@@ -328,7 +328,7 @@ export const courses: Course[] = [
       { label: "Skill Bank", href: "https://github.com/bobyu89/skill-bank" },
       { label: "nursing-claude-skills", href: "https://github.com/bobyu89/nursing-claude-skills" },
       { label: "ZotMax", href: "https://bobyu89.github.io/ZotMax/" },
-      { label: "Obsidian 研究筆記課", href: "https://bobyu89.github.io/obsidian-research-notes/" },
+      { label: "Obsidian 研究筆記課", href: "workshop/obsidian/" },
     ],
     caution: "連接器與 MCP 會讓 AI 讀到你的信件、檔案與行事曆。只開必要的權限，不要連到含病人資料的系統。",
     refs: [

@@ -1,0 +1,433 @@
+[
+ {
+  "src": "s01-welcome.png",
+  "out": "ob-01-welcome",
+  "crop": [
+   320,
+   125,
+   1120,
+   775
+  ],
+  "marks": [
+   {
+    "box": [
+     834,
+     435,
+     934,
+     465
+    ],
+    "n": 1,
+    "label": "建立新的儲存庫",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "s03-location.png",
+  "out": "ob-02-vault",
+  "marks": [
+   {
+    "box": [
+     464,
+     331,
+     614,
+     361
+    ],
+    "n": 1,
+    "label": "取名：研究筆記",
+    "pos": "above"
+   },
+   {
+    "box": [
+     514,
+     407,
+     614,
+     437
+    ],
+    "n": 2,
+    "label": "選放在哪裡",
+    "pos": "below"
+   },
+   {
+    "box": [
+     375,
+     476,
+     425,
+     506
+    ],
+    "n": 3,
+    "label": "建立",
+    "pos": "left"
+   }
+  ]
+ },
+ {
+  "src": "s04-first-open.png",
+  "out": "ob-03-first-open",
+  "marks": [
+   {
+    "box": [
+     6,
+     40,
+     294,
+     856
+    ],
+    "n": 1,
+    "label": "檔案列表",
+    "pos": "right"
+   },
+   {
+    "box": [
+     306,
+     90,
+     866,
+     290
+    ],
+    "n": 2,
+    "label": "寫筆記的地方",
+    "pos": "below"
+   },
+   {
+    "box": [
+     876,
+     40,
+     1436,
+     856
+    ],
+    "n": 3,
+    "label": "關聯圖",
+    "pos": "left"
+   }
+  ]
+ },
+ {
+  "src": "s05-newfolder-b.png",
+  "out": "ob-04-new-folder",
+  "crop": [
+   0,
+   0,
+   760,
+   300
+  ],
+  "marks": [
+   {
+    "box": [
+     106,
+     47,
+     134,
+     73
+    ],
+    "n": 1,
+    "label": "新增資料夾",
+    "pos": "right"
+   },
+   {
+    "box": [
+     10,
+     82,
+     290,
+     110
+    ],
+    "n": 2,
+    "label": "打上名字，按 Enter",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "f-newnote-name.png",
+  "out": "ob-05-new-note",
+  "crop": [
+   0,
+   0,
+   900,
+   300
+  ],
+  "marks": [
+   {
+    "box": [
+     70,
+     43,
+     96,
+     67
+    ],
+    "n": 1,
+    "label": "新增筆記",
+    "pos": "below"
+   },
+   {
+    "box": [
+     336,
+     43,
+     446,
+     67
+    ],
+    "n": 2,
+    "label": "打上檔名，按 Enter",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "f-firstnote.png",
+  "out": "ob-06-first-note",
+  "crop": [
+   0,
+   0,
+   1000,
+   380
+  ],
+  "marks": [
+   {
+    "box": [
+     10,
+     80,
+     265,
+     198
+    ],
+    "n": 1,
+    "label": "PARA 四個資料夾",
+    "pos": "right"
+   }
+  ]
+ },
+ {
+  "src": "ob-md-reading-full.png",
+  "out": "ob-07-toggle",
+  "crop": [
+   560,
+   0,
+   1440,
+   330
+  ],
+  "marks": [
+   {
+    "box": [
+     1378,
+     42,
+     1404,
+     66
+    ],
+    "n": 1,
+    "label": "切換：編輯／閱讀（Ctrl+E）",
+    "pos": "left"
+   }
+  ]
+ },
+ {
+  "src": "ob-md-source-full.png",
+  "out": "md-full-source",
+  "crop": [
+   500,
+   80,
+   1000,
+   800
+  ]
+ },
+ {
+  "src": "ob-md-reading-full.png",
+  "out": "md-full-reading",
+  "crop": [
+   500,
+   80,
+   1000,
+   850
+  ]
+ },
+ {
+  "src": "ob-md-source-full.png",
+  "out": "md-head-source",
+  "crop": [
+   515,
+   95,
+   980,
+   285
+  ]
+ },
+ {
+  "src": "ob-md-reading-full.png",
+  "out": "md-head-reading",
+  "crop": [
+   515,
+   95,
+   980,
+   275
+  ]
+ },
+ {
+  "src": "ob-md-source-full.png",
+  "out": "md-table-source",
+  "crop": [
+   515,
+   290,
+   980,
+   455
+  ]
+ },
+ {
+  "src": "ob-md-reading-full.png",
+  "out": "md-table-reading",
+  "crop": [
+   515,
+   280,
+   980,
+   495
+  ]
+ },
+ {
+  "src": "ob-md-source-full.png",
+  "out": "md-list-source",
+  "crop": [
+   515,
+   470,
+   980,
+   645
+  ]
+ },
+ {
+  "src": "ob-md-reading-full.png",
+  "out": "md-list-reading",
+  "crop": [
+   515,
+   535,
+   980,
+   695
+  ]
+ },
+ {
+  "src": "ob-md-source-full.png",
+  "out": "md-todo-source",
+  "crop": [
+   515,
+   655,
+   980,
+   790
+  ]
+ },
+ {
+  "src": "ob-md-reading-full.png",
+  "out": "md-todo-reading",
+  "crop": [
+   515,
+   720,
+   980,
+   845
+  ]
+ },
+ {
+  "src": "zotero-home.png",
+  "out": "zt-01-home"
+ },
+ {
+  "src": "zotero-storage.png",
+  "out": "zt-02-storage",
+  "crop": [
+   300,
+   300,
+   1066,
+   560
+  ],
+  "marks": [
+   {
+    "box": [
+     380,
+     380,
+     986,
+     534
+    ],
+    "n": 1,
+    "label": "300 MB 免費；2 GB 一年 20 美元",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "zotero-plugins.png",
+  "out": "zt-03-plugins",
+  "crop": [
+   300,
+   90,
+   1366,
+   600
+  ]
+ },
+ {
+  "src": "endnote-buy.png",
+  "out": "en-01-buy",
+  "crop": [
+   120,
+   130,
+   1250,
+   640
+  ],
+  "marks": [
+   {
+    "box": [
+     560,
+     430,
+     806,
+     500
+    ],
+    "n": 1,
+    "label": "完整版：原價 275 美元，一次買斷",
+    "pos": "below"
+   },
+   {
+    "box": [
+     940,
+     425,
+     1170,
+     485
+    ],
+    "n": 2,
+    "label": "學生版：原價 150 美元",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "endnote-ai.png",
+  "out": "en-02-ai",
+  "crop": [
+   120,
+   580,
+   800,
+   860
+  ],
+  "marks": [
+   {
+    "box": [
+     150,
+     665,
+     770,
+     740
+    ],
+    "n": 1,
+    "label": "內建 AI：Key Takeaway",
+    "pos": "above"
+   }
+  ]
+ },
+ {
+  "src": "openrouter-home.png",
+  "out": "or-01-home"
+ },
+ {
+  "src": "openrouter-free.png",
+  "out": "or-02-free"
+ },
+ {
+  "src": "obsidian-home.png",
+  "out": "ob-00-home"
+ },
+ {
+  "src": "basb.png",
+  "out": "basb-01",
+  "crop": [
+   0,
+   40,
+   900,
+   200
+  ]
+ }
+]
