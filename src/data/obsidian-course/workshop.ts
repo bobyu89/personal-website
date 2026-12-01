@@ -264,9 +264,9 @@ export const wsSteps: WsStep[] = [
     part: 5,
     title: "按右鍵，請 AI 寫",
     why: "這一項會叫 AI 寫筆記，再同步進 Obsidian。",
-    do: ["在文獻上按右鍵", "① ZotMax", "② 同步到 Notion + Obsidian"],
+    do: ["在文獻上按右鍵", "① ZotMax", "② 同步（沒有 AI 筆記才產生）"],
     img: "ws-menu",
-    note: "沒接 Notion 會自動跳過，不用擔心。「只同步到 Obsidian」不會叫 AI。",
+    note: "截圖是 0.39.0，這一項叫「同步到 Notion + Obsidian…」，是同一項；沒接 Notion 會自動跳過。「只同步到 Obsidian」不會叫 AI。",
   },
   {
     part: 5,

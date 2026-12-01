@@ -70,7 +70,7 @@ export const compare = {
     ["接 Obsidian", "可以，這門課用 ZotMax", "官方沒有提供"],
     ["Word 插引用", "有", "有"],
   ],
-  bottom: "要接 Obsidian、要自己選 AI、預算有限：選 Zotero。學校已經有 EndNote 授權、指導老師在用也沒關係，兩邊都能用 RIS 檔互相匯出匯入。",
+  bottom: "要接 Obsidian、要自己選 AI、預算有限：選 Zotero。學校如果有 EndNote 授權（不確定就問圖書館），或指導老師在用，繼續用也沒關係，兩邊都能用 RIS 檔互相匯出匯入。",
   sources: [
     { label: "Zotero 官網", href: "https://www.zotero.org/" },
     { label: "Zotero Storage 價格", href: "https://www.zotero.org/storage" },
