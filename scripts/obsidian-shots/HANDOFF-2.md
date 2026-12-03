@@ -1,6 +1,6 @@
 # Handoff 2：用 ZotMax 0.42.1 重截兩張圖（＋可選的 Mac 截圖）
 
-給在 Bob 自己電腦上執行的 Claude。第一輪截圖（`HANDOFF.md`）是用 ZotMax 0.39.0 截的，後來修了兩個地方，畫面跟著變了，要用新版重截。
+給在 Bob 自己電腦上幫忙截圖的 AI 助理（Claude、Grok 都可以）。需要能操作 Bob 電腦上的 Zotero、Obsidian 和瀏覽器。第一輪截圖（`HANDOFF.md`）是用 ZotMax 0.39.0 截的，後來修了兩個地方，畫面跟著變了，要用新版重截。
 
 **你只負責截圖和記錄。** 標註、裁切、放進網站，雲端那邊會做。截圖規則跟 `HANDOFF.md` 一樣：PNG、不加標註、繁體中文介面、遮掉 API key、email、帳號名稱、付款資訊，不出現病人資料。
 
