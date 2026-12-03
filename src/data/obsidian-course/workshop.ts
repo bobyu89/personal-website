@@ -21,6 +21,8 @@ export interface WsStep {
   from?: "oc" | "zm";
   note?: string;
   warn?: string;
+  /** 用 Mac 的人要注意的地方 */
+  mac?: string;
   /** 這一頁另外列出三篇示範文獻的 DOI */
   dois?: boolean;
 }
@@ -74,6 +76,7 @@ export const wsSteps: WsStep[] = [
     do: ["打開 obsidian.md/download", "按 Download for Windows", "照一般程式安裝"],
     img: "ws-ob-download",
     note: "線上課裝好了的，跳過這段。",
+    mac: "網站會顯示 Mac 版。下載 .dmg，打開後把 Obsidian 拖進「應用程式」。",
   },
   {
     part: 1,
@@ -88,6 +91,7 @@ export const wsSteps: WsStep[] = [
     why: "放在好找的地方，等一下 ZotMax 要找到它。",
     do: ["左邊點「文件」", "按「選擇資料夾」", "回到 Obsidian 按「建立」"],
     img: "ws-ob-picker",
+    mac: "跳出的是 Finder 視窗：左邊點「文件」，再按右下角的確認按鈕。",
   },
   {
     part: 1,
@@ -104,6 +108,7 @@ export const wsSteps: WsStep[] = [
     do: ["打開 zotero.org/download", "下載 Zotero 10，安裝", "右邊的 Connector 也裝"],
     img: "zm-01-zotero-win",
     from: "zm",
+    mac: "網站會自動給 Mac 版（.dmg），打開後拖進「應用程式」。",
   },
   {
     part: 1,
@@ -124,6 +129,7 @@ export const wsSteps: WsStep[] = [
     img: "zm-03-zotmax-release",
     from: "zm",
     warn: "用 Firefox：右鍵 →「另存連結為…」。",
+    mac: "用 Safari 也可以，下載後確認檔名結尾還是 .xpi。",
   },
   {
     part: 2,
@@ -132,6 +138,7 @@ export const wsSteps: WsStep[] = [
     do: ["Zotero 選單：工具", "附加元件"],
     img: "zm-04-tools-menu",
     from: "zm",
+    mac: "選單在螢幕最上方：工具（Tools）› 附加元件（Plugins）。",
   },
   {
     part: 2,
@@ -221,6 +228,7 @@ export const wsSteps: WsStep[] = [
     do: ["回到 Zotero 的設定精靈", "按「開始設定」"],
     img: "ws-wiz1",
     note: "找不到精靈：ZotMax 按鈕 › 快速指令 › 打「設定精靈」。",
+    mac: "快速指令是 ⇧⌘P（Windows 是 Ctrl+Shift+P）。",
   },
   {
     part: 4,
@@ -278,6 +286,15 @@ export const wsSteps: WsStep[] = [
   },
   {
     part: 5,
+    title: "卡住了？改用網頁版",
+    why: "全班同時用免費模型，可能被限流或等很久。網頁版一樣做得出筆記。",
+    do: ["右鍵 › ZotMax › AI 筆記（複製貼上，免 API key）", "① 複製提示詞", "② 貼到 ChatGPT、Claude 或 Gemini", "③ 把回答整段貼回來"],
+    img: "zm-19-manual-ai",
+    from: "zm",
+    warn: "錯誤訊息有 429（太多請求）、等超過 5 分鐘、或額度用完，就換這個方法。",
+  },
+  {
+    part: 5,
     title: "在 Obsidian 打開",
     why: "一頁看完一篇文獻的重點。",
     do: ["Zotero 資料夾裡的筆記", "① 研究設計　② 一句話", "③ PICO　④ 評讀初稿"],
@@ -315,6 +332,7 @@ export const wsSteps: WsStep[] = [
     why: "免費模型不穩時，可以換一個。",
     do: ["Zotero：編輯 › 設定 › ZotMax › AI", "① 服務商　② key", "③ 模型：空白＝免費模型"],
     img: "ws-settings",
+    mac: "螢幕最上方：Zotero › 設定（Settings）› ZotMax › AI。",
   },
 ];
 
@@ -326,6 +344,17 @@ export const dailyFlow = [
   "在「我的筆記」寫你的想法",
   "寫報告時拿出來用",
 ];
+
+/** 17 堂課後參考簡報（在舊網站 obsidian-research-notes，每堂一頁） */
+export const afterLessons = {
+  base: "https://bobyu89.github.io/obsidian-research-notes/lessons/",
+  modules: [
+    { name: "起步", items: [[0, "你的筆記現在散在哪裡？"], [1, "Obsidian 是什麼"], [2, "安裝與 vault，先亂玩五分鐘"], [3, "Markdown 最小語法"]] },
+    { name: "連結", items: [[4, "雙向連結"], [5, "Graph view 與 Canvas"], [6, "反向連結"], [7, "資料夾、標籤、連結怎麼分工"]] },
+    { name: "結構", items: [[8, "Properties：幫筆記加欄位"], [9, "範本"], [10, "搜尋與快速切換"], [11, "Bases 表格"], [12, "Bases 看板"]] },
+    { name: "輸出與 AI", items: [[13, "主控文檔"], [14, "從筆記組出一段文字"], [15, "讓 AI 讀你的筆記"], [16, "隱私與查核"]] },
+  ] as { name: string; items: [number, string][] }[],
+};
 
 export const wsCheck = [
   "Obsidian 裡有 Zotero 資料夾",

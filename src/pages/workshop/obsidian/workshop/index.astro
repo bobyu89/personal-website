@@ -79,6 +79,7 @@ const steps = wsSteps.map((s, i) => {
                 )}
                 {s.note && <p class="note">{s.note}</p>}
                 {s.warn && <p class="warn">{s.warn}</p>}
+                {s.mac && <p class="mac"><b>Mac</b>{s.mac}</p>}
                 {s.show && (
                   <figure class="shot" style={`max-width:${Math.min(56, Math.max(22, dim(s.img)[0] / 18))}rem`}>
                     <a href={pic(s.img, s.from)} target="_blank" rel="noopener" aria-label="開大圖">
@@ -241,6 +242,20 @@ const steps = wsSteps.map((s, i) => {
     width: 1.2rem;
     height: 1.2rem;
     accent-color: var(--moss);
+  }
+  .mac {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .mac b {
+    margin-right: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ink-soft);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 400;
   }
   .why {
     margin: 0.5rem 0 0;
