@@ -114,6 +114,7 @@ const flow = wsParts.flatMap((p) => [
                     )}
                     {x.s.note && <p class="note">{x.s.note}</p>}
                     {x.s.warn && <p class="warn">{x.s.warn}</p>}
+                    {x.s.mac && <p class="mac"><b>Mac</b>{x.s.mac}</p>}
                   </div>
                 </div>
                 <figure class="shot">
@@ -613,6 +614,22 @@ const flow = wsParts.flatMap((p) => [
         display: grid;
         gap: 0.3em;
         font-size: 0.72em;
+      }
+      .mac {
+        margin: 0.5em 0 0;
+        font-size: 0.7em;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+      .mac b {
+        display: inline-block;
+        margin-right: 0.5em;
+        padding: 0 0.5em;
+        border-radius: 999px;
+        background: var(--ink-soft);
+        color: #fff;
+        font-size: 0.85em;
+        font-weight: 400;
       }
       .why {
         margin: -0.2em 0 0.7em;
