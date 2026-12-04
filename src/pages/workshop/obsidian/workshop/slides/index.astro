@@ -8,9 +8,9 @@ import sizes from "../../../../../data/obsidian-course/img.json";
 
 // 實體工作坊投影：帶學員一步一步做完。畫面都是實際操作的截圖。
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const pic = (n: string, from?: string) => `${base}img/${from === "zm" ? "zotmax" : "obsidian-course"}/${n}.webp`;
-const dim = (n: string) => (sizes as Record<string, number[]>)[n] || [1200, 800];
-const wide = (n: string) => dim(n)[0] / dim(n)[1] > 1.9;
+const pic = (n = "", from?: string) => `${base}img/${from === "zm" ? "zotmax" : "obsidian-course"}/${n}.webp`;
+const dim = (n?: string) => (sizes as Record<string, number[]>)[n] || [1200, 800];
+const wide = (n?: string) => !!n && dim(n)[0] / dim(n)[1] > 1.9;
 const total = wsSteps.length;
 const flow = wsParts.flatMap((p) => [
   { kind: "part" as const, p },
@@ -94,7 +94,7 @@ const flow = wsParts.flatMap((p) => [
             </>
           ) : (
             <section class="slide" aria-label={x.s.title} data-part={x.s.part}>
-              <div class={wide(x.s.img) ? "stack" : "side"}>
+              <div class={wide(x.s.img) ? "stack" : x.s.img ? "side" : "solo"}>
                 <div class={wide(x.s.img) ? "txt" : ""}>
                   <div>
                     <span class="num">步驟 {x.i + 1}／{total}</span>
@@ -112,14 +112,17 @@ const flow = wsParts.flatMap((p) => [
                         ))}
                       </ul>
                     )}
+                    {x.s.code && <pre class="code">{x.s.code}</pre>}
                     {x.s.note && <p class="note">{x.s.note}</p>}
                     {x.s.warn && <p class="warn">{x.s.warn}</p>}
                     {x.s.mac && <p class="mac"><b>Mac</b>{x.s.mac}</p>}
                   </div>
                 </div>
-                <figure class="shot">
-                  <img src={pic(x.s.img, x.s.from)} alt={x.s.title} width={dim(x.s.img)[0]} height={dim(x.s.img)[1]} />
-                </figure>
+                {x.s.img && (
+                  <figure class="shot">
+                    <img src={pic(x.s.img, x.s.from)} alt={x.s.title} width={dim(x.s.img)[0]} height={dim(x.s.img)[1]} />
+                  </figure>
+                )}
               </div>
             </section>
           ),
@@ -614,6 +617,22 @@ const flow = wsParts.flatMap((p) => [
         display: grid;
         gap: 0.3em;
         font-size: 0.72em;
+      }
+      .solo {
+        max-width: 44em;
+      }
+      .solo .do {
+        font-size: 1.05em;
+      }
+      .code {
+        margin: 0.5em 0 0;
+        padding: 0.5em 0.8em;
+        background: #2b2620;
+        color: #f4ead8;
+        border-radius: 8px;
+        font-size: 0.55em;
+        line-height: 1.5;
+        white-space: pre-wrap;
       }
       .mac {
         margin: 0.5em 0 0;
