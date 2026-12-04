@@ -7,13 +7,13 @@ import sizes from "../../../../data/obsidian-course/img.json";
 // 實體工作坊的網頁版步驟：跟投影同一份資料，學員可以自己慢慢對、打勾。
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const root = `${base}workshop/${course.slug}/`;
-const pic = (n: string, from?: string) => `${base}img/${from === "zm" ? "zotmax" : "obsidian-course"}/${n}.webp`;
-const dim = (n: string) => (sizes as Record<string, number[]>)[n] || [1200, 800];
+const pic = (n = "", from?: string) => `${base}img/${from === "zm" ? "zotmax" : "obsidian-course"}/${n}.webp`;
+const dim = (n = "") => (sizes as Record<string, number[]>)[n] || [1200, 800];
 // 同一張圖在查核的兩步都用到，網頁版只放一次
 const seen = new Set<string>();
 const steps = wsSteps.map((s, i) => {
-  const show = !seen.has(s.img);
-  seen.add(s.img);
+  const show = !!s.img && !seen.has(s.img);
+  if (s.img) seen.add(s.img);
   return { ...s, i, show };
 });
 ---
@@ -76,6 +76,12 @@ const steps = wsSteps.map((s, i) => {
                       </li>
                     ))}
                   </ul>
+                )}
+                {s.code && (
+                  <div class="codebox">
+                    <pre>{s.code}</pre>
+                    <button type="button" class="cp" data-copy={s.code}>複製</button>
+                  </div>
                 )}
                 {s.note && <p class="note">{s.note}</p>}
                 {s.warn && <p class="warn">{s.warn}</p>}
@@ -329,6 +335,24 @@ const steps = wsSteps.map((s, i) => {
     border-radius: 999px;
     padding: 0.05rem 0.6rem;
     cursor: pointer;
+  }
+  .codebox {
+    position: relative;
+    margin: 0.6rem 0 0;
+  }
+  .codebox pre {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    background: #2b2620;
+    color: #f4ead8;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+  .codebox .cp {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
   }
   .note,
   .warn {
