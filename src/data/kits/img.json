@@ -10,5 +10,85 @@
   "be-seen/five-forms": [
     780,
     1520
+  ],
+  "first-tool/gh-new-menu": [
+    799,
+    410
+  ],
+  "first-tool/ft-opened": [
+    1400,
+    516
+  ],
+  "first-tool/gh-new-repo": [
+    1000,
+    610
+  ],
+  "first-tool/gh-create": [
+    1000,
+    620
+  ],
+  "first-tool/ft-saveas": [
+    1200,
+    715
+  ],
+  "first-tool/gh-empty": [
+    1300,
+    470
+  ],
+  "first-tool/ft-txt-mistake": [
+    900,
+    420
+  ],
+  "first-tool/gh-live": [
+    1100,
+    170
+  ],
+  "first-tool/gh-pages": [
+    820,
+    430
+  ],
+  "first-tool/gh-add-file": [
+    1300,
+    590
+  ],
+  "first-tool/gh-site": [
+    1400,
+    516
+  ],
+  "first-tool/ft-copy": [
+    859,
+    450
+  ],
+  "first-tool/ft-two-files": [
+    900,
+    300
+  ],
+  "first-tool/gh-upload": [
+    1280,
+    400
+  ],
+  "first-tool/ft-ext": [
+    700,
+    640
+  ],
+  "ai-team/cl-files": [
+    519,
+    430
+  ],
+  "ai-team/cl-project-new": [
+    740,
+    550
+  ],
+  "ai-team/cl-pubmed": [
+    1070,
+    290
+  ],
+  "ai-team/cl-connectors": [
+    1110,
+    470
+  ],
+  "ai-team/cl-instructions": [
+    1020,
+    790
   ]
 }

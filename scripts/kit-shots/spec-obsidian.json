@@ -1,0 +1,152 @@
+[
+ {
+  "src": "gd-01-add-local.png",
+  "out": "gd-01-add-local",
+  "crop": [
+   380,
+   240,
+   1020,
+   660
+  ],
+  "marks": [
+   {
+    "box": [
+     455,
+     410,
+     832,
+     443
+    ],
+    "n": 1,
+    "label": "選「研究筆記」資料夾",
+    "pos": "above"
+   },
+   {
+    "box": [
+     610,
+     481,
+     743,
+     500
+    ],
+    "n": 2,
+    "label": "按 create a repository",
+    "pos": "below"
+   }
+  ]
+ },
+ {
+  "src": "gd-02-create.png",
+  "out": "gd-02-create",
+  "crop": [
+   400,
+   100,
+   1000,
+   800
+  ],
+  "marks": [
+   {
+    "box": [
+     455,
+     240,
+     946,
+     274
+    ],
+    "n": 1
+   },
+   {
+    "box": [
+     455,
+     317,
+     832,
+     351
+    ],
+    "n": 2
+   },
+   {
+    "box": [
+     610,
+     728,
+     775,
+     763
+    ],
+    "n": 3,
+    "label": "Create repository",
+    "pos": "left"
+   }
+  ]
+ },
+ {
+  "src": "gd-03-publish-private.png",
+  "out": "gd-03-publish",
+  "crop": [
+   380,
+   30,
+   1020,
+   700
+  ],
+  "marks": [
+   {
+    "box": [
+     665,
+     42,
+     970,
+     102
+    ],
+    "n": 1
+   },
+   {
+    "box": [
+     421,
+     418,
+     980,
+     452
+    ],
+    "n": 2,
+    "label": "Name 用英文",
+    "pos": "above"
+   },
+   {
+    "box": [
+     425,
+     546,
+     620,
+     568
+    ],
+    "n": 3,
+    "label": "要勾著",
+    "pos": "right"
+   },
+   {
+    "box": [
+     640,
+     628,
+     809,
+     661
+    ],
+    "n": 4
+   }
+  ]
+ },
+ {
+  "src": "gd-05b-commit-and-sync.png",
+  "out": "gd-05b-commit-and-sync",
+  "crop": [
+   200,
+   120,
+   1200,
+   340
+  ],
+  "marks": [
+   {
+    "box": [
+     240,
+     222,
+     700,
+     260
+    ],
+    "n": 1,
+    "label": "Git: Commit-and-sync",
+    "pos": "right"
+   }
+  ]
+ }
+]

@@ -110,11 +110,11 @@ const total = n;
               {s.note && <p class="note">{s.note}</p>}
               {s.warn && <p class="warn">{s.warn}</p>}
               {s.link && <p class="lnk"><a href={link(s.link.href)} target="_blank" rel="noopener">{s.link.label} ↗</a></p>}
-              {s.img && (
-                <figure class="shot">
-                  <img src={pic(s.img)} alt={s.title} width={dim(s.img)[0]} height={dim(s.img)[1]} loading="lazy" decoding="async" />
+              {[s.img, ...(s.more ?? [])].filter((n): n is string => !!n).map((n) => (
+                <figure class={dim(n)[0] > dim(n)[1] ? "shot wide" : "shot"}>
+                  <img src={pic(n)} alt={s.title} width={dim(n)[0]} height={dim(n)[1]} loading="lazy" decoding="async" />
                 </figure>
-              )}
+              ))}
               {s.ask && (
                 <label class="ask">
                   <span>✍️ {s.ask}</span>
@@ -482,6 +482,9 @@ const total = n;
   .shot {
     margin: 0.9rem 0 0;
     max-width: 22rem;
+  }
+  .shot.wide {
+    max-width: 40rem;
   }
   .shot img {
     display: block;
