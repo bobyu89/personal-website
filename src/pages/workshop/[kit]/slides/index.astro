@@ -1,0 +1,605 @@
+---
+import "@fontsource/iansui/400.css";
+import "@fontsource/young-serif/400.css";
+import "../../../../styles/global.css";
+import { kits, type Kit } from "../../../../data/kits";
+import { courses } from "../../../../data/courses";
+import sizes from "../../../../data/kits/img.json";
+
+// 02、03、04 共用的投影：跟網頁學習單同一份資料。手機直著看時改成一頁一頁往下捲。
+export function getStaticPaths() {
+  return kits.map((k) => ({ params: { kit: k.slug }, props: { k } }));
+}
+interface Props {
+  k: Kit;
+}
+const { k } = Astro.props;
+const c = courses.find((x) => x.slug === k.course)!;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const pic = (n: string) => `${base}img/kits/${k.slug}/${n}.webp`;
+const dim = (n: string) => (sizes as Record<string, number[]>)[`${k.slug}/${n}`] || [1200, 800];
+let n = 0;
+const units = k.units.map((u) => ({ ...u, steps: u.steps.map((s) => ({ ...s, id: ++n })) }));
+const total = n;
+const word = units[0].label.replace(/^第 \d+ /, "");
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>投影｜{k.title}</title>
+    <meta name="theme-color" content="#f1e2bf" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <main class="deck" data-deck>
+      <section class="slide" aria-label="封面">
+        <p class="eyebrow">Bob 的學習森林　{c.no}</p>
+        <h1>{k.title}</h1>
+        <p class="lead">{k.sub}</p>
+      </section>
+
+      <section class="slide" aria-label="地圖">
+        <p class="eyebrow">{c.format}</p>
+        <h2>一路上的 {units.length} {word}</h2>
+        <ol class="map">
+          {units.map((u) => <li><b>{u.label}</b><span>{u.title}</span><small>{u.output}</small></li>)}
+        </ol>
+      </section>
+
+      <section class="slide" aria-label="規則">
+        <p class="eyebrow">每一{word}都一樣</p>
+        <h2>{k.rules.length} 條規則</h2>
+        <div class="cards3">{k.rules.map((r, i) => <div><span class="tag">{i + 1}</span><b>{r.t}</b><p>{r.d}</p></div>)}</div>
+      </section>
+
+      {k.meetups && (
+        <section class="slide" aria-label="線上集合">
+          <p class="eyebrow">自己做＋一起做</p>
+          <h2>{k.meetups.length} 次線上集合</h2>
+          <div class="cards3 meet">
+            {k.meetups.map((m) => (
+              <div>
+                <b>{m.label}</b>
+                <small>{m.len}</small>
+                <ul>{m.rows.map(([t, w]) => <li><i>{t}</i>{w}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {k.samples && (
+        <section class="slide" aria-label="示範作品">
+          <p class="eyebrow">示範作品</p>
+          <h2>{k.samples.length > 1 ? `${k.samples[0].label.replace(/　.*/, "")}：第一版 → 第二版` : k.samples[0].label}</h2>
+          <div class="pair">
+            {k.samples.map((s) => (
+              <figure>
+                {s.img && <img src={pic(s.img)} alt={s.label} width={dim(s.img)[0]} height={dim(s.img)[1]} />}
+                <figcaption>{s.note}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {
+        units.map((u) => (
+          <>
+            <section class="slide divider" aria-label={u.label} data-part={u.no}>
+              <p class="big-no">{u.label}</p>
+              <h2>{u.title}</h2>
+              <p class="quote">{u.goal}</p>
+              <p class="lead">⏱ {u.time}　｜　帶走：<b>{u.output}</b></p>
+            </section>
+            {u.steps.map((s) => (
+              <section class="slide" aria-label={s.title} data-part={u.no}>
+                <div class={s.img ? "side" : s.prompt ? "duo" : "solo"}>
+                  <div>
+                    <span class="num">{u.label}　步驟 {s.id}／{total}</span>
+                    <h2>{s.title}</h2>
+                    <p class="why"><b>為什麼</b>{s.why}</p>
+                    <ol class="do">{s.do.map((t) => <li>{t}</li>)}</ol>
+                    {s.note && <p class="note">{s.note}</p>}
+                    {s.warn && <p class="warn">{s.warn}</p>}
+                    {s.ask && <p class="ask">✍️ 寫在學習單：{s.ask}</p>}
+                  </div>
+                  {s.prompt && !s.img && <pre class="code">{s.prompt}</pre>}
+                  {s.img && (
+                    <figure class="shot">
+                      <img src={pic(s.img)} alt={s.title} width={dim(s.img)[0]} height={dim(s.img)[1]} />
+                    </figure>
+                  )}
+                </div>
+              </section>
+            ))}
+          </>
+        ))
+      }
+
+      <section class="slide" aria-label="做完了嗎">
+        <p class="eyebrow">做完了嗎？</p>
+        <h2>{k.check.length} 個打勾，就完成了</h2>
+        <ul class="check">{k.check.map((t) => <li>{t}</li>)}</ul>
+      </section>
+
+      <section class="slide" aria-label="最後一個問題">
+        <p class="eyebrow">最後一個問題</p>
+        <h2>{k.closing.q}</h2>
+        <p class="lead">{k.closing.lead}</p>
+      </section>
+    </main>
+
+    <div class="parts" aria-hidden="true" data-parts>
+      {units.map((u) => <span data-p={u.no}>{u.label}</span>)}
+    </div>
+
+    <nav class="hud" aria-label="換頁">
+      <button type="button" data-prev aria-label="上一頁">←</button>
+      <span data-count>1</span>
+      <button type="button" data-next aria-label="下一頁">→</button>
+      <button type="button" data-full aria-label="全螢幕">全螢幕</button>
+      <a href={`${base}workshop/${k.slug}/`}>學習單</a>
+      <a href={`${base}files/kits/${k.slug}-slides.pdf`} download={`${k.deckName}.pdf`}>下載 PDF</a>
+      <a href={`${base}files/kits/${k.slug}-slides.pptx`} download={`${k.deckName}.pptx`}>下載 PPT</a>
+    </nav>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
+      const count = document.querySelector<HTMLElement>("[data-count]")!;
+      let i = 0;
+      const go = (n: number) => {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, k) => s.classList.toggle("on", k === i));
+        count.textContent = `${i + 1} / ${slides.length}`;
+        history.replaceState(null, "", `#${i + 1}`);
+        const cur = Number(slides[i].dataset.part || 0);
+        document.querySelectorAll<HTMLElement>("[data-p]").forEach((el) => {
+          const n = Number(el.dataset.p);
+          el.classList.toggle("now", n === cur);
+          el.classList.toggle("past", cur > 0 && n < cur);
+        });
+        (document.querySelector("[data-parts]") as HTMLElement).style.visibility = cur ? "visible" : "hidden";
+      };
+      const toggleFull = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (["ArrowRight", "PageDown", " "].includes(e.key)) (e.preventDefault(), go(i + 1));
+        if (["ArrowLeft", "PageUp"].includes(e.key)) (e.preventDefault(), go(i - 1));
+        if (e.key === "Home") go(0);
+        if (e.key === "End") go(slides.length - 1);
+        if (e.key === "f" || e.key === "F") toggleFull();
+      });
+      document.querySelector("[data-prev]")!.addEventListener("click", () => go(i - 1));
+      document.querySelector("[data-next]")!.addEventListener("click", () => go(i + 1));
+      document.querySelector("[data-full]")!.addEventListener("click", toggleFull);
+      let x0 = 0;
+      addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+      addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+      });
+      go((parseInt(location.hash.slice(1)) || 1) - 1);
+      addEventListener("hashchange", () => go((parseInt(location.hash.slice(1)) || 1) - 1));
+    </script>
+
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      .slide {
+        position: fixed;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        padding: 7vh 6vw 9vh;
+        background-color: var(--kraft);
+        font-size: clamp(1rem, min(2.05vw, 3.6vh), 3rem);
+      }
+      .slide.on {
+        display: flex;
+        animation: in 0.5s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          translate: 0 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .slide.on {
+          animation: none;
+        }
+      }
+      h1 {
+        font-size: 2.4em;
+        line-height: 1.25;
+        margin-bottom: 0.4em;
+      }
+      h2 {
+        font-size: 1.6em;
+        line-height: 1.3;
+        margin: 0 0 0.5em;
+        text-wrap: balance;
+      }
+      .eyebrow {
+        font-size: 0.72em;
+      }
+      .lead {
+        color: var(--ink-soft);
+        line-height: 1.7;
+      }
+      .lead b {
+        color: var(--ink);
+      }
+      .map {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5em 4vw;
+        font-size: 0.9em;
+      }
+      .map b {
+        display: inline-block;
+        min-width: 4.4em;
+        color: var(--rust);
+        font-family: var(--display);
+        font-weight: 400;
+      }
+      .map small {
+        display: block;
+        padding-left: 4.4em;
+        color: var(--ink-soft);
+        font-size: 0.75em;
+      }
+      .parts {
+        position: fixed;
+        top: 2.2vh;
+        left: 6vw;
+        right: 6vw;
+        display: flex;
+        gap: 0.5vw;
+        font-size: clamp(0.6rem, 1.1vw, 1.2rem);
+      }
+      .parts span {
+        flex: 1;
+        padding: 0.25em 0.6em;
+        border-radius: 999px;
+        background: #fbf4e2aa;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+      }
+      .parts span.now {
+        background: var(--moss);
+        color: #fff;
+      }
+      .parts span.past {
+        background: #3f6b4d33;
+        color: var(--moss-deep);
+      }
+      .divider .big-no {
+        font-family: var(--display);
+        font-size: 2.6em;
+        line-height: 1;
+        margin: 0 0 0.3em;
+        color: var(--ginkgo-deep);
+      }
+      .divider h2 {
+        font-size: 2.1em;
+      }
+      .quote {
+        margin: 0 0 0.6em;
+        font-size: 1.2em;
+        line-height: 1.5;
+        border-left: 6px solid var(--ginkgo);
+        padding-left: 0.7em;
+      }
+      .cards3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.4vw;
+        margin: 0.4em 0 0;
+      }
+      .cards3 > div {
+        background: var(--paper);
+        border-radius: 16px;
+        padding: 0.8em 0.9em;
+        box-shadow: var(--shadow);
+      }
+      .cards3 b {
+        display: block;
+        font-size: 1.1em;
+      }
+      .cards3 p {
+        margin: 0.35em 0 0;
+        font-size: 0.8em;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+      .cards3 small {
+        color: var(--rust);
+        font-size: 0.7em;
+      }
+      .meet ul {
+        list-style: none;
+        margin: 0.4em 0 0;
+        padding: 0;
+        font-size: 0.68em;
+        line-height: 1.5;
+        display: grid;
+        gap: 0.3em;
+      }
+      .meet i {
+        font-style: normal;
+        display: inline-block;
+        min-width: 3.4em;
+        color: var(--rust);
+        font-family: var(--display);
+      }
+      .tag {
+        display: inline-grid;
+        place-items: center;
+        width: 1.7em;
+        height: 1.7em;
+        border-radius: 50%;
+        background: var(--ginkgo);
+        font-family: var(--display);
+        margin-bottom: 0.3em;
+      }
+      .side {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 4vw;
+        align-items: center;
+        min-height: 0;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 3vw;
+        align-items: center;
+        min-height: 0;
+      }
+      .solo {
+        max-width: 46em;
+      }
+      .side h2,
+      .duo h2 {
+        font-size: 1.45em;
+      }
+      .num {
+        display: inline-block;
+        font-family: var(--display);
+        color: var(--rust);
+        font-size: 0.7em;
+        margin-bottom: 0.3em;
+      }
+      .why {
+        margin: -0.2em 0 0.7em;
+        font-size: 0.82em;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+      .why b {
+        display: inline-block;
+        margin-right: 0.5em;
+        padding: 0 0.5em;
+        border-radius: 999px;
+        background: var(--moss);
+        color: #fff;
+        font-size: 0.8em;
+        font-weight: 400;
+      }
+      .do {
+        margin: 0;
+        padding-left: 1.3em;
+        display: grid;
+        gap: 0.35em;
+        line-height: 1.45;
+      }
+      .duo .do,
+      .side .do {
+        font-size: 0.85em;
+      }
+      .do li::marker {
+        color: var(--rust);
+        font-family: var(--display);
+      }
+      .note,
+      .warn,
+      .ask {
+        margin: 0.7em 0 0;
+        padding: 0.4em 0.7em;
+        border-radius: 0 10px 10px 0;
+        font-size: 0.7em;
+        line-height: 1.5;
+      }
+      .note {
+        background: #f3cf6340;
+        border-left: 4px solid var(--ginkgo);
+      }
+      .warn {
+        background: #b4552d14;
+        border-left: 4px solid var(--rust);
+      }
+      .ask {
+        background: #3f6b4d14;
+        border-left: 4px solid var(--moss);
+        color: var(--moss-deep);
+      }
+      .code {
+        margin: 0;
+        padding: 0.8em 1em;
+        background: #2b2620;
+        color: #f4ead8;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.6em;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-height: 78vh;
+        overflow: hidden;
+      }
+      .shot {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 0;
+      }
+      .shot img,
+      .pair img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 2px solid var(--line);
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .shot img {
+        max-height: 74vh;
+        width: auto;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3vw;
+        align-items: start;
+      }
+      .pair figure {
+        margin: 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.2em;
+        align-items: start;
+      }
+      .pair img {
+        max-height: 60vh;
+        width: auto;
+      }
+      .pair figcaption {
+        font-size: 0.72em;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+      .check {
+        list-style: none;
+        margin: 0.2em 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45em;
+      }
+      .check li::before {
+        content: "☐ ";
+        color: var(--moss);
+      }
+      .hud {
+        position: fixed;
+        right: 2vw;
+        bottom: 2vh;
+        display: flex;
+        gap: 0.4rem;
+        align-items: center;
+        font-size: 0.9rem;
+        opacity: 0.55;
+        transition: opacity 0.2s;
+      }
+      .hud:hover {
+        opacity: 1;
+      }
+      .hud a,
+      .hud button {
+        font: inherit;
+        color: var(--ink);
+        text-decoration: none;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        border-radius: 999px;
+        padding: 0.2rem 0.7rem;
+        cursor: pointer;
+      }
+      /* 手機直著看：一頁一頁往下捲，字放大 */
+      @media (max-width: 48rem) {
+        [data-full] {
+          display: none;
+        }
+        .parts {
+          display: none;
+        }
+        .slide {
+          overflow-y: auto;
+          justify-content: flex-start;
+          padding: 6vh 5vw 14vh;
+          font-size: 1.05rem;
+        }
+        .side,
+        .duo,
+        .pair,
+        .pair figure,
+        .cards3,
+        .map {
+          grid-template-columns: 1fr !important;
+        }
+        .shot img,
+        .pair img {
+          max-height: none !important;
+          width: 100% !important;
+        }
+        .code {
+          max-height: none;
+          font-size: 0.85em;
+        }
+        .map small {
+          padding-left: 0;
+        }
+        .hud {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+          left: 2vw;
+          font-size: 0.8rem;
+          opacity: 0.95;
+        }
+      }
+      @media print {
+        @page {
+          size: 1920px 1080px;
+          margin: 0;
+        }
+        html,
+        body {
+          height: auto;
+          overflow: visible;
+        }
+        .hud,
+        .parts {
+          display: none !important;
+        }
+        .slide {
+          display: flex !important;
+          position: relative;
+          inset: auto;
+          width: 1920px;
+          height: 1080px;
+          break-after: page;
+          animation: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>

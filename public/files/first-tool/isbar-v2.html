@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交班小抄 ISBAR</title>
+<style>
+  :root { --bg: #faf6ee; --ink: #2f2a24; --soft: #6b6157; --ok: #3f6b4d; --line: #e2d6bf; }
+  * { box-sizing: border-box; }
+  body { font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; margin: 0; background: var(--bg); color: var(--ink); font-size: 18px; line-height: 1.5; }
+  header { position: sticky; top: 0; background: var(--bg); padding: 14px 16px 10px; border-bottom: 2px solid var(--line); }
+  h1 { font-size: 22px; margin: 0; }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+  .count { font-weight: 700; color: var(--ok); }
+  .reset { font: inherit; font-size: 16px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--line); background: #fff; }
+  main { padding: 8px 16px 24px; max-width: 640px; margin: 0 auto; }
+  section { margin-top: 14px; }
+  h2 { display: flex; align-items: center; gap: 10px; font-size: 19px; margin: 0 0 6px; }
+  h2 b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-size: 18px; }
+  .item { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 56px; margin-bottom: 8px; padding: 10px 14px; text-align: left; font: inherit; color: inherit; background: #fff; border: 2px solid var(--line); border-radius: 14px; }
+  .item .box { flex: none; width: 28px; height: 28px; border: 2px solid var(--soft); border-radius: 8px; display: grid; place-items: center; }
+  .item[aria-pressed="true"] { border-color: var(--ok); background: #eef5ef; color: var(--soft); }
+  .item[aria-pressed="true"] .box { background: var(--ok); border-color: var(--ok); }
+  .item[aria-pressed="true"] .box::after { content: "✓"; color: #fff; font-weight: 700; }
+  footer { max-width: 640px; margin: 0 auto; padding: 0 16px 32px; color: var(--soft); font-size: 15px; }
+  footer h2 { font-size: 17px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>交班小抄 ISBAR</h1>
+  <div class="bar"><span class="count" id="count">0／10</span><button class="reset" id="reset" type="button">下一位病人，全部重來</button></div>
+</header>
+<main id="main"></main>
+<footer>
+  <h2>關於這個小工具</h2>
+  <p>給誰用：要交班的護理師。交班前打開，一項一項點，確認沒有漏講。</p>
+  <p>不會存任何資料，也不會傳到網路上；關掉頁面就清空。這裡不打病人的任何資料。</p>
+  <p>參考：WHO Patient Safety Solutions（2007）Communication during patient hand-overs。這是提醒清單，不能取代單位的交班規範和臨床判斷。</p>
+</footer>
+<script>
+  const groups = [
+    { k: "I", name: "Identify 確認", color: "#7a5c3e", items: ["介紹自己", "用兩種方式確認病人（姓名＋出生年月日或病歷號）"] },
+    { k: "S", name: "Situation 現況", color: "#b4552d", items: ["病人現在的狀況、主要問題"] },
+    { k: "B", name: "Background 背景", color: "#b98418", items: ["診斷、重要病史", "過敏"] },
+    { k: "A", name: "Assessment 評估", color: "#3f6b4d", items: ["生命徵象、評估結果", "跌倒、壓傷等風險"] },
+    { k: "R", name: "Recommendation 建議", color: "#3d5a80", items: ["還沒做完的事、要追蹤的檢查", "需要特別注意的地方", "請對方複述重點"] }
+  ];
+  const main = document.getElementById("main");
+  const count = document.getElementById("count");
+  const buttons = [];
+  groups.forEach(g => {
+    const sec = document.createElement("section");
+    sec.innerHTML = `<h2><b style="background:${g.color}">${g.k}</b>${g.name}</h2>`;
+    g.items.forEach(t => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "item";
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = `<span class="box"></span><span>${t}</span>`;
+      btn.addEventListener("click", () => {
+        btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        paint();
+      });
+      buttons.push(btn);
+      sec.appendChild(btn);
+    });
+    main.appendChild(sec);
+  });
+  function paint() {
+    const n = buttons.filter(b => b.getAttribute("aria-pressed") === "true").length;
+    count.textContent = `${n}／${buttons.length}`;
+  }
+  document.getElementById("reset").addEventListener("click", () => {
+    if (!confirm("確定要全部清掉，換下一位病人嗎？")) return;
+    buttons.forEach(b => b.setAttribute("aria-pressed", "false"));
+    paint();
+  });
+  paint();
+</script>
+</body>
+</html>

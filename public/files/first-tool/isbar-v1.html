@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交班小抄 ISBAR（第一版）</title>
+<style>
+  body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; margin: 0; padding: 16px; background: #f7f7f7; color: #222; }
+  h1 { font-size: 22px; margin: 0 0 12px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { background: #fff; margin-bottom: 6px; padding: 10px; border-radius: 6px; }
+  label { display: flex; gap: 8px; align-items: flex-start; font-size: 16px; }
+  .done { color: #999; text-decoration: line-through; }
+</style>
+</head>
+<body>
+<h1>交班小抄 ISBAR</h1>
+<ul id="list"></ul>
+<script>
+  const items = [
+    "I：介紹自己，用兩種方式確認病人",
+    "S：病人現在的狀況、主要問題",
+    "B：診斷、重要病史、過敏",
+    "A：生命徵象、評估結果、跌倒或壓傷風險",
+    "R：還沒做完的事、要追蹤的檢查",
+    "R：請對方複述重點"
+  ];
+  const list = document.getElementById("list");
+  items.forEach(t => {
+    const li = document.createElement("li");
+    li.innerHTML = `<label><input type="checkbox"> <span>${t}</span></label>`;
+    li.querySelector("input").addEventListener("change", e => {
+      li.querySelector("span").classList.toggle("done", e.target.checked);
+    });
+    list.appendChild(li);
+  });
+</script>
+</body>
+</html>
