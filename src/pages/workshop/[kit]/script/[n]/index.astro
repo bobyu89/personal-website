@@ -1,0 +1,42 @@
+---
+import ScriptBoard from "../../../../../components/ScriptBoard.astro";
+import { kits, type Kit } from "../../../../../data/kits";
+import { scripts, scriptsOf, slideOf, type ScriptSession } from "../../../../../data/kits/scripts";
+
+// 講稿本身只存在 src/data/kits/scripts/<slug>-<n>.md，儀表板在 components/ScriptBoard.astro。
+export function getStaticPaths() {
+  return scripts.map((s) => ({
+    params: { kit: s.slug, n: String(s.n) },
+    props: { s, k: kits.find((k) => k.slug === s.slug)! },
+  }));
+}
+interface Props {
+  s: ScriptSession;
+  k: Kit;
+}
+const { s, k } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const all = scriptsOf(k.slug);
+const Content = s.Content;
+---
+
+<ScriptBoard
+  title={`${s.title}講稿｜${k.title}`}
+  description={`${s.title}講稿：即時時鐘、段落跳轉、只看口語稿、在【你的】處直接寫筆記。`}
+  storageKey={`forest-${k.slug}-script-${s.n}`}
+  len={s.len}
+  slidesHref={`${base}workshop/${k.slug}/slides/#${slideOf(k, s.unit)}`}
+>
+  <Content />
+  <div slot="nav" class="sessions">
+    <p>其他場次</p>
+    <ul>
+      {all.map((x) => (
+        <li>
+          {x.n === s.n ? <b aria-current="page">{x.title}</b> : <a href={`${base}workshop/${k.slug}/script/${x.n}/`}>{x.title}</a>}
+        </li>
+      ))}
+    </ul>
+    <a href={`${base}workshop/${k.slug}/`}>網頁學習單 ↗</a>
+  </div>
+</ScriptBoard>
