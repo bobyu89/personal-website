@@ -17,6 +17,8 @@ export interface KitStep {
   warn?: string;
   /** public/img/kits/<slug>/<img>.webp */
   img?: string;
+  /** 只放在網頁學習單的補充截圖（投影只放 img） */
+  more?: string[];
   link?: { label: string; href: string };
 }
 

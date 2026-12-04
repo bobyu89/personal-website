@@ -167,7 +167,7 @@
 >
 > 先裝兩樣東西：Git，和 GitHub Desktop。注意，只裝 GitHub Desktop 不夠，Obsidian 的外掛要靠 Git 才能動。
 >
-> 用 GitHub Desktop 把今天建好的「研究筆記」加進來，按 Publish，**Keep this code private 一定要勾著**。私人儲存庫只有你看得到；但病人資料還是一律不放。
+> 用 GitHub Desktop 把今天建好的「研究筆記」加進來，按 Publish。**Name 要改成英文**（留中文會變成一串減號），**Keep this code private 一定要勾著**。私人儲存庫只有你看得到；但病人資料還是一律不放。
 >
 > 回到 Obsidian，離開受限模式，搜尋 Git，裝作者是 Vinzent 的那個，啟用。右下角出現 main，就是認得了。
 >

@@ -6,7 +6,8 @@
  * - ws-or-*、ws-ob-*：Bob 的 Windows 11 電腦實際操作（2026-11-30）：OpenRouter、Obsidian 下載與選資料夾。
  * - ws-wiz*、ws-toolbar、ws-menu、ws-generating、ws-note*、ws-settings、ws-zm-installed：
  *   雲端環境實際操作 ZotMax 1.0.0（Zotero 10、Obsidian 1.15.1，2026-12-04），OpenRouter 免費模型真的產生了 Xiong 2024 的 AI 筆記。
- * - git-*：雲端環境實際操作 Obsidian Git 外掛 2.44.0（備份到本機的示範遠端；GitHub Desktop 與 GitHub 登入畫面沒有截）；
+ * - git-*：雲端環境實際操作 Obsidian Git 外掛 2.44.0（備份到本機的示範遠端）；
+ * - gd-*：Bob 的 Windows 電腦實際操作 GitHub Desktop 3.7.1 與 Obsidian Git（2026-12-04），標註設定在 scripts/kit-shots/spec-obsidian.json。
  *   git-scm.com、desktop.github.com 官網畫面。標註設定在 scripts/obsidian-shots/workshop-v1-spec.json。
  *   原始檔不進 repo；標註設定在 scripts/obsidian-shots/workshop-spec.json。畫面上的字照 notes.md 一字不差抄。
  * - ob-*：雲端環境實際操作 Obsidian 1.15.1（介面跟 Windows 相同）。
@@ -359,17 +360,32 @@ export const wsSteps: WsStep[] = [
   },
   {
     part: 7,
-    title: "把「研究筆記」變成私人儲存庫",
-    why: "儲存庫＝GitHub 上的保險箱。選 Private，只有你看得到。",
+    title: "把「研究筆記」加進 GitHub Desktop",
+    why: "直接用今天建好的資料夾，不用搬家，ZotMax 也不用重設。",
+    do: ["GitHub Desktop：File › Add local repository…", "① 按 Choose… 選「文件」裡的「研究筆記」", "② 下面出現紅字，按 create a repository"],
+    img: "gd-01-add-local",
+  },
+  {
+    part: 7,
+    title: "在電腦上建立儲存庫",
+    why: "這一步只在你的電腦上建，還沒有上傳。",
+    do: ["① Name、② Local path 已經自動填好，不用改", "③ 按 Create repository"],
+    img: "gd-02-create",
+    note: "它會自動做第一次存檔（commit），連 .obsidian 設定資料夾也一起。",
+  },
+  {
+    part: 7,
+    title: "發布成私人儲存庫",
+    why: "儲存庫＝GitHub 上的保險箱。勾 private，只有你看得到。",
     do: [
-      "GitHub Desktop：File › Add local repository…",
-      "選「文件」裡的「研究筆記」",
-      "出現「不是 Git 儲存庫」：按 create a repository › Create repository",
-      "按上方 Publish repository",
-      "Keep this code private 要勾著，再按 Publish",
+      "① 按上方 Publish repository",
+      "② Name 改成英文，例如 research-notes",
+      "③ Keep this code private 要勾著（預設就勾）",
+      "④ 按 Publish repository",
     ],
-    warn: "一定要 Private。病人資料一律不放進筆記，私人儲存庫也一樣。",
-    note: "直接用今天建好的資料夾，不用搬家，ZotMax 也不用重設。",
+    img: "gd-03-publish",
+    warn: "Name 留中文，GitHub 上的名字會變成「-------」，一定要改英文。病人資料一律不放進筆記。",
+    note: "發布完，上方按鈕變成 Fetch origin 就好了。",
   },
   {
     part: 7,
@@ -424,11 +440,19 @@ export const wsSteps: WsStep[] = [
   },
   {
     part: 7,
+    title: "先手動備份一次",
+    why: "不用等 1 分鐘，馬上確認備份接得通。",
+    do: ["命令面板（Ctrl+P）打「commit-and-sync」", "① 選 Git: Commit-and-sync"],
+    img: "gd-05b-commit-and-sync",
+    mac: "命令面板是 ⌘P。",
+  },
+  {
+    part: 7,
     title: "看到這三行就成功了",
     why: "停筆 1 分鐘後，右上角會跳出備份結果。",
     do: ["① Committed：存好了", "Pull：雲端沒有更新的版本", "Pushed：已經送上 GitHub", "右下角狀態列也會顯示進度"],
     img: "git-11-done",
-    warn: "第一次推上去，會跳出 GitHub 登入視窗，按 Sign in with your browser 登入一次就好。",
+    warn: "第一次推上去，可能會跳出 GitHub 登入視窗，按 Sign in with your browser 登入一次就好。GitHub Desktop 已經登入過的電腦，通常不會再問。",
   },
   {
     part: 7,
