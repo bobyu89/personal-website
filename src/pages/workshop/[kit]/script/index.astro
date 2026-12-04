@@ -1,0 +1,96 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import { kits, type Kit } from "../../../../data/kits";
+import { scriptsOf, slideOf } from "../../../../data/kits/scripts";
+
+// 講稿目錄：給講者用，沒有放在選單上，但網址是公開的。
+export function getStaticPaths() {
+  return kits.filter((k) => scriptsOf(k.slug).length).map((k) => ({ params: { kit: k.slug }, props: { k } }));
+}
+interface Props {
+  k: Kit;
+}
+const { k } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const all = scriptsOf(k.slug);
+const unitOf = (n: number) => k.units.find((u) => u.no === n);
+---
+
+<Base title={`講稿｜${k.title}`} current="new" description={`${k.title}的講稿：每一場都有即時時鐘、段落跳轉、只看口語稿。`}>
+  <main class="wrap">
+    <p class="back"><a href={`${base}workshop/${k.slug}/`}>← 回網頁學習單</a></p>
+    <h1>{k.title}<small>講稿</small></h1>
+    <p class="lede">一場課一份講稿。上課時打開那一場，按「從現在開始計時」，它會告訴你照時間該講到哪裡。投影頁會從那一場的第一頁開始。</p>
+    <ol class="list">
+      {all.map((s) => (
+        <li>
+          <a href={`${base}workshop/${k.slug}/script/${s.n}/`}>
+            <b>{s.title}</b>
+            <span>{s.len} 分鐘{unitOf(s.unit) && `・帶走：${unitOf(s.unit)!.output}`}</span>
+          </a>
+          <a class="sl" href={`${base}workshop/${k.slug}/slides/#${slideOf(k, s.unit)}`} target="_blank" rel="noopener">投影 ↗</a>
+        </li>
+      ))}
+    </ol>
+    <p class="note">你在講稿頁打的筆記只存在這台電腦的瀏覽器。這一頁沒有放在選單上，但網址是公開的，不要寫病人資料。</p>
+  </main>
+</Base>
+
+<style>
+  .wrap {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 4rem;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin: 0.4rem 0 0.6rem;
+  }
+  h1 small {
+    display: block;
+    font-size: 0.55em;
+    color: var(--ink-soft);
+  }
+  .lede {
+    color: var(--ink-soft);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+  }
+  .list li > a:first-child {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .list b {
+    font-size: 1.1rem;
+  }
+  .list span {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .sl {
+    flex: none;
+    font-size: 0.9rem;
+  }
+  .note {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+</style>
