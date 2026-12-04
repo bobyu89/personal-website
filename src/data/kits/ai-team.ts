@@ -124,6 +124,7 @@ export const aiTeam: Kit = {
           why: "看別人怎麼寫，最快知道 Skill 長什麼樣子。",
           do: ["打開 Skill Bank 或 nursing-claude-skills，挑一個和你工作相近的", "看三件事：開頭的 name 和 description、步驟怎麼寫、什麼時候會被叫出來"],
           link: { label: "Skill Bank", href: "https://github.com/bobyu89/skill-bank" },
+          note: "nursing-claude-skills：https://github.com/bobyu89/nursing-claude-skills",
         },
         {
           title: "把最常做的一件事寫成步驟",
@@ -215,7 +216,7 @@ description: 一句話說明什麼時候該用這個 Skill
           more: ["cl-pubmed"],
           prompt: `請用 PubMed 查：＿＿＿＿（你的主題）近五年的系統性回顧。
 整理成表格：作者年份、題目、納入研究數、主要結論、DOI。
-只列你實際查到的文獻，每一篇都要有 DOI。`,
+只列你實際查到的文獻。每一篇附 DOI；PubMed 上沒有 DOI 的，寫 PMID，不要自己編。`,
         },
         {
           title: "記下哪些步驟要人看過",
@@ -254,6 +255,7 @@ description: 一句話說明什麼時候該用這個 Skill
           title: "放上 GitHub Pages",
           why: "放上網路，學生用手機掃 QR code 就能看。",
           do: ["請 Claude Code 幫你把檔案放進一個 GitHub repo", "打開 GitHub Pages（02 課的第 4 天有一步一步的說明）", "用手機打開確認"],
+          warn: "放上 GitHub Pages 的網頁是公開的，拿到網址的人都看得到。放之前再看一次：沒有病人資料、學生資料、還沒公開的研究資料。",
           link: { label: "02 課第 4 天：放上網路", href: "workshop/first-tool/#u4" },
         },
         {
