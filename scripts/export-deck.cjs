@@ -57,6 +57,21 @@ const DECKS = [
     out: "public/files/obsidian-course/workshop-slides",
     title: "Obsidian 研究筆記課　實體工作坊",
   },
+  {
+    url: "/workshop/first-tool/slides/",
+    out: "public/files/kits/first-tool-slides",
+    title: "七天做出你的第一個護理小工具",
+  },
+  {
+    url: "/workshop/be-seen/slides/",
+    out: "public/files/kits/be-seen-slides",
+    title: "讓好內容被看見",
+  },
+  {
+    url: "/workshop/ai-team/slides/",
+    out: "public/files/kits/ai-team-slides",
+    title: "打造你的 AI 研究團隊",
+  },
 ];
 // 只輸出網址裡有這段字的投影，例如 node scripts/export-deck.cjs obsidian
 const only = process.argv[2];

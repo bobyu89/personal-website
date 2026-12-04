@@ -1,0 +1,533 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { kits, type Kit } from "../../../data/kits";
+import { courses } from "../../../data/courses";
+import sizes from "../../../data/kits/img.json";
+
+// 02、03、04 共用的網頁學習單：步驟可以打勾，問題可以直接寫，全部只存在自己的瀏覽器。
+export function getStaticPaths() {
+  return kits.map((k) => ({ params: { kit: k.slug }, props: { k } }));
+}
+interface Props {
+  k: Kit;
+}
+const { k } = Astro.props;
+const c = courses.find((x) => x.slug === k.course)!;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}workshop/${k.slug}/`;
+const link = (h: string) => (/^https?:/.test(h) ? h : base + h);
+const pic = (n: string) => `${base}img/kits/${k.slug}/${n}.webp`;
+const dim = (n: string) => (sizes as Record<string, number[]>)[`${k.slug}/${n}`] || [1200, 800];
+let n = 0;
+const units = k.units.map((u) => ({ ...u, steps: u.steps.map((s) => ({ ...s, id: ++n })) }));
+const total = n;
+---
+
+<Base title={`${k.title}｜Bob 的學習森林`} current="new" description={`${k.title}：${k.sub}。網頁學習單，寫的內容只存在你自己的瀏覽器。`}>
+  <div class="wrap" data-kit={k.key}>
+    <p class="crumb"><a href={`${base}courses/${c.slug}/`}>← 回課程介紹</a></p>
+    <header class="head">
+      <p class="eyebrow">{c.no}　網頁學習單</p>
+      <h1>{k.title}</h1>
+      <p class="sub">{k.sub}</p>
+      <p class="links">
+        <a class="btn btn-primary" href={`${root}slides/`}>投影頁</a>
+        <button type="button" class="btn btn-quiet" data-export>下載我的學習單（.md）</button>
+        <span class="prog" data-prog>已完成 0／{total}</span>
+      </p>
+      <p class="hint">每做完一步就打勾；框框裡可以直接寫。打的字只存在這台電腦的瀏覽器，不會傳到任何地方，換電腦就看不到，記得下載。</p>
+    </header>
+
+    <section class="rules" aria-label="規則">
+      {k.rules.map((r, i) => <div class="card"><span class="n">{i + 1}</span><b>{r.t}</b><p>{r.d}</p></div>)}
+    </section>
+
+    <nav class="map card" aria-label="地圖">
+      <ol>
+        {units.map((u) => (
+          <li>
+            <a href={`#u${u.no}`}><b>{u.label}</b>{u.title}</a>
+            <small>帶走：{u.output}</small>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    {k.meetups && (
+      <section class="part">
+        <h2>線上集合</h2>
+        <div class="meet">
+          {k.meetups.map((m) => (
+            <div class="card">
+              <h3>{m.label}<small>{m.len}</small></h3>
+              <table>
+                <tbody>{m.rows.map(([t, w]) => <tr><th scope="row">{t}</th><td>{w}</td></tr>)}</tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {k.samples && (
+      <section class="part">
+        <h2>示範作品</h2>
+        <div class="samples">
+          {k.samples.map((s) => (
+            <a class="card sample" href={link(s.href)} target="_blank" rel="noopener">
+              {s.img && <img src={pic(s.img)} alt={s.label} width={dim(s.img)[0]} height={dim(s.img)[1]} loading="lazy" />}
+              <b>{s.label} ↗</b>
+              <small>{s.note}</small>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {
+      units.map((u) => (
+        <section class="part" id={`u${u.no}`}>
+          <div class="unit-h">
+            <span class="lab">{u.label}</span>
+            <h2>{u.title}</h2>
+            <p class="goal">{u.goal}</p>
+            <p class="meta"><span>⏱ {u.time}</span><span>帶走：{u.output}</span></p>
+          </div>
+          {u.steps.map((s) => (
+            <article class="card step" id={`s${s.id}`}>
+              <div class="step-h">
+                <h3><small>步驟 {s.id}</small>{s.title}</h3>
+                <label class="done"><input type="checkbox" data-step={String(s.id)} />做完了</label>
+              </div>
+              <p class="why"><b>為什麼</b>{s.why}</p>
+              <ol class="do">{s.do.map((t) => <li>{t}</li>)}</ol>
+              {s.prompt && (
+                <div class="codebox">
+                  <p class="cb-h">提示詞<button type="button" class="cp" data-copy={s.prompt}>複製</button></p>
+                  <pre>{s.prompt}</pre>
+                </div>
+              )}
+              {s.note && <p class="note">{s.note}</p>}
+              {s.warn && <p class="warn">{s.warn}</p>}
+              {s.link && <p class="lnk"><a href={link(s.link.href)} target="_blank" rel="noopener">{s.link.label} ↗</a></p>}
+              {s.img && (
+                <figure class="shot">
+                  <img src={pic(s.img)} alt={s.title} width={dim(s.img)[0]} height={dim(s.img)[1]} loading="lazy" decoding="async" />
+                </figure>
+              )}
+              {s.ask && (
+                <label class="ask">
+                  <span>✍️ {s.ask}</span>
+                  <textarea rows="3" data-note={String(s.id)} data-q={`${u.label}｜${s.ask}`} placeholder="寫在這裡，不要寫病人資料"></textarea>
+                </label>
+              )}
+            </article>
+          ))}
+        </section>
+      ))
+    }
+
+    <section class="part">
+      <h2>做完了嗎？</h2>
+      <ul class="check card">{k.check.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <section class="part closing card">
+      <h2>{k.closing.q}</h2>
+      <p>{k.closing.lead}</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>("[data-kit]")!;
+  const KEY = wrap.dataset.kit!;
+  let store: { done: string[]; notes: Record<string, string> } = { done: [], notes: {} };
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+    store = { done: Array.isArray(s.done) ? s.done : [], notes: s.notes && typeof s.notes === "object" ? s.notes : {} };
+  } catch {}
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(store));
+    } catch {}
+  };
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>("[data-step]"));
+  const prog = document.querySelector<HTMLElement>("[data-prog]")!;
+  const paint = () => {
+    boxes.forEach((b) => b.closest(".step")!.classList.toggle("is-done", b.checked));
+    prog.textContent = `已完成 ${boxes.filter((b) => b.checked).length}／${boxes.length}`;
+  };
+  boxes.forEach((b) => {
+    b.checked = store.done.includes(b.dataset.step!);
+    b.addEventListener("change", () => {
+      store.done = boxes.filter((x) => x.checked).map((x) => x.dataset.step!);
+      save();
+      paint();
+    });
+  });
+  paint();
+  const notes = Array.from(document.querySelectorAll<HTMLTextAreaElement>("[data-note]"));
+  notes.forEach((t) => {
+    t.value = store.notes[t.dataset.note!] || "";
+    t.addEventListener("input", () => {
+      store.notes[t.dataset.note!] = t.value;
+      save();
+    });
+  });
+  document.querySelector("[data-export]")!.addEventListener("click", () => {
+    const title = document.querySelector("h1")!.textContent;
+    const body = notes.map((t) => `## ${t.dataset.q}\n\n${t.value.trim() || "（還沒寫）"}\n`).join("\n");
+    const blob = new Blob([`# ${title}　我的學習單\n\n${body}`], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${title}-學習單.md`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = "已複製";
+        setTimeout(() => (b.textContent = "複製"), 1500);
+      } catch {}
+    }),
+  );
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.6rem;
+  }
+  .head h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    margin: 0.3rem 0;
+  }
+  .sub {
+    color: var(--rust);
+    font-size: 1.1rem;
+    max-width: 46rem;
+  }
+  .hint {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    max-width: 46rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .links button {
+    font: inherit;
+    cursor: pointer;
+  }
+  .prog {
+    color: var(--moss-deep);
+    font-weight: 700;
+  }
+  .rules {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1.4rem 0;
+  }
+  @media (min-width: 46rem) {
+    .rules {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .rules .card {
+    padding: 0.9rem 1.1rem;
+  }
+  .rules p {
+    margin: 0.3rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .n {
+    display: inline-grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--ginkgo);
+    font-family: var(--display);
+    margin-right: 0.5rem;
+  }
+  .map {
+    padding: 0.9rem 1.2rem;
+  }
+  .map ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem 2rem;
+  }
+  @media (min-width: 46rem) {
+    .map ol {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .map b {
+    color: var(--rust);
+    font-weight: 400;
+    font-family: var(--display);
+    margin-right: 0.5rem;
+  }
+  .map small {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .part {
+    margin-top: 2.4rem;
+  }
+  .part > h2 {
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  }
+  .meet,
+  .samples {
+    display: grid;
+    gap: 0.8rem;
+  }
+  @media (min-width: 52rem) {
+    .meet {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .samples {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .meet .card {
+    padding: 0.9rem 1.1rem;
+  }
+  .meet h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+  }
+  .meet h3 small {
+    margin-left: 0.5rem;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.3rem 0.3rem;
+    border-bottom: 1px dashed var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--rust);
+    width: 3.6rem;
+  }
+  .sample {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.9rem 1.1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .sample img {
+    width: 100%;
+    max-height: 22rem;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+  }
+  .sample small {
+    color: var(--ink-soft);
+  }
+  .unit-h .lab {
+    display: inline-block;
+    padding: 0.15rem 0.8rem;
+    border-radius: 999px;
+    background: var(--moss);
+    color: #fff;
+  }
+  .unit-h h2 {
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    margin: 0.4rem 0 0.2rem;
+  }
+  .goal {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    color: var(--ink-soft);
+    margin: 0.4rem 0 0;
+  }
+  .step {
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .step.is-done {
+    border-left: 6px solid var(--moss);
+  }
+  .step-h {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .step h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .step h3 small {
+    display: block;
+    color: var(--rust);
+    font-size: 0.8rem;
+  }
+  .done {
+    flex: none;
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    color: var(--moss-deep);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .done input {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--moss);
+  }
+  .why {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+  }
+  .why b {
+    margin-right: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--moss);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .do {
+    margin: 0.6rem 0 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .codebox {
+    margin: 0.7rem 0 0;
+    background: #2b2620;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cb-h {
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e8d9bc;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #ffffff22;
+  }
+  .codebox pre {
+    margin: 0;
+    padding: 0.7rem 1rem 0.9rem;
+    color: #f4ead8;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .cp {
+    font: inherit;
+    font-size: 0.85rem;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.05rem 0.7rem;
+    cursor: pointer;
+  }
+  .note,
+  .warn {
+    margin: 0.7rem 0 0;
+    padding: 0.45rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .note {
+    background: #f3cf6340;
+    border-left: 4px solid var(--ginkgo);
+  }
+  .warn {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+  }
+  .lnk {
+    margin: 0.6rem 0 0;
+  }
+  .shot {
+    margin: 0.9rem 0 0;
+    max-width: 22rem;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: #fff;
+  }
+  .ask {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.9rem 0 0;
+    color: var(--moss-deep);
+    font-weight: 700;
+  }
+  .ask textarea {
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 2px dashed var(--line);
+    border-radius: 10px;
+    background: #fffdf6;
+    resize: vertical;
+  }
+  .check {
+    list-style: none;
+    padding: 1rem 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .check li::before {
+    content: "☐ ";
+    color: var(--moss);
+  }
+  .closing {
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2rem;
+  }
+  .closing h2 {
+    margin: 0 0 0.4rem;
+  }
+  .closing p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+</style>

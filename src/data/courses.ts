@@ -134,7 +134,8 @@ export const courses: Course[] = [
     sub: "Vibe Coding 實作：不會寫程式也能開始",
     tone: "rust",
     guide: { img: "course-02", alt: "狗坐在草地上打筆電，旁邊放著工具箱", line: "狗帶路：想到就動手，七天做出一個東西。" },
-    status: "籌備中・大綱已公開",
+    status: "七天教材已上線・網頁學習單＋投影",
+    workshop: "workshop/first-tool/",
     lede: "每天一小步：找一個病房裡重複的小麻煩，用對話讓 AI 寫出一個網頁小工具，第七天放上網路，讓同事真的用得到。",
     forWho: ["沒寫過程式、但常想「要是有個小工具就好了」的護理人", "想做衛教或教學小工具的老師", "想試試 Claude Code 的人"],
     takeaway: ["一個雙擊就能打開的單一 HTML 小工具", "一個 GitHub Pages 網址", "一份同事試用後的修改清單"],
@@ -198,6 +199,13 @@ export const courses: Course[] = [
     caution: "這門課做的是教學與工作流程的小工具，不是醫療器材。劑量、輸液這類計算工具，上線前一定要經過單位的審核流程。",
     refs: [
       { text: "GitHub. (n.d.). GitHub Pages documentation.", href: "https://docs.github.com/pages" },
+      {
+        text: "Nielsen, J. (2000). Why you only need to test with 5 users. Nielsen Norman Group.",
+        href: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+      },
+      {
+        text: "World Health Organization. (2007). Communication during patient hand-overs (Patient Safety Solutions, Vol. 1, Solution 3)（示範作品「交班小抄」的內容來源）.",
+      },
       { text: "Anthropic. (n.d.). Claude Code overview.", href: "https://docs.claude.com/en/docs/claude-code/overview" },
     ],
   },
@@ -208,7 +216,8 @@ export const courses: Course[] = [
     sub: "AI 時代的衛教與研究傳播：一份研究，做成五種形式",
     tone: "moss",
     guide: { img: "course-03", alt: "兔子站在樹樁上舉起一張圖卡，小鳥們圍著聽", line: "兔子帶路：耳朵最長，最知道別人聽不聽得懂。" },
-    status: "籌備中・大綱已公開",
+    status: "六站教材已上線・網頁學習單＋投影",
+    workshop: "workshop/be-seen/",
     lede: "研究做完、衛教寫好，卻沒有人看懂，等於沒有發生。這門課教你先想清楚給誰看、要他記住哪一句，再用 AI 把同一份內容做成適合不同人的樣子。",
     forWho: ["要做衛教單張、衛教影片的臨床護理師", "想讓研究成果被病人、同事看見的研究生", "經營單位或學會社群的人"],
     takeaway: ["一張受眾地圖", "同一份內容的五種形式：摘要卡、衛教圖卡、HTML 簡報、短影片腳本、貼文", "一份用 PEMAT 自評過的衛教材料"],
@@ -263,6 +272,14 @@ export const courses: Course[] = [
       },
       { text: "Centers for Disease Control and Prevention. (n.d.). CDC Clear Communication Index.", href: "https://www.cdc.gov/ccindex/" },
       {
+        text: "Riley, P., Glenny, A.-M., Worthington, H. V., Littlewood, A., Clarkson, J. E., & McCabe, M. G. (2015). Interventions for preventing oral mucositis in patients with cancer receiving treatment: Oral cryotherapy. Cochrane Database of Systematic Reviews, 2015(12), CD011552（課堂示範的例子）.",
+        href: "https://doi.org/10.1002/14651858.CD011552.pub2",
+      },
+      {
+        text: "Elad, S., Cheng, K. K. F., Lalla, R. V., et al. (2020). MASCC/ISOO clinical practice guidelines for the management of mucositis secondary to cancer therapy. Cancer, 126(19), 4423–4431（課堂示範的例子）.",
+        href: "https://doi.org/10.1002/cncr.33100",
+      },
+      {
         text: "Agency for Healthcare Research and Quality. (n.d.). Health literacy universal precautions toolkit: Use the teach-back method.",
         href: "https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html",
       },
@@ -275,7 +292,8 @@ export const courses: Course[] = [
     sub: "用 Claude 搭出研究秘書、知識庫與內容產線",
     tone: "amber",
     guide: { img: "course-04", alt: "熊、兔子、狗圍著一本大書一起討論", line: "三個一起帶路：一個人做不完的事，交給一個團隊。" },
-    status: "籌備中・大綱已公開",
+    status: "七站教材已上線・網頁學習單＋投影",
+    workshop: "workshop/ai-team/",
     lede: "不是多開幾個聊天視窗，而是把你反覆在做的事，交給有固定資料、固定做法、接得上你的筆記的 AI 夥伴；你留在需要判斷的位置。",
     forWho: ["已經每天用 AI，但每次都要重新解釋一遍的人", "同時在帶課、做研究、寫東西的老師與研究生", "想把自己的做法留下來給學弟妹的人"],
     takeaway: ["一張「哪些事交給 AI」的工作盤點", "一個放好固定資料的 Claude Project", "一個自己寫的 Skill", "一條從筆記到簡報的內容產線"],
