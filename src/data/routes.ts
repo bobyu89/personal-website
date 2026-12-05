@@ -118,7 +118,7 @@ export const routes: Route[] = [
     id: "make",
     name: routeName.make,
     who: "我想自己做出一個東西",
-    lead: "不會寫程式也能開始：先做一個解決自己小麻煩的工具，再把好內容做成大家看得懂的樣子。",
+    lead: "不會寫程式也能開始：先做一個解決自己小麻煩的工具，再把好內容做成大家看得懂的樣子；想走更遠，接著讀 AI Agent 學習地圖。",
     items: [
       {
         title: "七天做出你的第一個護理小工具",
@@ -138,6 +138,15 @@ export const routes: Route[] = [
         time: "六站・每站 60–90 分",
         format: "工作坊・學習單＋投影",
         tone: "rust",
+      },
+      {
+        title: "AI Agent 學習地圖",
+        sub: "Wenyu Chiou 整理的繁中 awesome-agentic-ai-zh：從用 Claude Code 把工作做完，到自己打造 Agent",
+        href: "https://wenyuchiou.github.io/awesome-agentic-ai-zh/",
+        time: "自學・約 8–10 週起",
+        format: "線上文件站・開源自學地圖",
+        pre: "七天做出你的第一個護理小工具",
+        tone: "moss",
       },
     ],
     examples: [
