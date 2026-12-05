@@ -83,6 +83,7 @@ export const stops: Stop[] = [
     links: [
       { label: "打造你的 AI 研究團隊｜第 7 站 守門", href: "workshop/ai-team/#u7", note: "交出去之後，誰檢查？" },
       { label: "AI 陪你做研究｜第 1 站", href: "workshop/ai-research/1/", note: "開課先講的三條規則" },
+      { label: "AI Agent 學習地圖｜研究人員延伸路線", href: "https://wenyuchiou.github.io/awesome-agentic-ai-zh/branches/for-researcher/", note: "核對引用、哪些資料不能上傳、留下可重現的紀錄" },
     ],
     line: "研究問題、評讀與詮釋、引用查證、作者掛名，這四件事不交給 AI。",
     check: [

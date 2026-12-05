@@ -108,7 +108,7 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.sub
                     <li>⏱ {c.time}</li>
                     <li>{c.format}</li>
                     {c.pre && <li class="pre">先上：{c.pre}</li>}
-                    {ext(c.href) && <li class="ext">外部網站 ↗</li>}
+                    {ext(c.href) && <li class="ext">{c.href.startsWith(archive.href) ? "學習檔案庫 ↗" : "外部網站 ↗"}</li>}
                   </ul>
                   {c.outline && (
                     <a class="outline" href={href(c.outline)}>
