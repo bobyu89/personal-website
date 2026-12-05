@@ -1,0 +1,504 @@
+---
+import Base from "../../layouts/Base.astro";
+import Pic from "../../components/Pic.astro";
+import { split, redLines, patientRule, tasks, roles, stops, sources, credit } from "../../data/route-map";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const ext = (h: string) => h.startsWith("http");
+const href = (h: string) => (ext(h) ? h : `${base}${h}`);
+const title = (no: string) => stops.find((s) => s.no === no)!.title.split("：")[0];
+---
+
+<Base title="研究路線地圖｜護理研究 × AI｜Bob 的學習森林" description="照護理研究實際走的順序，一站一站整理：卡在哪裡、今天先做哪一步、用得上哪一門課，以及 AI 的界線在哪裡。">
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <p class="eyebrow">ROUTE MAP</p>
+        <h1>研究路線地圖</h1>
+        <p class="sub">護理研究 × AI：從臨床疑問走到投稿，一站一站來</p>
+        <p class="lead">每一站都寫了：這一站解決什麼、你可能卡在哪裡、今天先做哪一步、用得上哪一門課，還有 AI 的界線在哪裡。</p>
+        <p class="jump">
+          <a class="btn btn-primary" href="#stuck">我現在卡住了</a>
+          <a class="btn btn-quiet" href="#line">先看 AI 的界線</a>
+        </p>
+      </div>
+      <Pic name="rabbit" alt="撐著銀杏葉、站在路標旁的兔子" size="12rem" eager />
+    </header>
+
+    <section class="block" id="line">
+      <h2>先說清楚：AI 是陪練，不是代寫</h2>
+      <p class="intro">你負責思考和判斷，AI 幫你把原本沒空做的檢查做完。判準只有一個：<b>這段內容會不會進到你交出去的東西？會的話，你能不能為它的每一個字負責？</b></p>
+      <div class="card split">
+        <table>
+          <thead>
+            <tr><th scope="col">AI 可以幫忙</th><th scope="col">一定由你來做</th></tr>
+          </thead>
+          <tbody>
+            {split.map((r) => (
+              <tr><td>{r.ai}</td><td>{r.you}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h3">三條紅線</h3>
+      <ol class="reds">
+        {redLines.map((r, i) => (
+          <li class="card">
+            <span class="rn">{i + 1}</span>
+            <div><b>{r.t}</b><p>{r.d}</p></div>
+          </li>
+        ))}
+        <li class="card patient">
+          <span class="rn">＋</span>
+          <div><b>{patientRule.t}</b><p>{patientRule.d}</p></div>
+        </li>
+      </ol>
+
+      <div class="card disclose">
+        <b>用了 AI，怎麼交代？寫兩層</b>
+        <ol>
+          <li><b>用了什麼：</b>工具名稱、用在哪個步驟、範圍多大。</li>
+          <li><b>怎麼確定它是對的：</b>你怎麼查證 AI 的產出。這一層才是審查委員真正想看的。</li>
+        </ol>
+        <p>國際醫學期刊編輯委員會（ICMJE）的建議：AI 不能列為作者，因為它不能為內容的正確性負責；寫作協助寫在致謝，用在資料收集、分析或做圖寫在研究方法。<a href="#src">出處</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="stuck">
+      <h2>依你現在卡住的事</h2>
+      <ul class="tasks">
+        {tasks.map((t) => {
+          const s = stops.find((x) => x.id === t.to)!;
+          return (
+            <li>
+              <a class="card" href={`#${t.to}`}>
+                <span class="q">「{t.says}」</span>
+                <span class="go">第 {s.no} 站｜{s.title.split("：")[0]} →</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>依你的身分</h2>
+      <div class="roles">
+        {roles.map((r) => (
+          <div class="card role">
+            <b>{r.who}</b>
+            <small>{r.why}</small>
+            <ol>
+              {r.order.map((no) => (
+                <li><a href={`#s${no}`}>{no} {title(no)}</a></li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      <p class="note">其他站不是不重要，遇到了再回來看。</p>
+    </section>
+
+    <section class="block">
+      <h2>十站路線</h2>
+      <ol class="overview">
+        {stops.map((s) => (
+          <li><a href={`#${s.id}`}><span class="no">{s.no}</span><span>{s.title}</span></a></li>
+        ))}
+      </ol>
+    </section>
+
+    {stops.map((s) => (
+      <section class="card stop" id={s.id}>
+        <header class="stop-head">
+          <span class="no big">{s.no}</span>
+          <div>
+            <h2>{s.title}</h2>
+            <p class="solves">{s.solves}</p>
+          </div>
+        </header>
+        <p class="can"><b>走完這一站，你能：</b>{s.can}</p>
+
+        <h3>你可能正卡在這裡</h3>
+        <ul class="stuck">
+          {s.stuck.map((k) => (
+            <li>
+              <p class="says">「{k.says}」</p>
+              <p><b>今天先做一步：</b>{k.first}{k.says.includes("AI 給我的文獻") && <a href="#src" class="ref">（Walters &amp; Wilder, 2023）</a>}</p>
+            </li>
+          ))}
+        </ul>
+
+        <h3>用得上</h3>
+        <ul class="use">
+          {s.links.map((l) => (
+            <li>
+              <a href={href(l.href)} rel={ext(l.href) ? "noopener" : undefined}>{l.label}{ext(l.href) && " ↗"}</a>
+              <small>{l.note}</small>
+            </li>
+          ))}
+        </ul>
+
+        <p class="redline"><b>AI 紅線</b>{s.line}</p>
+
+        <h3>自我檢查</h3>
+        <ul class="check">
+          {s.check.map((c, i) => (
+            <li>
+              <label><input type="checkbox" data-check={`${s.no}-${i}`} /><span>{c}</span></label>
+            </li>
+          ))}
+        </ul>
+        <p class="top"><a href="#stuck">↑ 回到卡關清單</a></p>
+      </section>
+    ))}
+
+    <section class="block foot" id="src">
+      <h2>出處</h2>
+      <ul class="src">
+        {sources.map((r) => (
+          <li><a href={r.href} rel="noopener">{r.text}</a></li>
+        ))}
+      </ul>
+      <p class="credit">{credit.text}<a href={credit.href} rel="noopener">看原始地圖 ↗</a></p>
+      <p class="note">自我檢查的打勾只存在你這台電腦的瀏覽器。</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const KEY = "forest-route-map";
+  let done: string[] = [];
+  try {
+    done = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (!Array.isArray(done)) done = [];
+  } catch {}
+  const boxes = document.querySelectorAll<HTMLInputElement>("[data-check]");
+  boxes.forEach((b) => {
+    b.checked = done.includes(b.dataset.check!);
+    b.addEventListener("change", () => {
+      done = Array.from(boxes)
+        .filter((x) => x.checked)
+        .map((x) => x.dataset.check!);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(done));
+      } catch {}
+    });
+  });
+</script>
+
+<style>
+  .head {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: center;
+    padding-block: 2rem 0.5rem;
+  }
+  @media (min-width: 46rem) {
+    .head {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    margin: 0.2rem 0;
+  }
+  .sub {
+    color: var(--rust);
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+  }
+  .lead {
+    max-width: 38rem;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .block {
+    margin-top: clamp(2.2rem, 6vw, 3.5rem);
+  }
+  .block h2,
+  .stop h2 {
+    font-size: clamp(1.5rem, 3.6vw, 2rem);
+    margin: 0 0 0.6rem;
+  }
+  .intro {
+    max-width: 44rem;
+  }
+  .h3 {
+    margin: 1.6rem 0 0.6rem;
+    font-size: 1.25rem;
+  }
+  .split {
+    padding: 0.6rem 1rem;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.5rem 0.5rem;
+    border-bottom: 1px dashed var(--line);
+    vertical-align: top;
+    width: 50%;
+  }
+  th {
+    color: var(--moss-deep);
+  }
+  th:last-child {
+    color: var(--rust-deep);
+  }
+  .reds {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+  @media (min-width: 52rem) {
+    .reds {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .reds li {
+    display: flex;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem;
+  }
+  .reds p {
+    margin: 0.2rem 0 0;
+    color: var(--ink-soft);
+  }
+  .rn {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--rust);
+    color: var(--paper);
+    font-family: var(--display);
+  }
+  .patient .rn {
+    background: var(--moss);
+  }
+  .disclose {
+    margin-top: 1rem;
+    padding: 1.1rem 1.3rem;
+  }
+  .disclose ol {
+    margin: 0.5rem 0;
+    padding-left: 1.3rem;
+  }
+  .disclose p {
+    margin: 0.4rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  @media (min-width: 46rem) {
+    .tasks {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .tasks a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.9rem 1.1rem;
+    height: 100%;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .tasks .q {
+    font-size: 1.05rem;
+  }
+  .tasks .go {
+    color: var(--rust);
+    font-size: 0.92rem;
+  }
+  .roles {
+    display: grid;
+    gap: 0.8rem;
+  }
+  @media (min-width: 52rem) {
+    .roles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .role {
+    padding: 1rem 1.2rem;
+  }
+  .role b {
+    font-size: 1.15rem;
+  }
+  .role small {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .role ol {
+    margin: 0.6rem 0 0;
+    padding-left: 1.2rem;
+  }
+  .note {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+  .overview {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  @media (min-width: 46rem) {
+    .overview {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .overview a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .no {
+    flex: none;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    background: var(--ginkgo);
+    border: 2px solid var(--ginkgo-deep);
+    font-size: 0.95rem;
+  }
+  .no.big {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.15rem;
+  }
+  .stop {
+    margin-top: 1.4rem;
+    padding: clamp(1.1rem, 3vw, 1.8rem);
+    scroll-margin-top: 5rem;
+  }
+  .stop-head {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+  .solves {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .can {
+    margin: 0.9rem 0 0;
+    padding: 0.6rem 0.9rem;
+    border-left: 4px solid var(--moss);
+    background: #3f6b4d12;
+  }
+  .stop h3 {
+    font-size: 1.1rem;
+    margin: 1.3rem 0 0.4rem;
+    color: var(--moss-deep);
+  }
+  .stuck {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .stuck p {
+    margin: 0;
+  }
+  .says {
+    font-size: 1.08rem;
+    color: var(--rust-deep);
+  }
+  .ref {
+    font-size: 0.9rem;
+  }
+  .use {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .use li {
+    margin-bottom: 0.3rem;
+  }
+  .use small {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .redline {
+    margin: 1.2rem 0 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    background: #b4552d14;
+    border: 1px solid #b4552d55;
+  }
+  .redline b {
+    color: var(--rust-deep);
+    margin-right: 0.5rem;
+  }
+  .redline b::before {
+    content: "🚫 ";
+  }
+  .check {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .check label {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.25rem 0;
+    cursor: pointer;
+  }
+  .check input {
+    margin-top: 0.35rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    accent-color: var(--moss);
+  }
+  .top {
+    margin: 0.9rem 0 0;
+    font-size: 0.92rem;
+    text-align: right;
+  }
+  .foot {
+    padding-bottom: 2rem;
+  }
+  .src {
+    padding-left: 1.2rem;
+    overflow-wrap: anywhere;
+  }
+  .src li {
+    margin-bottom: 0.4rem;
+  }
+  .credit {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .credit a {
+    margin-left: 0.3rem;
+  }
+</style>
