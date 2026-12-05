@@ -81,8 +81,8 @@ export const stops: Stop[] = [
       },
     ],
     links: [
-      { label: "04 打造你的 AI 研究團隊｜第 7 站 守門", href: "workshop/ai-team/#u7", note: "交出去之後，誰檢查？" },
-      { label: "01 AI 陪你做研究｜第 1 站", href: "workshop/ai-research/1/", note: "開課先講的三條規則" },
+      { label: "打造你的 AI 研究團隊｜第 7 站 守門", href: "workshop/ai-team/#u7", note: "交出去之後，誰檢查？" },
+      { label: "AI 陪你做研究｜第 1 站", href: "workshop/ai-research/1/", note: "開課先講的三條規則" },
     ],
     line: "研究問題、評讀與詮釋、引用查證、作者掛名，這四件事不交給 AI。",
     check: [
@@ -108,7 +108,7 @@ export const stops: Stop[] = [
       },
     ],
     links: [
-      { label: "01 AI 陪你做研究｜第 1 站 PICO", href: "workshop/ai-research/1/", note: "請 AI 追問你，但不替你寫" },
+      { label: "AI 陪你做研究｜第 1 站 PICO", href: "workshop/ai-research/1/", note: "請 AI 追問你，但不替你寫" },
     ],
     line: "AI 可以一次問你一個問題，幫你想清楚；但要問什麼，是你決定的。",
     check: ["問題是一句話，P、I、C、O 每一格都具體。", "說得出這個問題的答案，會改變臨床上的哪一個做法。"],
@@ -130,9 +130,9 @@ export const stops: Stop[] = [
       },
     ],
     links: [
-      { label: "01 AI 陪你做研究｜第 2 站", href: "workshop/ai-research/2/", note: "一張可以重跑的檢索紀錄表" },
+      { label: "AI 陪你做研究｜第 2 站", href: "workshop/ai-research/2/", note: "一張可以重跑的檢索紀錄表" },
       { label: "ZotMax", href: "https://bobyu89.github.io/ZotMax/", note: "在 Zotero 裡快速搜尋文獻" },
-      { label: "04 打造你的 AI 研究團隊｜第 5 站", href: "workshop/ai-team/#u5", note: "讓 Claude 接上 PubMed 查文獻" },
+      { label: "打造你的 AI 研究團隊｜第 5 站", href: "workshop/ai-team/#u5", note: "讓 Claude 接上 PubMed 查文獻" },
     ],
     line: "檢索式和收錄標準你定。AI 直接給的文獻清單，一律當成待查。",
     check: ["檢索式、資料庫、日期都記下來，別人照著跑會得到一樣的結果。", "每一筆候選文獻，我都在 PubMed 或期刊網站看過原文頁面。"],
@@ -154,7 +154,7 @@ export const stops: Stop[] = [
       },
     ],
     links: [
-      { label: "01 AI 陪你做研究｜第 3 站", href: "workshop/ai-research/3/", note: "筆記長在 Obsidian" },
+      { label: "AI 陪你做研究｜第 3 站", href: "workshop/ai-research/3/", note: "筆記長在 Obsidian" },
       { label: "Obsidian 研究筆記課", href: "workshop/obsidian/", note: "Zotero、ZotMax、Obsidian 串起來" },
       { label: "ZotMax", href: "https://bobyu89.github.io/ZotMax/", note: "PDF 劃線、筆記、評讀表" },
     ],
@@ -173,7 +173,7 @@ export const stops: Stop[] = [
         first: "開一張表，每一列一篇，欄位是對象、介入、比較、結果、研究設計、限制。填完後，用色筆標出結果一致和不一致的那幾列。",
       },
     ],
-    links: [{ label: "01 AI 陪你做研究｜第 4 站", href: "workshop/ai-research/4/", note: "一張文獻矩陣" }],
+    links: [{ label: "AI 陪你做研究｜第 4 站", href: "workshop/ai-research/4/", note: "一張文獻矩陣" }],
     line: "AI 可以幫你填表、對齊欄位；「這些研究合起來代表什麼」要你自己寫。",
     check: ["矩陣裡每一格都回得到原文。", "我寫得出一句：證據大致支持什麼，在哪一群人身上還不清楚。"],
   },
@@ -210,7 +210,7 @@ export const stops: Stop[] = [
       },
     ],
     links: [
-      { label: "01 AI 陪你做研究｜第 5 站", href: "workshop/ai-research/5/", note: "一段 APA 7 檢查過的文獻探討" },
+      { label: "AI 陪你做研究｜第 5 站", href: "workshop/ai-research/5/", note: "一段 APA 7 檢查過的文獻探討" },
       { label: "nursing-claude-skills", href: "https://github.com/bobyu89/nursing-claude-skills", note: "APA 7 引用檢查" },
       { label: "bob-research-skills", href: "https://github.com/bobyu89/bob-research-skills", note: "繁中學術寫作與潤飾" },
     ],
@@ -249,7 +249,7 @@ export const stops: Stop[] = [
         first: "寫下三個需要知道這件事的人，各寫一句你希望他記住的話。挑最重要的一個人，先做一張給他的圖卡。",
       },
     ],
-    links: [{ label: "03 讓好內容被看見", href: "workshop/be-seen/", note: "衛教與研究傳播" }],
+    links: [{ label: "讓好內容被看見", href: "workshop/be-seen/", note: "衛教與研究傳播" }],
     line: "AI 可以改寫、排版、做圖；證據只寫到原文說的，原文沒說的就不寫。",
     check: ["每一句衛教內容，都找得到原文的出處。", "我請一位目標讀者看過，他說得出我要他記住的那一句。"],
   },
@@ -266,8 +266,8 @@ export const stops: Stop[] = [
       },
     ],
     links: [
-      { label: "04 打造你的 AI 研究團隊", href: "workshop/ai-team/", note: "研究秘書、知識庫、內容產線" },
-      { label: "02 七天做出你的第一個護理小工具", href: "workshop/first-tool/", note: "不會寫程式也能開始" },
+      { label: "打造你的 AI 研究團隊", href: "workshop/ai-team/", note: "研究秘書、知識庫、內容產線" },
+      { label: "七天做出你的第一個護理小工具", href: "workshop/first-tool/", note: "不會寫程式也能開始" },
     ],
     line: "交出去的是流程，判斷留給自己；每一件交出去的事，都要有人檢查。",
     check: ["交出去的每一件事，我都寫好了檢查的方法。", "沒有任何一個流程會碰到病人資料。"],

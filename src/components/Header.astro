@@ -8,9 +8,10 @@ interface Props {
 const { current } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const links = [
-  { id: "new", label: "新課程", href: `${base}#new` },
-  { id: "open", label: "開過的課", href: `${base}#open` },
-  { id: "tools", label: "工具與 Skill", href: `${base}#tools` },
+  { id: "ai", label: "開始用 AI", href: `${base}#ai` },
+  { id: "research", label: "做研究", href: `${base}#research` },
+  { id: "make", label: "做東西", href: `${base}#make` },
+  { id: "tools", label: "工具箱", href: `${base}#tools` },
   { id: "about", label: "關於", href: `${base}#about` },
 ];
 ---

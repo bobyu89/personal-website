@@ -2,6 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import Pic from "../../components/Pic.astro";
 import { split, redLines, patientRule, tasks, roles, stops, sources, credit } from "../../data/route-map";
+import { archive, village, warmup } from "../../data/routes";
+
+const clip = (slug: string) => village.find((v) => v.slug === slug)!;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const ext = (h: string) => h.startsWith("http");
@@ -16,7 +19,7 @@ const title = (no: string) => stops.find((s) => s.no === no)!.title.split("：")
         <p class="eyebrow">ROUTE MAP</p>
         <h1>研究路線地圖</h1>
         <p class="sub">護理研究 × AI：從臨床疑問走到投稿，一站一站來</p>
-        <p class="lead">每一站都寫了：這一站解決什麼、你可能卡在哪裡、今天先做哪一步、用得上哪一門課，還有 AI 的界線在哪裡。</p>
+        <p class="lead">每一站都寫了：這一站解決什麼、你可能卡在哪裡、今天先做哪一步、先看哪支工具短片、用得上哪一門課，還有 AI 的界線在哪裡。</p>
         <p class="jump">
           <a class="btn btn-primary" href="#stuck">我現在卡住了</a>
           <a class="btn btn-quiet" href="#line">先看 AI 的界線</a>
@@ -129,6 +132,15 @@ const title = (no: string) => stops.find((s) => s.no === no)!.title.split("：")
             </li>
           ))}
         </ul>
+
+        {warmup[s.id] && (
+          <p class="warm">
+            <b>先看短片暖身</b>
+            {warmup[s.id].map((slug) => (
+              <a href={archive.topic(slug)} rel="noopener">▶ {clip(slug).name} ↗</a>
+            ))}
+          </p>
+        )}
 
         <h3>用得上</h3>
         <ul class="use">
@@ -434,6 +446,23 @@ const title = (no: string) => stops.find((s) => s.no === no)!.title.split("：")
   }
   .ref {
     font-size: 0.9rem;
+  }
+  .warm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    margin: 1.1rem 0 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    background: #fbf4e2;
+    border: 1px dashed var(--line);
+  }
+  .warm b {
+    color: var(--moss-deep);
+  }
+  .warm a {
+    font-weight: 700;
   }
   .use {
     margin: 0;

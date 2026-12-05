@@ -19,6 +19,8 @@ export interface Ref {
 export interface Course {
   slug: string;
   no: string;
+  /** 首頁三條路線：ai 開始用 AI、research 做研究、make 做東西 */
+  route: "ai" | "research" | "make";
   title: string;
   sub: string;
   tone: "ginkgo" | "rust" | "moss" | "amber";
@@ -42,6 +44,7 @@ export const courses: Course[] = [
   {
     slug: "ai-research-writing",
     no: "01",
+    route: "research",
     title: "AI 陪你做研究",
     sub: "從找文獻、讀文獻到寫文獻探討",
     tone: "ginkgo",
@@ -130,6 +133,7 @@ export const courses: Course[] = [
   {
     slug: "first-ai-tool",
     no: "02",
+    route: "make",
     title: "七天做出你的第一個護理小工具",
     sub: "Vibe Coding 實作：不會寫程式也能開始",
     tone: "rust",
@@ -212,6 +216,7 @@ export const courses: Course[] = [
   {
     slug: "be-seen",
     no: "03",
+    route: "make",
     title: "讓好內容被看見",
     sub: "AI 時代的衛教與研究傳播：一份研究，做成五種形式",
     tone: "moss",
@@ -288,6 +293,7 @@ export const courses: Course[] = [
   {
     slug: "ai-research-team",
     no: "04",
+    route: "research",
     title: "打造你的 AI 研究團隊",
     sub: "用 Claude 搭出研究秘書、知識庫與內容產線",
     tone: "amber",

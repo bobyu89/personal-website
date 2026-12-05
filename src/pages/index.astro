@@ -3,8 +3,8 @@ import Base from "../layouts/Base.astro";
 import HeroArt from "../components/HeroArt.astro";
 import Leaf from "../components/Leaf.astro";
 import Pic from "../components/Pic.astro";
-import { about, cast, contact, openCourses, paths, tools } from "../data/site";
-import { courses } from "../data/courses";
+import { about, cast, contact, tools } from "../data/site";
+import { archive, routes, village } from "../data/routes";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const href = (h: string) => (/^https?:/.test(h) ? h : base + h);
@@ -19,16 +19,16 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.sub
         <p class="eyebrow">護理 × 研究 × AI</p>
         <h1>歡迎來到，<br /><span class="hl">Bob 的學習森林</span>。</h1>
         <p class="lede">
-          給護理人的 AI 課、研究筆記課、文獻工具和 Claude Skills，都種在這片森林裡。不用一次走完，一次撿一片葉子就好。
+          給護理人的 AI 課、研究筆記課、文獻工具和 Claude Skills，照三條路線種在這片森林裡。不用一次走完，一次撿一片葉子就好。
         </p>
         <p class="actions">
-          <a class="btn btn-primary" href="#new">看四門新課</a>
-          <a class="btn btn-quiet" href="#start">不知道從哪開始？</a>
+          <a class="btn btn-primary" href="#start">挑一條路走</a>
+          <a class="btn btn-quiet" href="#village">先看工具短片</a>
         </p>
         <ul class="counts" aria-label="森林裡有什麼">
-          <li><b>{courses.length}</b>門新課</li>
-          <li><b>{openCourses.length}</b>門開過的課</li>
-          <li><b>{tools.length}</b>個工具與 Skill</li>
+          <li><b>{routes.length}</b>條路線</li>
+          <li><b>{routes.reduce((n, r) => n + r.items.length, 0)}</b>門課</li>
+          <li><b>{village.length}</b>支工具短片</li>
         </ul>
       </div>
       <div class="hero-pic">
@@ -37,112 +37,137 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.sub
     </div>
   </section>
 
-  <!-- 四門新課：目錄式清單 -->
-  <section class="section" id="new">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">第一章・新的小路</p>
-        <h2>森林地圖：四門新課</h2>
-        <p>正在準備的四門課，大綱先公開。每一門都用護理與研究的真實情境來教，課裡用到的工具，森林裡都找得到。</p>
-      </div>
-      <ol class="toc">
-        {
-          courses.map((c, i) => (
-            <li>
-              <a href={`${base}courses/${c.slug}/`}>
-                <span class="no">
-                  <Leaf tone={c.tone} size="3.4rem" rotate={i % 2 ? 14 : -14} />
-                  <b>{c.no}</b>
-                </span>
-                <span class="tt">
-                  <strong>{c.title}</strong>
-                  <small>{c.sub}</small>
-                  <span class="tag">{c.status}</span>
-                </span>
-                <span class="ic">
-                  <Pic name={c.guide.img} alt="" size={c.guide.img === "course-04" ? "6.4rem" : "5rem"} />
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <!-- 從哪裡開始 -->
+  <!-- 你現在想做什麼？三條路線的入口 -->
   <section class="section start" id="start">
     <div class="wrap">
       <div class="start-head">
         <div class="section-head">
-          <p class="eyebrow">第二章・從哪裡開始</p>
-          <h2>不知道從哪裡開始？</h2>
-          <p>挑一句最像你的話，照著小路走。</p>
+          <p class="eyebrow">從哪裡開始</p>
+          <h2>你現在想做什麼？</h2>
+          <p>挑一句最像你的話，照著那條路走。每條路都從短的開始，一門接一門。</p>
         </div>
         <div class="guide">
           <p class="bubble">跟我走，<br />我帶你去！</p>
           <Pic name="rabbit" alt="引路員兔子，撐著一片銀杏葉" size="8.5rem" />
         </div>
       </div>
-      <div class="paths">
+      <div class="pick">
         {
-          paths.map((p, i) => (
-            <article class="card path reveal" style={`transition-delay:${i * 80}ms`}>
-              <h3>「{p.who}」</h3>
-              <ol>
-                {p.steps.map((s) => (
-                  <li>
-                    <a href={href(s.href)} rel={ext(s.href) ? "noopener" : undefined}>
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </article>
-          ))
-        }
-      </div>
-      <a class="card mapband reveal" href={`${base}map/`}>
-        <span class="mb-t">
-          <b>正在做研究？看「研究路線地圖」</b>
-          <small>從臨床疑問、找文獻、評讀、寫作到投稿，十站各寫了：你可能卡在哪裡、今天先做哪一步、AI 的界線在哪裡。</small>
-        </span>
-        <span class="mb-go">打開地圖 →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 開過的課 -->
-  <section class="section" id="open">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">第三章・走過的路</p>
-        <h2>開過的課</h2>
-        <p>已經上線的課程網站，教材、簡報、學習單都在裡面，可以自己走一遍。</p>
-      </div>
-      <div class="grid">
-        {
-          openCourses.map((c, i) => (
-            <a class="card item reveal" href={href(c.href)} rel={ext(c.href) ? "noopener" : undefined} style={`transition-delay:${i * 60}ms`}>
-              <Leaf tone={c.tone} size="2.4rem" rotate={20} class="corner" />
-              <span class="tag">{c.tag}</span>
-              <h3>{c.title}</h3>
-              <p class="sub">{c.sub}</p>
-              <p>{c.text}</p>
-              <span class="go">走進去 ↗</span>
+          routes.map((r, i) => (
+            <a class="card pick-card reveal" href={`#${r.id}`} style={`transition-delay:${i * 80}ms`}>
+              <span class="pk-n">{"ABC"[i]}</span>
+              <span class="pk-t">
+                <b>「{r.who}」</b>
+                <small>路線 {"ABC"[i]}・{r.name}・{r.items.length} 門</small>
+              </span>
+              <span class="pk-go" aria-hidden="true">↓</span>
             </a>
           ))
         }
       </div>
+      <p class="village-hint">
+        工具還沒裝？先到下面的<a href="#village">工具新手村</a>看兩分鐘短片。
+      </p>
     </div>
   </section>
 
-  <!-- 工具與 Skill -->
+  <!-- 三條路線 -->
+  {
+    routes.map((r, ri) => (
+      <section class="section route" id={r.id}>
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">路線 {"ABC"[ri]}・「{r.who}」</p>
+            <h2>{r.name}</h2>
+            <p>{r.lead}</p>
+          </div>
+          {r.id === "research" && (
+            <a class="card mapband reveal" href={`${base}map/`}>
+              <span class="mb-t">
+                <b>先看「研究路線地圖」</b>
+                <small>十站各寫了：你可能卡在哪裡、今天先做哪一步、AI 的界線在哪裡，還有先看哪支短片、到哪一門課學。</small>
+              </span>
+              <span class="mb-go">打開地圖 →</span>
+            </a>
+          )}
+          <ol class="steps">
+            {r.items.map((c, i) => (
+              <li class="card step reveal" style={`transition-delay:${i * 60}ms`}>
+                <span class="st-no">
+                  <Leaf tone={c.tone} size="3rem" rotate={i % 2 ? 14 : -14} />
+                  <b>{i + 1}</b>
+                </span>
+                <div class="st-body">
+                  <h3>
+                    <a href={href(c.href)} rel={ext(c.href) ? "noopener" : undefined}>
+                      {c.title}
+                    </a>
+                  </h3>
+                  <p class="sub">{c.sub}</p>
+                  <ul class="chips">
+                    <li>⏱ {c.time}</li>
+                    <li>{c.format}</li>
+                    {c.pre && <li class="pre">先上：{c.pre}</li>}
+                    {ext(c.href) && <li class="ext">外部網站 ↗</li>}
+                  </ul>
+                  {c.outline && (
+                    <a class="outline" href={href(c.outline)}>
+                      看課程大綱
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {r.examples && (
+            <div class="examples reveal">
+              <p>做出來長這樣：</p>
+              <ul>
+                {r.examples.map((x) => (
+                  <li>
+                    <a href={x.href} rel="noopener">
+                      <b>{x.title}</b> {x.sub} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  <!-- 工具新手村：學習檔案庫的短片 -->
+  <section class="section" id="village">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">工具新手村</p>
+        <h2>上課前，先把工具裝好</h2>
+        <p>每個工具一支兩分鐘短片、一份簡報，放在<a href={archive.href} rel="noopener">{archive.name}</a>。看完再上課，跟得比較快。</p>
+      </div>
+      <ul class="village">
+        {
+          village.map((v, i) => (
+            <li class="reveal" style={`transition-delay:${i * 50}ms`}>
+              <a class="card" href={archive.topic(v.slug)} rel="noopener">
+                <b>{v.name}</b>
+                <small>{v.text}</small>
+                <span class="go">看短片 ↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 工具箱 -->
   <section class="section" id="tools">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">第四章・工具箱</p>
-        <h2>工具與 Skill</h2>
+        <p class="eyebrow">工具箱</p>
+        <h2>我寫的工具與 Skill</h2>
         <p>為自己和同學寫的工具。重複的事交給程式，判斷留給人。</p>
       </div>
       <div class="grid tools">
@@ -253,85 +278,12 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.sub
     width: 100%;
   }
 
-  /* 目錄式清單 */
-  .toc {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0 3rem;
-  }
-  @media (min-width: 52rem) {
-    .toc {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .toc a {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 1rem;
-    align-items: center;
-    padding: 1.2rem 0.6rem;
-    border-bottom: 2px dashed var(--line);
-    color: var(--ink);
-    text-decoration: none;
-    border-radius: 12px;
-    transition: background 0.2s;
-  }
-  .toc a:hover {
-    background: #fbf4e2aa;
-  }
-  .toc a:hover :global(.leaf) {
-    animation: wiggle 0.6s ease;
-  }
   @keyframes wiggle {
     30% {
       rotate: 14deg;
     }
     70% {
       rotate: -8deg;
-    }
-  }
-  .no {
-    position: relative;
-    display: block;
-    width: 3.4rem;
-    height: 3.4rem;
-  }
-  .no :global(.leaf) {
-    display: block;
-  }
-  .no b {
-    position: absolute;
-    inset: 27% 0 auto;
-    line-height: 1;
-    text-align: center;
-    font-family: var(--display);
-    font-size: 1.05rem;
-    color: var(--ink);
-  }
-  .tt {
-    display: grid;
-    gap: 0.15rem;
-  }
-  .tt strong {
-    font-size: 1.3rem;
-    line-height: 1.35;
-  }
-  .tt small {
-    color: var(--ink-soft);
-    font-size: 0.98rem;
-  }
-  .tt .tag {
-    justify-self: start;
-    margin-top: 0.3rem;
-  }
-  @media (max-width: 30rem) {
-    .ic {
-      display: none;
-    }
-    .toc a {
-      grid-template-columns: auto 1fr;
     }
   }
 
@@ -363,56 +315,196 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.sub
   .start {
     background: linear-gradient(transparent, #e9d4a466 20%, #e9d4a466 80%, transparent);
   }
-  .paths {
+  /* 三條路線入口 */
+  .pick {
     display: grid;
-    gap: 1.25rem;
+    gap: 1rem;
   }
   @media (min-width: 52rem) {
-    .paths {
+    .pick {
       grid-template-columns: repeat(3, 1fr);
     }
   }
-  .path {
-    padding: 1.4rem 1.4rem 1.2rem;
+  .pick-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 1.1rem 1.2rem;
+    text-decoration: none;
+    color: var(--ink);
   }
-  .path h3 {
-    font-size: 1.2rem;
-    color: var(--moss-deep);
-  }
-  .path ol {
-    list-style: none;
-    counter-reset: s;
-    margin: 0;
-    padding: 0;
-    position: relative;
-  }
-  .path ol::before {
-    content: "";
-    position: absolute;
-    left: 0.85rem;
-    top: 0.8rem;
-    bottom: 0.8rem;
-    border-left: 3px dotted var(--line);
-  }
-  .path li {
-    counter-increment: s;
-    position: relative;
-    padding: 0.35rem 0 0.35rem 2.6rem;
-  }
-  .path li::before {
-    content: counter(s);
-    position: absolute;
-    left: 0;
-    top: 0.35rem;
-    width: 1.8rem;
-    height: 1.8rem;
+  .pk-n {
+    width: 2.4rem;
+    height: 2.4rem;
     border-radius: 50%;
     display: grid;
     place-items: center;
     background: var(--ginkgo);
     border: 2px solid var(--ginkgo-deep);
     font-family: var(--display);
-    font-size: 0.9rem;
+  }
+  .pk-t b {
+    display: block;
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+  .pk-t small {
+    color: var(--moss-deep);
+    font-size: 0.95rem;
+  }
+  .pk-go {
+    color: var(--rust);
+    font-weight: 700;
+  }
+  .village-hint {
+    margin-top: 1.2rem;
+    color: var(--ink-soft);
+  }
+
+  /* 一條路線：一門接一門 */
+  .route:nth-of-type(even) {
+    background: linear-gradient(transparent, #f3e7c955 15%, #f3e7c955 85%, transparent);
+  }
+  .steps {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    position: relative;
+  }
+  .steps::before {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    border-left: 3px dotted var(--line);
+  }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem 1.1rem 0.9rem;
+  }
+  .st-no {
+    position: relative;
+    display: block;
+    width: 3rem;
+    height: 3rem;
+  }
+  .st-no :global(.leaf) {
+    display: block;
+  }
+  .st-no b {
+    position: absolute;
+    inset: 27% 0 auto;
+    line-height: 1;
+    text-align: center;
+    font-family: var(--display);
+    font-size: 1rem;
+  }
+  .step:hover :global(.leaf) {
+    animation: wiggle 0.6s ease;
+  }
+  .st-body {
+    min-width: 0;
+  }
+  .st-body h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin: 0 0 0.2rem;
+  }
+  .st-body h3 a {
+    color: var(--ink);
+  }
+  .st-body .sub {
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0.6rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chips li {
+    font-size: 0.88rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: #fbf4e2;
+    border: 1px solid var(--line);
+  }
+  .chips .pre {
+    border-color: var(--moss);
+    color: var(--moss-deep);
+  }
+  .chips .ext {
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+  .outline {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--rust);
+  }
+  .examples {
+    margin-top: 1.4rem;
+    padding: 1rem 1.2rem;
+    border: 2px dashed var(--line);
+    border-radius: 16px;
+  }
+  .examples p {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+    color: var(--moss-deep);
+  }
+  .examples ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .examples li {
+    margin: 0.3rem 0;
+  }
+
+  /* 工具新手村 */
+  .village {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .village {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .village {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .village a {
+    display: grid;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1.1rem 1.2rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .village b {
+    font-size: 1.15rem;
+  }
+  .village small {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
   }
 
   /* 卡片格 */
