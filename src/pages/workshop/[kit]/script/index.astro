@@ -2,6 +2,7 @@
 import Base from "../../../../layouts/Base.astro";
 import { kits, type Kit } from "../../../../data/kits";
 import { scriptsOf, slideOf } from "../../../../data/kits/scripts";
+import { courses } from "../../../../data/courses";
 
 // 講稿目錄：給講者用，沒有放在選單上，但網址是公開的。
 export function getStaticPaths() {
@@ -11,12 +12,13 @@ interface Props {
   k: Kit;
 }
 const { k } = Astro.props;
+const route = courses.find((x) => x.slug === k.course)?.route;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const all = scriptsOf(k.slug);
 const unitOf = (n: number) => k.units.find((u) => u.no === n);
 ---
 
-<Base title={`講稿｜${k.title}`} current="new" description={`${k.title}的講稿：每一場都有即時時鐘、段落跳轉、只看口語稿。`}>
+<Base title={`講稿｜${k.title}`} current={route} description={`${k.title}的講稿：每一場都有即時時鐘、段落跳轉、只看口語稿。`}>
   <main class="wrap">
     <p class="back"><a href={`${base}workshop/${k.slug}/`}>← 回網頁學習單</a></p>
     <h1>{k.title}<small>講稿</small></h1>

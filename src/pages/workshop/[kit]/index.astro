@@ -2,6 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import { kits, type Kit } from "../../../data/kits";
 import { courses } from "../../../data/courses";
+import { routeName } from "../../../data/routes";
 import sizes from "../../../data/kits/img.json";
 
 // 02、03、04 共用的網頁學習單：步驟可以打勾，問題可以直接寫，全部只存在自己的瀏覽器。
@@ -23,11 +24,11 @@ const units = k.units.map((u) => ({ ...u, steps: u.steps.map((s) => ({ ...s, id:
 const total = n;
 ---
 
-<Base title={`${k.title}｜Bob 的學習森林`} current="new" description={`${k.title}：${k.sub}。網頁學習單，寫的內容只存在你自己的瀏覽器。`}>
+<Base title={`${k.title}｜Bob 的學習森林`} current={c.route} description={`${k.title}：${k.sub}。網頁學習單，寫的內容只存在你自己的瀏覽器。`}>
   <div class="wrap" data-kit={k.key}>
     <p class="crumb"><a href={`${base}courses/${c.slug}/`}>← 回課程介紹</a></p>
     <header class="head">
-      <p class="eyebrow">{c.no}　網頁學習單</p>
+      <p class="eyebrow">路線・{routeName[c.route]}　網頁學習單</p>
       <h1>{k.title}</h1>
       <p class="sub">{k.sub}</p>
       <p class="links">

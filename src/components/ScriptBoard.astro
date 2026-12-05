@@ -12,12 +12,14 @@ interface Props {
   /** 全場幾分鐘 */
   len: number;
   slidesHref: string;
+  /** 選單上亮哪一條路線 */
+  current?: string;
 }
-const { title, description, storageKey, len, slidesHref } = Astro.props;
+const { title, description, storageKey, len, slidesHref, current = "research" } = Astro.props;
 ---
 
 
-<Base title={title} current="new" description={description}>
+<Base title={title} current={current} description={description}>
   <div class="sc" data-sc data-mode="all" data-key={storageKey} data-len={String(len)}>
     <header class="sc-bar" aria-label="上課狀態">
       <div class="clock">

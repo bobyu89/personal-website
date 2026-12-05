@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Leaf from "../../components/Leaf.astro";
 import Pic from "../../components/Pic.astro";
 import { courses, type Course } from "../../data/courses";
+import { routeName } from "../../data/routes";
 
 export function getStaticPaths() {
   return courses.map((c, i) => ({ params: { slug: c.slug }, props: { c, i } }));
@@ -18,14 +19,14 @@ const prev = courses[i - 1];
 const next = courses[i + 1];
 ---
 
-<Base title={`${c.no}　${c.title}｜Bob 的學習森林`} description={`${c.title}：${c.sub}。${c.lede}`} current="new">
+<Base title={`${c.title}｜Bob 的學習森林`} description={`${c.title}：${c.sub}。${c.lede}`} current={c.route}>
   <div class="wrap">
-    <p class="crumb"><a href={`${base}#new`}>← 回森林地圖</a></p>
+    <p class="crumb"><a href={`${base}#${c.route}`}>← 回「{routeName[c.route]}」路線</a></p>
 
     <header class="head">
       <div class="badge">
         <Leaf tone={c.tone} size="6rem" rotate={-12} />
-        <b>{c.no}</b>
+        <b>{routeName[c.route]}</b>
       </div>
       <div>
         <span class="tag">{c.status}</span>
@@ -146,12 +147,12 @@ const next = courses[i + 1];
       </ul>
     </section>
 
-    <nav class="pager" aria-label="其他新課">
+    <nav class="pager" aria-label="其他課程">
       {
         prev ? (
           <a class="card" href={`${base}courses/${prev.slug}/`}>
             <small>← 上一門</small>
-            {prev.no}　{prev.title}
+            {prev.title}
           </a>
         ) : (
           <span />
@@ -161,12 +162,12 @@ const next = courses[i + 1];
         next ? (
           <a class="card next" href={`${base}courses/${next.slug}/`}>
             <small>下一門 →</small>
-            {next.no}　{next.title}
+            {next.title}
           </a>
         ) : (
-          <a class="card next" href={`${base}#open`}>
+          <a class="card next" href={`${base}#start`}>
             <small>接下來 →</small>
-            看開過的課
+            回首頁挑一條路
           </a>
         )
       }
@@ -237,7 +238,7 @@ const next = courses[i + 1];
     line-height: 1;
     text-align: center;
     font-family: var(--display);
-    font-size: 1.6rem;
+    font-size: 1.05rem;
   }
   h1 {
     font-size: clamp(2rem, 5vw, 3.2rem);

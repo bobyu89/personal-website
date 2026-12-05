@@ -4,6 +4,7 @@ import "@fontsource/young-serif/400.css";
 import "../../../../styles/global.css";
 import { kits, type Kit } from "../../../../data/kits";
 import { courses } from "../../../../data/courses";
+import { routeName } from "../../../../data/routes";
 import sizes from "../../../../data/kits/img.json";
 
 // 02、03、04 共用的投影：跟網頁學習單同一份資料。手機直著看時改成一頁一頁往下捲。
@@ -36,7 +37,7 @@ const word = units[0].label.replace(/^第 \d+ /, "");
   <body>
     <main class="deck" data-deck>
       <section class="slide" aria-label="封面">
-        <p class="eyebrow">Bob 的學習森林　{c.no}</p>
+        <p class="eyebrow">Bob 的學習森林　{routeName[c.route]}</p>
         <h1>{k.title}</h1>
         <p class="lead">{k.sub}</p>
       </section>

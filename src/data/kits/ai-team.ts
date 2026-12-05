@@ -256,7 +256,7 @@ description: 一句話說明什麼時候該用這個 Skill
           why: "放上網路，學生用手機掃 QR code 就能看。",
           do: ["請 Claude Code 幫你把檔案放進一個 GitHub repo", "打開 GitHub Pages（02 課的第 4 天有一步一步的說明）", "用手機打開確認"],
           warn: "放上 GitHub Pages 的網頁是公開的，拿到網址的人都看得到。放之前再看一次：沒有病人資料、學生資料、還沒公開的研究資料。",
-          link: { label: "02 課第 4 天：放上網路", href: "workshop/first-tool/#u4" },
+          link: { label: "七天小工具課第 4 天：放上網路", href: "workshop/first-tool/#u4" },
         },
         {
           title: "下一次，只要更新筆記",

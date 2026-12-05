@@ -153,7 +153,7 @@ export const nextSteps: WsStep[] = [
     title: "先想清楚：哪些可以給 AI 讀",
     why: "Claude Code 讀的是你電腦裡的檔案，內容會送到雲端的模型。",
     do: ["筆記庫裡不放病人資料，去掉名字的也一樣", "還沒發表的研究資料，先確認指導老師同意", "不想給 AI 讀的，放在一個資料夾，等一下寫進規則"],
-    warn: "這一段需要 Claude 的付費方案。還沒裝 Claude Code 的，先看 04 課第 6 站。",
+    warn: "這一段需要 Claude 的付費方案。還沒裝 Claude Code 的，先看「打造你的 AI 研究團隊」第 6 站。",
   },
   {
     part: 3,

@@ -49,42 +49,6 @@ export interface Link {
   tone: "ginkgo" | "rust" | "moss" | "amber";
 }
 
-/** 已經開過、上線中的課程網站 */
-export const openCourses: Link[] = [
-  {
-    title: "AI 不只是聊天",
-    sub: "一小時實作課",
-    text: "五個護理題目挑一個，讓 AI 做三輪：先把內容做對，再做成一份 HTML 簡報帶走。附網頁版學習單。",
-    href: "https://bobyu89.github.io/AI-hepatbase-learning-system/",
-    tag: "AI 入門",
-    tone: "ginkgo",
-  },
-  {
-    title: "Obsidian 研究筆記課",
-    sub: "線上課＋實體工作坊",
-    text: "給護理研究生與老師：線上課學第二大腦、Markdown、Zotero；實體工作坊把 Zotero、ZotMax、Obsidian 串起來，請 AI 先寫讀書筆記。",
-    href: "workshop/obsidian/",
-    tag: "研究筆記",
-    tone: "moss",
-  },
-  {
-    title: "cdss-training",
-    sub: "可追溯的 AI 臨床推理訓練",
-    text: "專科護理師臨床決策學習系統：每一句 AI 回饋都附實證來源，證據不足時拒答；有練習模式與 OSCE 模式。",
-    href: "https://bobyu89.github.io/cdss-training-site/",
-    tag: "臨床推理",
-    tone: "rust",
-  },
-  {
-    title: "白話統計學",
-    sub: "讀書筆記學習站",
-    text: "《Statistics in Plain English》逐章改寫的講義：圖、比喻、對照表、學習白板與每章簡報。",
-    href: "https://bobyu89.github.io/Statistics-in-Plain-English/",
-    tag: "統計",
-    tone: "amber",
-  },
-];
-
 /** 工具與 Skill */
 export const tools: Link[] = [
   {
@@ -118,42 +82,5 @@ export const tools: Link[] = [
     href: "https://github.com/bobyu89/skill-bank",
     tag: "收藏",
     tone: "rust",
-  },
-  {
-    title: "班守 ShiftGuard",
-    sub: "排班與人力缺口決策支援",
-    text: "把缺工從模糊感受變成可量化的資訊；有人臨時請假時，給出合格替補、排序理由與風險提示。免安裝線上版。",
-    href: "https://bobyu89.github.io/nursing-agent/",
-    tag: "臨床管理",
-    tone: "moss",
-  },
-];
-
-/** 首頁「從哪裡開始」：三條路線，每條都是站內或站外的連結 */
-export const paths = [
-  {
-    who: "我才剛開始用 AI",
-    steps: [
-      { label: "AI 不只是聊天", href: "https://bobyu89.github.io/AI-hepatbase-learning-system/" },
-      { label: "01 AI 陪你做研究", href: "courses/ai-research-writing/" },
-      { label: "04 打造你的 AI 研究團隊", href: "courses/ai-research-team/" },
-    ],
-  },
-  {
-    who: "我在寫論文、讀很多文獻",
-    steps: [
-      { label: "ZotMax", href: "https://bobyu89.github.io/ZotMax/" },
-      { label: "Obsidian 研究筆記課", href: "workshop/obsidian/" },
-      { label: "白話統計學", href: "https://bobyu89.github.io/Statistics-in-Plain-English/" },
-      { label: "01 AI 陪你做研究", href: "courses/ai-research-writing/" },
-    ],
-  },
-  {
-    who: "我想自己做出一個東西",
-    steps: [
-      { label: "02 七天做出你的第一個護理小工具", href: "courses/first-ai-tool/" },
-      { label: "03 讓好內容被看見", href: "courses/be-seen/" },
-      { label: "nursing-claude-skills", href: "https://github.com/bobyu89/nursing-claude-skills" },
-    ],
   },
 ];
