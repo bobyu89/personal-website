@@ -102,6 +102,13 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.sub
           ))
         }
       </div>
+      <a class="card mapband reveal" href={`${base}map/`}>
+        <span class="mb-t">
+          <b>正在做研究？看「研究路線地圖」</b>
+          <small>從臨床疑問、找文獻、評讀、寫作到投稿，十站各寫了：你可能卡在哪裡、今天先做哪一步、AI 的界線在哪裡。</small>
+        </span>
+        <span class="mb-go">打開地圖 →</span>
+      </a>
     </div>
   </section>
 
@@ -329,6 +336,30 @@ const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.sub
   }
 
   /* 從哪裡開始 */
+  .mapband {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.2rem;
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.4rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .mb-t b {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--moss-deep);
+  }
+  .mb-t small {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .mb-go {
+    color: var(--rust);
+    font-weight: 700;
+  }
   .start {
     background: linear-gradient(transparent, #e9d4a466 20%, #e9d4a466 80%, transparent);
   }
