@@ -1,0 +1,307 @@
+---
+import Base from "../../layouts/Base.astro";
+import Pic from "../../components/Pic.astro";
+import { redLines, patientRule } from "../../data/route-map";
+
+// 「開始用 AI」路線的站內小練習：10 分鐘，先學會檢查 AI。
+// 寫的內容只存在這台電腦的瀏覽器（localStorage），不會傳到任何地方。
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const prompt = `下面是一段公開資料。請用三句話摘要，每一句後面用（第 X 段）標出它來自原文哪一段。原文沒有寫的，不要補。
+
+---
+（把原文貼在這裡）`;
+const marks = ["原文有寫", "原文沒寫", "寫錯了"];
+---
+
+<Base
+  title="第一次用 AI：10 分鐘先學會檢查｜Bob 的學習森林"
+  description="開始用 AI 路線的站內小練習：記住三條紅線，挑一份公開資料請 AI 摘要，再一句一句對原文。寫的內容只存在你自己的瀏覽器。"
+  current="ai"
+>
+  <div class="wrap">
+    <p class="crumb"><a href={`${base}#ai`}>← 回「開始用 AI」路線</a></p>
+
+    <header class="head">
+      <div>
+        <p class="eyebrow">開始用 AI・站內小練習</p>
+        <h1>第一次用 AI：<br />10 分鐘，先學會檢查</h1>
+        <p class="lede">AI 寫得很順，不代表寫得對。這個練習只做一件事：請 AI 摘要一份公開資料，再由你一句一句對回原文。做完你會知道，哪些事可以交給它，哪些一定要自己看。</p>
+        <ul class="chips">
+          <li>⏱ 10 分鐘</li>
+          <li>自學・網頁學習單</li>
+          <li>用 Claude 或 ChatGPT 都可以</li>
+        </ul>
+      </div>
+      <Pic name="rabbit" alt="撐著銀杏葉的兔子" size="9rem" eager />
+    </header>
+
+    <ol class="steps">
+      <li class="card step">
+        <h2><span class="n">1</span>先記住三條紅線<small>1 分鐘</small></h2>
+        <ul class="reds">
+          {redLines.map((r) => (
+            <li><b>{r.t}</b>{r.d}</li>
+          ))}
+          <li class="patient"><b>{patientRule.t}</b>{patientRule.d}</li>
+        </ul>
+      </li>
+
+      <li class="card step">
+        <h2><span class="n">2</span>挑一份公開資料<small>2 分鐘</small></h2>
+        <p>挑一份你看得懂、本來就公開的資料，大約三到五段就好：</p>
+        <ul>
+          <li>單位或醫院網站上公開的衛教單張</li>
+          <li>一篇論文的摘要</li>
+          <li>一份臨床指引公開的摘要頁</li>
+        </ul>
+        <p class="warn">不要用病歷、交班紀錄、照片，或任何認得出是誰的內容。</p>
+      </li>
+
+      <li class="card step">
+        <h2><span class="n">3</span>請 AI 摘要，並標出處<small>2 分鐘</small></h2>
+        <p>把下面這段複製貼給 AI，再把原文貼在最後。</p>
+        <pre class="prompt" data-prompt>{prompt}</pre>
+        <button type="button" class="btn btn-quiet copy" data-copy>複製提示詞</button>
+      </li>
+
+      <li class="card step">
+        <h2><span class="n">4</span>一句一句對原文<small>3 分鐘</small></h2>
+        <p>打開原文，照 AI 標的段落找。每一句選一個：</p>
+        <div class="checks">
+          {[1, 2, 3].map((n) => (
+            <fieldset>
+              <legend>第 {n} 句</legend>
+              {marks.map((m) => (
+                <label><input type="radio" name={`s${n}`} value={m} data-save={`s${n}`} />{m}</label>
+              ))}
+            </fieldset>
+          ))}
+        </div>
+        <p class="hint">只要有一句是「原文沒寫」或「寫錯了」，這就是你今天最重要的收穫：AI 的句子要對過才算數。</p>
+      </li>
+
+      <li class="card step">
+        <h2><span class="n">5</span>追問一次<small>1 分鐘</small></h2>
+        <p>問它：「這三句裡，哪一句你最沒把握？為什麼？」</p>
+        <p>把它的回答，和你在第 4 步對出來的結果比一比：它覺得沒把握的，跟你找到的問題是同一句嗎？</p>
+      </li>
+
+      <li class="card step">
+        <h2><span class="n">6</span>寫下一句話<small>1 分鐘</small></h2>
+        <label class="field">這次我會交給 AI 的是：<textarea rows="2" data-save="give"></textarea></label>
+        <label class="field">一定由我自己做的是：<textarea rows="2" data-save="keep"></textarea></label>
+        <p class="hint">打的字只存在這台電腦的瀏覽器，不會傳到任何地方。</p>
+      </li>
+    </ol>
+
+    <nav class="next card" aria-label="接下來">
+      <p><b>做完了，接著走：</b></p>
+      <a class="btn btn-primary" href="https://bobyu89.github.io/AI-hepatbase-learning-system/" rel="noopener">AI 不只是聊天 ↗</a>
+      <a class="more" href={`${base}map/#s00`}>想再多知道 AI 在研究裡的界線：研究路線地圖第 0 站</a>
+    </nav>
+  </div>
+</Base>
+
+<script>
+  const KEY = "forest-first-ai";
+  let saved: Record<string, string> = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+  } catch {}
+  const store = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(saved));
+    } catch {}
+  };
+  document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-save]").forEach((el) => {
+    const k = el.dataset.save!;
+    if (el instanceof HTMLInputElement && el.type === "radio") {
+      el.checked = saved[k] === el.value;
+      el.addEventListener("change", () => {
+        saved[k] = el.value;
+        store();
+      });
+    } else {
+      el.value = saved[k] || "";
+      el.addEventListener("input", () => {
+        saved[k] = el.value;
+        store();
+      });
+    }
+  });
+  const btn = document.querySelector<HTMLButtonElement>("[data-copy]");
+  const text = document.querySelector<HTMLElement>("[data-prompt]")?.textContent || "";
+  btn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "複製好了";
+    } catch {
+      btn.textContent = "請手動選取複製";
+    }
+    setTimeout(() => (btn.textContent = "複製提示詞"), 2000);
+  });
+</script>
+
+<style>
+  .crumb {
+    margin: 1.2rem 0 0;
+  }
+  .head {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: center;
+    padding: 1.5rem 0 1rem;
+  }
+  @media (min-width: 48rem) {
+    .head {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    line-height: 1.3;
+    margin: 0.4rem 0 0.6rem;
+  }
+  .lede {
+    max-width: 40rem;
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chips li {
+    font-size: 0.9rem;
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    background: #fbf4e2;
+    border: 1px solid var(--line);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .step {
+    padding: 1.2rem 1.3rem;
+    min-width: 0;
+  }
+  .step h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+    font-size: 1.3rem;
+    margin: 0 0 0.6rem;
+  }
+  .step h2 small {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .n {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--ginkgo);
+    border: 2px solid var(--ginkgo-deep);
+    font-family: var(--display);
+    font-size: 1rem;
+  }
+  .step ul {
+    padding-left: 1.2rem;
+  }
+  .reds {
+    margin: 0;
+  }
+  .reds li {
+    margin: 0.35rem 0;
+  }
+  .reds b {
+    display: block;
+    color: var(--rust);
+  }
+  .reds .patient b {
+    color: var(--moss-deep);
+  }
+  .warn {
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    background: #f6e1d6;
+    color: var(--rust);
+    font-weight: 700;
+  }
+  .prompt {
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: #fbf4e2;
+    border: 1px dashed var(--line);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0 0 0.6rem;
+  }
+  .checks {
+    display: grid;
+    gap: 0.6rem;
+  }
+  fieldset {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.5rem 0.8rem 0.7rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin: 0;
+  }
+  legend {
+    font-weight: 700;
+    padding: 0 0.3rem;
+  }
+  fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .hint {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.6rem 0;
+    font-weight: 700;
+  }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-weight: 400;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fffdf6;
+  }
+  .next {
+    margin: 1.4rem 0 2.5rem;
+    padding: 1.2rem 1.3rem;
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+  }
+  .next p {
+    margin: 0;
+  }
+  .more {
+    font-size: 0.95rem;
+  }
+</style>

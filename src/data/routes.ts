@@ -61,6 +61,14 @@ export const routes: Route[] = [
         tone: "amber",
       },
       {
+        title: "第一次用 AI：10 分鐘先學會檢查",
+        sub: "請 AI 摘要一份公開資料，再一句一句對回原文",
+        href: "first-ai/",
+        time: "10 分鐘",
+        format: "站內小練習・網頁學習單",
+        tone: "moss",
+      },
+      {
         title: "AI 不只是聊天",
         sub: "五個護理題目挑一個，做成一份 HTML 簡報帶走",
         href: "https://bobyu89.github.io/AI-hepatbase-learning-system/",
@@ -90,6 +98,7 @@ export const routes: Route[] = [
         title: "Obsidian 研究筆記課",
         sub: "Zotero、ZotMax、Obsidian 串成研究第二大腦",
         href: "workshop/obsidian/",
+        outline: "courses/obsidian-research-notes/",
         time: "線上 90 分＋工作坊 3 小時",
         format: "線上課＋實體工作坊＋課後自學",
         tone: "moss",
