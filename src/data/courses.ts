@@ -1,5 +1,5 @@
 /**
- * 森林裡的四門新課。主題參考自外部課程選輯的 01–04，內容全部依 Bob 自己的護理、研究、工具重寫。
+ * 森林裡的課程大綱頁（courses/<slug>/）。前四門主題參考自外部課程選輯，內容全部依 Bob 自己的護理、研究、工具重寫；Obsidian 研究筆記課是 Bob 自己的課。
  * 每門課目前是「大綱版」：status 寫清楚進度，內容補好之後改 status 即可。
  */
 
@@ -362,6 +362,79 @@ export const courses: Course[] = [
         href: "https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview",
       },
       { text: "Model Context Protocol. (n.d.). Introduction.", href: "https://modelcontextprotocol.io" },
+    ],
+  },
+  {
+    slug: "obsidian-research-notes",
+    no: "",
+    route: "research",
+    title: "Obsidian 研究筆記課",
+    sub: "用 Zotero、ZotMax、Obsidian，打造你自己的研究第二大腦",
+    tone: "moss",
+    guide: { img: "course-01", alt: "熊坐在書桌前，檯燈下讀書，旁邊堆滿書", line: "熊帶路：讀過的文獻，牠都記得放在哪裡。" },
+    status: "線上課、實體工作坊、課後進階都已上線",
+    workshop: "workshop/obsidian/",
+    lede: "讀過的文獻，要用的時候找不到。這門課把三個工具串起來：Zotero 收文獻，ZotMax 把文獻搬進筆記、請 AI 先寫一份讀書筆記，Obsidian 放你自己的想法；AI 寫的每一句，最後由你查核。",
+    forWho: ["文獻愈存愈多、要用時卻找不到的護理研究生", "還在用資料夾和 Word 記讀書筆記的人", "想讓 AI 幫忙整理文獻、又怕它寫錯的人"],
+    takeaway: [
+      "一台裝好 Obsidian、Zotero 10、ZotMax 的電腦",
+      "一個分好四個資料夾的筆記庫",
+      "一份 AI 先寫、你查核過的讀書筆記",
+      "一份備份在 GitHub 的第二大腦",
+    ],
+    format: "線上課 90 分鐘＋實體工作坊 3 小時＋課後自學；自己帶筆電",
+    modules: [
+      {
+        title: "線上課：第二大腦與 Markdown",
+        goal: "先知道讀過的東西要放哪裡，再學會用幾個符號寫出有結構的筆記。",
+        steps: [
+          "第二大腦：CODE 四個步驟、PARA 四個資料夾",
+          "Obsidian 是什麼，為什麼大家拿它當第二大腦",
+          "Markdown 一起練：標題、清單、粗體、引用、[[連結]]",
+          "Zotero 跟 EndNote 比一比，三個工具怎麼串",
+        ],
+        output: "一則用 Markdown 寫好、可以下載的 .md 筆記",
+      },
+      {
+        title: "工作坊 1：把三個工具裝好",
+        goal: "Obsidian、Zotero、ZotMax 都裝在自己的電腦上，資料存在自己手裡。",
+        steps: ["下載 Obsidian，建立儲存庫和四個資料夾", "下載 Zotero 10，放進三篇文獻", "從檔案安裝 ZotMax"],
+        output: "一台裝好三個工具的電腦",
+      },
+      {
+        title: "工作坊 2：接上 AI",
+        goal: "認識 OpenRouter，拿到自己的 API key，跑完 ZotMax 設定精靈。",
+        steps: ["到 OpenRouter 註冊、建立 API key", "跑 ZotMax 設定精靈，把 Zotero 和 Obsidian 接起來"],
+        output: "一把只有自己知道的 API key、一個設定好的 ZotMax",
+      },
+      {
+        title: "工作坊 3：AI 寫讀書筆記，你來查核",
+        goal: "AI 先寫一份讀書筆記，你回原文一句一句對；頁碼、數字、結論都要自己確認。",
+        steps: ["在 Zotero 按右鍵，請 AI 寫讀書筆記", "在 Obsidian 打開筆記，回原文查核", "用 GitHub Desktop 把筆記庫備份到 GitHub"],
+        output: "一份查核過的讀書筆記、一份雲端備份",
+      },
+      {
+        title: "回家後的進階",
+        goal: "筆記多了以後：找得回來、看得出文獻之間的關係，再讓 Claude Code 讀你的筆記庫。",
+        steps: [
+          "快速切換、搜尋、概念卡片、書籤：四種找回筆記的方法",
+          "打開 ZotMax 排好的文獻總表，加一欄「對我的問題」",
+          "先想清楚哪些可以給 AI 讀，再放一份 CLAUDE.md、打開 Claude Code",
+        ],
+        output: "一張加了自己欄位的文獻總表",
+      },
+    ],
+    uses: [
+      { label: "ZotMax", href: "https://bobyu89.github.io/ZotMax/" },
+      { label: "Zotero＋ZotMax 短片（學習檔案庫）", href: "https://bobyu89.github.io/phd-forward/#/topics/zotero" },
+      { label: "Obsidian＋Markdown 短片（學習檔案庫）", href: "https://bobyu89.github.io/phd-forward/#/topics/obsidian" },
+      { label: "研究路線地圖｜第 3 站 讀文獻", href: "map/#s03" },
+    ],
+    caution: "病人資料、未去識別化的研究資料不放進筆記庫給 AI 讀。API key 只給自己用，不要貼在筆記或截圖裡。AI 寫的讀書筆記是草稿，頁碼和數字一定要回原文對過。",
+    refs: [
+      { text: "Forte, T. (2023). Building a Second Brain: The definitive introductory guide. Forte Labs.", href: "https://fortelabs.com/blog/basboverview/" },
+      { text: "Forte, T. (2022). Building a second brain: A proven method to organize your digital life and unlock your creative potential. Atria Books." },
+      { text: "Corporation for Digital Scholarship. (n.d.). Zotero.", href: "https://www.zotero.org/" },
     ],
   },
 ];
