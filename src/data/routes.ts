@@ -104,6 +104,15 @@ export const routes: Route[] = [
         tone: "moss",
       },
       {
+        title: "讀過的，寫得出來",
+        sub: "用 ZotMax 和 Obsidian 寫文獻探討：每一句引用都找得回原文和頁碼",
+        href: "thesis-writing/",
+        time: "六段・每段 30–60 分",
+        format: "站內自學頁・網頁步驟",
+        pre: "Obsidian 研究筆記課",
+        tone: "amber",
+      },
+      {
         title: "白話統計學",
         sub: "用圖和比喻讀懂統計",
         href: "https://bobyu89.github.io/Statistics-in-Plain-English/",
