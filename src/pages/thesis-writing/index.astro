@@ -1,0 +1,434 @@
+---
+import Base from "../../layouts/Base.astro";
+import Pic from "../../components/Pic.astro";
+import { thesis, before, rules, parts, steps, finalCheck, refs } from "../../data/thesis-writing";
+
+// 「做研究」路線的自學頁：接在 Obsidian 研究筆記課後面，用 ZotMax＋Obsidian 寫文獻探討。
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const all = steps.map((s, i) => ({ ...s, i }));
+---
+
+<Base title={`${thesis.title}｜Bob 的學習森林`} current="research" description={`做研究路線的自學頁：${thesis.sub}。給${thesis.who}，接在 Obsidian 研究筆記課後面。`}>
+  <div class="wrap">
+    <p class="crumb"><a href={`${base}#research`}>← 回「做研究」路線</a></p>
+    <header class="head">
+      <div>
+        <p class="eyebrow">做研究・自學頁</p>
+        <h1>{thesis.title}</h1>
+        <p class="sub">{thesis.sub}。給{thesis.who}，{thesis.time}。</p>
+        <p class="links">
+          <a class="btn btn-quiet" href={`${base}workshop/obsidian/`}>還沒上過？先上 Obsidian 研究筆記課</a>
+          <span class="prog" data-prog>已完成 0／{steps.length}</span>
+        </p>
+      </div>
+      <Pic name="bear" alt="穿綠色毛衣、盤腿讀書的熊" size="8rem" eager />
+    </header>
+
+    <section class="rules">
+      {rules.map((r, k) => (
+        <div class="card"><b><span class="n">{k + 1}</span>{r.t}</b><p>{r.d}</p></div>
+      ))}
+    </section>
+
+    <section class="card intro">
+      <h3>開始前，你要有</h3>
+      <ul class="check">{before.map((t) => <li>{t}</li>)}</ul>
+      <p class="phone">用手機打開的話，先看就好；這一頁的事要在電腦上做。</p>
+    </section>
+
+    <nav class="toc card" aria-label="目錄">
+      <ol>{parts.map((p) => <li><a href={`#part-${p.no}`}>{p.title}</a></li>)}</ol>
+    </nav>
+
+    {
+      parts.map((p) => (
+        <section class="part" id={`part-${p.no}`}>
+          <h2><span class="pn">{p.no}</span>{p.title}</h2>
+          {all
+            .filter((s) => s.part === p.no)
+            .map((s) => (
+              <article class="card step" id={`s${s.i + 1}`}>
+                <div class="step-h">
+                  <h3><small>步驟 {s.i + 1}</small>{s.title}</h3>
+                  <label class="done"><input type="checkbox" data-step={String(s.i + 1)} />做完了</label>
+                </div>
+                <p class="why"><b>為什麼</b>{s.why}</p>
+                <ol class="do">{s.do.map((t) => <li>{t}</li>)}</ol>
+                {s.code && (
+                  <div class="codebox">
+                    <pre>{s.code}</pre>
+                    <button type="button" class="cp" data-copy={s.code}>複製</button>
+                  </div>
+                )}
+                {s.img && (
+                  <figure class="shot">
+                    <a href={`${base}img/thesis/${s.img}.webp`} target="_blank" rel="noopener" aria-label="開大圖">
+                      <img src={`${base}img/thesis/${s.img}.webp`} alt={s.imgAlt} width="1100" height="1450" loading="lazy" decoding="async" />
+                    </a>
+                  </figure>
+                )}
+                {s.note && <p class="note">{s.note}</p>}
+                {s.warn && <p class="warn">{s.warn}</p>}
+                {s.more && <p class="mlink"><a href={s.more.href} rel="noopener">ZotMax 說明：{s.more.label} ↗</a></p>}
+              </article>
+            ))}
+        </section>
+      ))
+    }
+
+    <section class="part">
+      <h2>交出去之前，再看一次</h2>
+      <ul class="check card">{finalCheck.map((t) => <li>{t}</li>)}</ul>
+      <p class="note">打勾只存在這台電腦的瀏覽器。</p>
+    </section>
+
+    <section class="part refs">
+      <h2>參考資料</h2>
+      <ul>{refs.map((r) => <li><a href={r.href} rel="noopener">{r.label}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const KEY = "forest-thesis-writing";
+  let done: string[] = [];
+  try {
+    done = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (!Array.isArray(done)) done = [];
+  } catch {}
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>("[data-step]"));
+  const prog = document.querySelector<HTMLElement>("[data-prog]")!;
+  const paint = () => {
+    boxes.forEach((b) => b.closest(".step")!.classList.toggle("is-done", b.checked));
+    prog.textContent = `已完成 ${boxes.filter((b) => b.checked).length}／${boxes.length}`;
+  };
+  boxes.forEach((b) => {
+    b.checked = done.includes(b.dataset.step!);
+    b.addEventListener("change", () => {
+      done = boxes.filter((x) => x.checked).map((x) => x.dataset.step!);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(done));
+      } catch {}
+      paint();
+    });
+  });
+  paint();
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = "已複製";
+      } catch {
+        b.textContent = "請手動選取";
+      }
+      setTimeout(() => (b.textContent = "複製"), 1500);
+    }),
+  );
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.6rem;
+  }
+  .head h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    margin: 0.3rem 0;
+  }
+  .sub {
+    color: var(--ink-soft);
+    max-width: 46rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .prog {
+    color: var(--moss-deep);
+    font-weight: 700;
+  }
+  .rules {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1.4rem 0;
+  }
+  @media (min-width: 46rem) {
+    .rules {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .rules .card {
+    padding: 0.9rem 1.1rem;
+  }
+  .rules p {
+    margin: 0.3rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .n,
+  .pn {
+    display: inline-grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--ginkgo);
+    font-family: var(--display);
+    margin-right: 0.5rem;
+  }
+  .toc {
+    padding: 0.8rem 1.2rem;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 1.4rem;
+  }
+  .part {
+    margin-top: 2.2rem;
+  }
+  .part h2 {
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  }
+  .step {
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .step.is-done {
+    border-left: 6px solid var(--moss);
+  }
+  .step-h {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .step h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .step h3 small {
+    display: block;
+    color: var(--rust);
+    font-size: 0.8rem;
+  }
+  .done {
+    flex: none;
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    color: var(--moss-deep);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .done input {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--moss);
+  }
+  .mac {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .mac b {
+    margin-right: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ink-soft);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .why {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+  }
+  .why b {
+    margin-right: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--moss);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .intro {
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .intro h3 {
+    margin: 0.4rem 0 0.3rem;
+    font-size: 1.15rem;
+  }
+  .kv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0.4rem 0 0.6rem;
+  }
+  .kv dt {
+    color: var(--rust);
+    font-weight: 700;
+  }
+  .kv dd {
+    margin: 0;
+  }
+  .src {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .do {
+    margin: 0.6rem 0 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .dois {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .dois code {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: #fbf4e2;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.1rem 0.35rem;
+    word-break: break-all;
+  }
+  .dois small {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .cp {
+    font: inherit;
+    font-size: 0.85rem;
+    margin-left: 0.4rem;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 0.05rem 0.6rem;
+    cursor: pointer;
+  }
+  .codebox {
+    position: relative;
+    margin: 0.6rem 0 0;
+  }
+  .codebox pre {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    background: #2b2620;
+    color: #f4ead8;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+  .codebox .cp {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  .note,
+  .warn {
+    margin: 0.7rem 0 0;
+    padding: 0.45rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .note {
+    background: #f3cf6340;
+    border-left: 4px solid var(--ginkgo);
+  }
+  .warn {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+  }
+  .shot {
+    margin: 0.9rem 0 0;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: #fff;
+  }
+  .daily,
+  .check {
+    padding: 1rem 1.2rem 1rem 2.4rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .check {
+    list-style: none;
+    padding-left: 1.2rem;
+  }
+  .check li::before {
+    content: "☐ ";
+    color: var(--moss);
+  }
+  .more {
+    margin-top: 1rem;
+    padding: 0.8rem 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    align-items: baseline;
+  }
+  .more b {
+    color: var(--moss-deep);
+  }
+  .asks {
+    list-style: none;
+    margin: 0.7rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .asks b {
+    color: var(--rust);
+  }
+  .codebox pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-right: 4.5rem;
+  }
+  .head {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: center;
+  }
+  @media (min-width: 48rem) {
+    .head {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .shot {
+    max-width: 34rem;
+  }
+  .mlink {
+    margin: 0.6rem 0 0;
+    font-size: 0.95rem;
+  }
+  .phone {
+    margin: 0.6rem 0 0;
+    color: var(--rust);
+    font-size: 0.95rem;
+  }
+  @media (min-width: 64rem) {
+    .phone {
+      display: none;
+    }
+  }
+  .refs ul {
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -2,18 +2,18 @@
 import Base from "../../../../../layouts/Base.astro";
 import { course, mdSyntax } from "../../../../../data/obsidian-course";
 
-// 線上課的 Markdown 練習頁：左邊打符號，右邊即時顯示結果；寫完可以下載成 .md 放進 Obsidian。
+// 線上課的 Markdown 練習頁：左邊打符號，右邊即時顯示結果；寫完複製貼到 Obsidian 的「我的第一則筆記」。
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const root = `${base}workshop/${course.slug}/`;
 const starter = `在這裡開始寫。不知道符號怎麼打，按上面的按鈕插入，再改成你的內容。
 `;
 const tasks = [
-  { k: "h1", t: "一個 # 大標題" },
-  { k: "h2", t: "兩個 ## 中標題" },
-  { k: "list", t: "一個 - 清單" },
-  { k: "bold", t: "一個 **粗體**" },
-  { k: "table", t: "一個兩欄的表格" },
-  { k: "todo", t: "一個 - [ ] 待辦" },
+  { k: "h1", t: "一個大標題", sym: "#" },
+  { k: "h2", t: "兩個中標題", sym: "##" },
+  { k: "list", t: "一個清單", sym: "-" },
+  { k: "bold", t: "一個粗體", sym: "**字**" },
+  { k: "table", t: "一個兩欄的表格", sym: "|" },
+  { k: "todo", t: "一個待辦", sym: "- [ ]" },
 ];
 const inserts = [
   { label: "# 大標題", text: "# 標題\n" },
@@ -30,19 +30,20 @@ const inserts = [
 ];
 ---
 
-<Base title={`Markdown 練習｜${course.title}`} current="research" description="Markdown 練習頁：左邊打符號、右邊即時看結果，寫完下載成 .md 放進 Obsidian。">
+<Base title={`Markdown 練習｜${course.title}`} current="research" description="Markdown 練習頁：左邊打符號、右邊即時看結果，寫完複製貼到 Obsidian。">
   <div class="wrap">
     <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
     <header class="head">
       <p class="eyebrow">線上課　換你做</p>
       <h1>Markdown 練習</h1>
-      <p class="sub">左邊打符號，右邊馬上看到結果。寫完按「下載 .md」，把檔案拖進 Obsidian 的儲存庫資料夾就能打開。</p>
+      <p class="sub">左邊打符號，右邊馬上看到結果。寫完按「複製全部」，貼到 Obsidian 裡你剛建的「我的第一則筆記」。</p>
+      <p class="phone">用手機打開的話，先看就好；符號在手機上不好打，練習請用電腦。</p>
     </header>
 
     <section class="card tasks" aria-label="任務">
       <h2>完成這六件事</h2>
-      <ul>{tasks.map((x) => <li data-task={x.k}>{x.t}</li>)}</ul>
-      <p class="done" data-alldone hidden>六件都做到了。下載下來，放進你的 Obsidian 吧。</p>
+      <ul>{tasks.map((x) => <li data-task={x.k}>{x.t}<code class="sym">{x.sym}</code></li>)}</ul>
+      <p class="done" data-alldone hidden>六件都做到了。按「複製全部」，貼進你的 Obsidian 吧。</p>
     </section>
 
     <div class="tools" role="toolbar" aria-label="插入語法">
@@ -61,8 +62,8 @@ const inserts = [
     </div>
 
     <p class="actions">
-      <button type="button" class="btn btn-primary" data-dl>下載 .md</button>
-      <button type="button" class="btn btn-quiet" data-copy>複製全部</button>
+      <button type="button" class="btn btn-primary" data-copy>複製全部</button>
+      <button type="button" class="btn btn-quiet" data-dl>下載成檔案（.md）</button>
       <button type="button" class="btn btn-quiet" data-reset>全部清掉</button>
       <span class="msg" data-msg role="status"></span>
     </p>
@@ -223,7 +224,7 @@ const inserts = [
   document.querySelector("[data-copy]")!.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(src.value);
-      say("複製好了，貼到 Obsidian 的新筆記裡");
+      say("複製好了，貼到 Obsidian 的「我的第一則筆記」");
     } catch {
       src.select();
       say("請按 Ctrl＋C 複製");
@@ -270,6 +271,23 @@ const inserts = [
     border-radius: 999px;
     border: 1.5px dashed var(--line);
     font-size: 0.95rem;
+  }
+  .tasks .sym {
+    margin-left: 0.4rem;
+    padding: 0 0.35rem;
+    border-radius: 6px;
+    background: #f2ead6;
+    font-size: 0.9em;
+  }
+  .phone {
+    margin: 0.3rem 0 0;
+    font-size: 0.95rem;
+    color: var(--rust);
+  }
+  @media (min-width: 64rem) {
+    .phone {
+      display: none;
+    }
   }
   .tasks li::before {
     content: "☐ ";
