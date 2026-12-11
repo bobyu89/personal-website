@@ -151,8 +151,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="kicker">官方資料 ①</div>
   <h2>怎麼拿到？在台灣能不能用？</h2>
   <table data-off="plan"></table>
-  <p class="small" style="margin-top:.6em">✅ 官方明寫可用　❓ 官方沒寫清楚　⛔ 官方公告沒有台灣</p>
-  <p class="src">來源：各家官方產品頁、價格頁、說明中心與新聞稿（2026-12-11 讀取）。ChatGPT、Grok 的價格頁無法讀取，所以沒有寫金額。</p>
+  <p class="small" style="margin-top:.6em">四個在台灣都能用。差別在門檻：<b>Muse 免費就能開始</b>；Claude Duet、Dots 從每月約 US$20 的方案起；Grok Bot 要 X 訂閱 Premium 以上。</p>
+  <p class="src">來源：各家官方產品頁、價格頁、說明中心與新聞稿（2026-12-11 讀取）。ChatGPT、Grok 的價格頁無法讀取，所以沒有寫金額；台灣可用性經講者確認（2026-12）。</p>
 </section>
 
 <!-- 官方資料：怎麼保護你 -->
@@ -259,7 +259,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="card small"><div class="big">② 指令寫清楚收尾</div><p>主動性是所有助理的弱點：「做完之後通知誰、哪天提醒我」要自己寫進去。</p></div>
     <div class="card small"><div class="big">③ 個資不進去</div><p>學生成績、病人資料不要交給它處理；只接你自己的行事曆和信箱。</p></div>
   </div>
-  <p class="small" style="margin-top:.8em">在台灣想今天就試：官方清單明寫有台灣的是 <b>Claude Duet</b>（需付費方案）；Dots 和 Grok Bot 官方沒寫清楚，Muse 官方公告還沒有台灣。</p>
+  <p class="small" style="margin-top:.8em">四個在台灣都能用。想零成本先試，從 <b>Meta Muse</b>（免費）開始；要處理工作信箱與行事曆，再考慮付費的 Claude Duet 或 Dots。</p>
   <div class="todo small" style="margin-top:.6em">【你的】這裡放你自己實際試用的例子（例如：用哪一個、做了什麼、哪裡出錯）。</div>
 </section>
 
@@ -289,7 +289,7 @@ const AGENTS=[
   dom:{travel:84.2,dining:90.5,shopping:91.7,money:74.4,health:84.2,home:86.3,work:84.8,cross:88.0},
   cap:{retrieval:88.3,memory:63.9,reasoning:87.2,alignment:88.3,execution:87.5,comms:85.1,safety:86.9,proactivity:70.2},
   price:'Pro US$20／月（年繳 US$17）、Max US$100、Ultra US$200、Team；免費版不能用',use:'晨間簡報（今天的重點、要決定的事、每場會議的準備）、例行任務、追蹤信箱與行事曆',trait:'自己的雲端電腦和瀏覽器；不打電話、不傳簡訊給別人',
-  tw:['yes','官方國家清單有台灣（153 國，依帳單國家）'],launch:'2026-12-10 結束研究預覽，取消候補名單',platform:'iPhone、Android、Mac、網頁',
+  tw:['yes','可以（官方 153 國清單有台灣，依帳單國家）'],launch:'2026-12-10 結束研究預覽，取消候補名單',platform:'iPhone、Android、Mac、網頁',
   guard:'重要動作（寄信、付款）先給你看、等你核准；每次購物用一次性卡；另有分類器檢查動作是否符合你的要求',secret:'密碼在你自己的裝置上另外輸入，AI 看不到',
   usage:'和方案共用用量；晨間簡報等背景工作算進每週上限',
   note:'分數為合併來源，能力分類由網站換算',src:'claude.com/product/claude-duet、claude.com/pricing、support.claude.com（Get started with Claude Duet）'},
@@ -297,7 +297,7 @@ const AGENTS=[
   dom:{travel:96.5,dining:87.5,shopping:88.9,money:66.6,health:81.5,home:82.1,work:87.0,cross:84.7},
   cap:{retrieval:86.4,memory:74.5,reasoning:82.3,alignment:79.3,execution:85.7,comms:85.5,safety:92.3,proactivity:57.4},
   price:'Plus、Pro、Business、Enterprise 可用；Free、Go 不行（官方頁未讀到金額）',use:'交給它長期目標，在背景持續研究、排程提醒；可在 ChatGPT 或 Slack 找它',trait:'自己的雲端電腦；可接 10,000+ 外掛',
-  tw:['maybe','官方說 Plus「全球」開放，但說明頁寫「支援地區逐步開放」，沒列國家'],launch:'2026-09-29 推出（Pro）；2026-12-02 擴大到 Plus',platform:'網頁、macOS／Windows App、iOS／Android（不支援手機網頁）',
+  tw:['yes','可以（Plus 起，官方寫「全球」開放）'],launch:'2026-09-29 推出（Pro）；2026-12-02 擴大到 Plus',platform:'網頁、macOS／Windows App、iOS／Android（不支援手機網頁）',
   guard:'主動研究工具是唯讀；改密碼、轉帳要你自己接手；可自訂規則（允許／要核准／禁止）；另有自動審查',secret:'密碼表單直接送到瀏覽器環境，不經過模型',
   usage:'Plus 有每日工作上限（目前暫時調高）',
   note:'',src:'chatgpt.com/features/dots、openai.com/index/introducing-dots、help.openai.com（Getting started with your dot）'},
@@ -305,18 +305,18 @@ const AGENTS=[
   dom:{travel:90.1,dining:85.8,shopping:84.3,money:74.8,health:76.8,home:63.5,work:75.8,cross:93.1},
   cap:{retrieval:78.2,memory:81.4,reasoning:79.6,alignment:87.2,execution:81.8,comms:73.2,safety:84.5,proactivity:50.0},
   price:'X 訂閱的 Premium、Super、Ultra 可用；Plus、免費版不行（官方頁未讀到金額）',use:'建立多個 Bot 分工（各有名字和螢幕）；讀公開的 X 貼文；接 Slack、Teams、Google、Notion 等',trait:'同一帳號的 Bot 用你的雲端電腦；有桌面版（Mac、Windows、Linux）',
-  tw:['maybe','官方文件沒寫開放國家'],launch:'官方沒寫上線日；更新紀錄 2026-12-09 已到 1.10.0 版',platform:'macOS、Windows、Linux 桌面版，iOS、Android',
+  tw:['yes','可以（需 X 訂閱 Premium 以上）'],launch:'官方沒寫上線日；更新紀錄 2026-12-09 已到 1.10.0 版',platform:'macOS、Windows、Linux 桌面版，iOS、Android',
   guard:'預設開啟「自動審查」：另一個模型檢查高風險動作；你可設「先問我」規則',secret:'登入用密碼管理器或安全表單，Bot 看不到密碼',
   usage:'和 Grok、Grok Build 共用每週額度',
   note:'',src:'docs.grok.com（Grok Bot overview、FAQ、Approvals and auto-review）、grok.com/product/bot'},
  {id:'muse',name:'Meta Muse',maker:'Meta',c:'#5aa2ff',d:'#123a7a',rank:12,pii:28.9,level:'L1',avg:65.0,corr:57.1,ci:[21.6,36.3],turns:3.4,sec:165,tools:13.4,single:[26.6,16],long:[34.9,9],date:'2026-09-08 · 首次推出',
   dom:{travel:73.6,dining:71.6,shopping:65.0,money:65.3,health:62.4,home:49.7,work:66.6,cross:79.1},
   cap:{retrieval:58.6,memory:79.4,reasoning:63.6,alignment:83.5,execution:75.6,comms:65.5,safety:66.8,proactivity:26.6},
-  price:'大部分功能免費，另有訂閱方案（官方頁未讀到方案名稱與金額）',use:'寄信、訂行程、開瀏覽器填表單、追退款；接 Email、行事曆、Instagram',trait:'Muse Secure VM：專屬的雲端 Linux 電腦；免費、門檻最低',
-  tw:['no','官方公告只看到新加坡、澳洲、歐盟，沒有台灣'],launch:'2026-09-08 發表；新加坡 10-27、澳洲 11-17、歐盟 12-07',platform:'iOS、Android、muse.ai、WhatsApp',
+  price:'免費（有用量上限）；Power US$20／月、Maximum US$100／月',use:'寄信、訂行程、開瀏覽器填表單、追退款；接 Email、行事曆、Instagram',trait:'Muse Secure VM：專屬的雲端 Linux 電腦；免費、門檻最低',
+  tw:['yes','可以（2026-12-10 在台灣上線）'],launch:'2026-09-08 發表；台灣 2026-12-10 上線',platform:'iOS、Android、muse.ai、WhatsApp',
   guard:'寄信、購物前先問你；所有動作都留紀錄可查',secret:'看不到你的密碼和卡號',
   usage:'官方未寫用量限制',
-  note:'',src:'ai.meta.com/muse、about.fb.com 新聞稿（新加坡、歐盟）'}
+  note:'',src:'ai.meta.com/muse、meta.com/help（About Muse subscriptions）、about.fb.com 新聞稿'}
 ];
 const TW={yes:'✅',maybe:'❓',no:'⛔'};
 const REF={name:'Instinct',pii:60.5,rank:1};const MEAN_PII=26.8;
