@@ -35,6 +35,7 @@ svg text{fill:var(--ink);font-family:'Noto Sans TC',sans-serif}
 .ctl button{font:inherit;font-size:.75em;font-weight:700;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:.2em .9em;cursor:pointer}
 .ctl button.on{background:var(--c,#6b7bff);color:#05060f;border-color:transparent}
 .planet{width:var(--s,120px);height:var(--s,120px);border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff8 0,var(--c) 28%,var(--d) 72%,#000 100%);box-shadow:0 0 40px var(--c),inset -14px -18px 30px #0008;flex:none;animation:spin 18s linear infinite}
+.planet.av{background-size:cover;background-position:center;animation:none;box-shadow:0 0 0 3px var(--c),0 0 36px var(--c)}
 @keyframes spin{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(12deg)}100%{filter:hue-rotate(0)}}
 .ptitle{display:flex;gap:1em;align-items:center;margin-bottom:.6em}
 .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em;margin:.5em 0}
@@ -56,6 +57,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .orbitwrap{position:relative}
 .legend{display:flex;flex-wrap:wrap;gap:.3em 1em;font-size:.7em}
 .legend i{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--c);margin-right:.3em;vertical-align:-.05em}
+.hero{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 230px);margin:0 auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 0 40px rgba(107,123,255,.25)}
 .todo{border:1px dashed var(--gold);border-radius:18px;padding:.8em 1.1em;color:var(--gold)}
 @media (max-height:800px) and (min-width:821px){.slide{font-size:clamp(14px,1.6vw,21px);padding:54px 6vw 84px}}
 @media (max-width:820px),(max-height:520px){
@@ -69,6 +71,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   .nav,.count{display:none}
   .src{position:static;margin-top:1em}
   .planet{--s:84px!important}
+  .hero{max-height:none;width:100%;height:auto}
   th,td:first-child{white-space:normal}
   table{font-size:.72em}
   td,th{padding:.3em .3em}
@@ -86,6 +89,13 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <p class="big">每一個 AI 助理都是一顆星球。<br>它們繞著同一個問題轉：<span style="color:var(--gold)">能不能替你把事情「完整做完」？</span></p>
   <div class="row" style="--n:4;margin-top:1.4em" data-planets></div>
   <p class="src">分數來源：PersonalAgentEval Leaderboard（MatrAIx），網站資料檢視於 2026-12-11。方案與功能：各家官方網站（2026-12-11 讀取）。</p>
+</section>
+
+<!-- 1b 吉祥物插圖 -->
+<section class="slide">
+  <div class="kicker">今天的四位主角</div>
+  <img class="hero" src="mascots.jpg" width="1800" height="1013" alt="插圖：四個 AI 助理的吉祥物在賽博城市屋頂對戰，左邊是 Claude 智慧賢者與 Muse 創藝精靈，右邊是 Grok Bot 叛逆狂潮與 Dots 全能霸主">
+  <p class="tiny" style="margin-top:.4em">插圖由 AI 生成，角色稱號是開場的玩笑，不是排名；真正的成績看後面的跑分。</p>
 </section>
 
 <!-- 2 什麼是個人 AI 助理 -->
@@ -314,6 +324,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="card small"><div class="big">③ 個資不進去</div><p>學生成績、病人資料不要交給它處理；只接你自己的行事曆和信箱。</p></div>
   </div>
   <p class="small" style="margin-top:.8em">四個在台灣都能用。想零成本先試，從 <b>Meta Muse</b>（免費）開始；要處理工作信箱與行事曆，再考慮付費的 Claude Duet 或 Dots。</p>
+  <div class="card small" style="margin-top:.6em;border-color:var(--gold)">想先用 Meta Muse，可以輸入講師的邀請碼：<b class="num" style="font-size:1.3em;letter-spacing:.08em;color:var(--gold)">F9AXX2</b></div>
 </section>
 
 <!-- 16 待加入 -->
@@ -371,6 +382,9 @@ const AGENTS=[
   usage:'官方未寫用量限制',
   note:'',src:'ai.meta.com/muse、meta.com/help（About Muse subscriptions）、about.fb.com 新聞稿'}
 ];
+const CHAR={claude:['智慧賢者','The Harmony Sage'],dots:['全能霸主','The Nexus Sovereign'],grok:['叛逆狂潮','The Quantum Rebel'],muse:['創藝精靈','The Creative Muse']};
+AGENTS.forEach(a=>{a.img='av-'+a.id+'.jpg';a.char=CHAR[a.id]});
+const av=(a,px)=>`<div class="planet av" role="img" aria-label="${a.name} 角色：${a.char[0]}" style="--c:${a.c};--d:${a.d};--s:${px}px;background-image:url(${a.img})"></div>`;
 const TW={yes:'✅',maybe:'❓',no:'⛔'};
 const REF={name:'Instinct',pii:60.5,rank:1};const MEAN_PII=26.8;
 const DOM_MEAN={};// 網站未直接提供四星球以外的領域平均，故不畫
@@ -380,7 +394,7 @@ const NS='http://www.w3.org/2000/svg';
 function el(tag,attrs={},parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e}
 
 // 封面小星球
-$('[data-planets]').innerHTML=AGENTS.map(a=>`<div style="display:flex;flex-direction:column;align-items:center;gap:.5em;text-align:center"><div class="planet" style="--c:${a.c};--d:${a.d};--s:${Math.round(40+a.pii*1.3)}px"></div><b>${a.name}</b><span class="tiny">${a.maker}</span></div>`).join('');
+$('[data-planets]').innerHTML=AGENTS.map(a=>`<div style="display:flex;flex-direction:column;align-items:center;gap:.5em;text-align:center">${av(a,Math.round(80+a.pii*1.1))}<b>${a.name}</b><span class="tiny">${a.char[0]}・${a.maker}</span></div>`).join('');
 
 // 星系軌道
 (function(){const s=$('[data-orbit]');const cx=210,cy=210;
@@ -392,8 +406,8 @@ $('[data-planets]').innerHTML=AGENTS.map(a=>`<div style="display:flex;flex-direc
  const ref=el('circle',{cx:cx+rad(1)*Math.cos(-2),cy:cy+rad(1)*Math.sin(-2),r:5,fill:'#ffd66b'},s);
  AGENTS.forEach(a=>{const t=(ang[a.id]??Math.random()*360)*Math.PI/180;const x=cx+rad(a.rank)*Math.cos(t),y=cy+rad(a.rank)*Math.sin(t);const r=6+a.pii*.32;
   const g=el('g',{style:'cursor:pointer'},s);
-  el('circle',{cx:x,cy:y,r:r+8,fill:a.c,opacity:.18},g);el('circle',{cx:x,cy:y,r,fill:a.c},g);
-  el('text',{x,y:y+r+16,'text-anchor':'middle','font-size':14,'font-weight':700},g,a.name);
+  const R=r+8,cp=el('clipPath',{id:'cp-'+a.id},g);el('circle',{cx:x,cy:y,r:R},cp);el('circle',{cx:x,cy:y,r:R+5,fill:a.c,opacity:.25},g);el('image',{href:a.img,x:x-R,y:y-R,width:2*R,height:2*R,'clip-path':`url(#cp-${a.id})`,preserveAspectRatio:'xMidYMid slice'},g);el('circle',{cx:x,cy:y,r:R,fill:'none',stroke:a.c,'stroke-width':2},g);
+  el('text',{x,y:y+r+24,'text-anchor':'middle','font-size':14,'font-weight':700},g,a.name);
   g.addEventListener('click',()=>info(a));});
  function info(a){$('[data-orbit-info]').innerHTML=`<p class="big" style="color:${a.c}">${a.name}</p><p class="small">第 ${a.rank} 名（40 個中）・${a.level}</p><p>完全解決率 <span class="num">${a.pii.toFixed(1)}%</span>　平均分數 <span class="num">${a.avg.toFixed(1)}</span></p><div class="bar" style="--c:${a.c}"><i style="width:${a.pii.toFixed(1)}%"></i></div><p class="tiny" style="margin-top:.5em">${a.use}</p>`}
  info(AGENTS[0]);
@@ -403,7 +417,7 @@ $('[data-planets]').innerHTML=AGENTS.map(a=>`<div style="display:flex;flex-direc
 function topCaps(a,n,low){return CAPS.map(([k,l])=>[l,a.cap[k]]).sort((x,y)=>low?x[1]-y[1]:y[1]-x[1]).slice(0,n)}
 $$('[data-planet-slide]').forEach(sec=>{const a=byId[sec.dataset.planetSlide];
  sec.innerHTML=`<div class="kicker">星球 · ${a.maker}</div>
- <div class="ptitle"><div class="planet" style="--c:${a.c};--d:${a.d};--s:${Math.round(60+a.pii*1.2)}px"></div><div><h2 style="margin:0">${a.name}</h2><p class="small soft">${a.launch}</p></div></div>
+ <div class="ptitle">${av(a,Math.round(96+a.pii*.9))}<div><h2 style="margin:0">${a.name}</h2><p class="small" style="color:${a.c};font-weight:700;margin:0">${a.char[0]} <span class="en">${a.char[1]}</span></p><p class="small soft">${a.launch}</p></div></div>
  <div class="stat">
   <div class="card"><b class="num" style="color:${a.c}">${a.pii.toFixed(1)}%</b><span>完全解決率 PII・第 ${a.rank} 名・${a.level}</span></div>
   <div class="card"><b class="num">${a.avg.toFixed(1)}</b><span>平均分數（0–100）</span></div>

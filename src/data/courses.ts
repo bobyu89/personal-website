@@ -382,7 +382,7 @@ export const courses: Course[] = [
       "一份 AI 先寫、你查核過的讀書筆記",
       "一份備份在 GitHub 的第二大腦",
     ],
-    format: "線上課 90 分鐘＋實體工作坊 3 小時＋課後自學；自己帶筆電",
+    format: "線上課 80 分鐘＋實體工作坊 3 小時＋課後自學；自己帶筆電",
     modules: [
       {
         title: "線上課：第二大腦與 Markdown",
