@@ -99,7 +99,7 @@ export const routes: Route[] = [
         sub: "Zotero、ZotMax、Obsidian 串成研究第二大腦",
         href: "workshop/obsidian/",
         outline: "courses/obsidian-research-notes/",
-        time: "線上 90 分＋工作坊 3 小時",
+        time: "線上 80 分＋工作坊 3 小時",
         format: "線上課＋實體工作坊＋課後自學",
         tone: "moss",
       },
