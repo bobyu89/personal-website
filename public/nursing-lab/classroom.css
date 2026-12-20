@@ -1,0 +1,92 @@
+#teach .courseLinks{display:flex;align-items:center;flex-wrap:wrap;gap:.35em 1.55em;margin-top:1em}
+#teach .courseLinks :is(a,button){font-size:16px;margin:0;min-height:44px;line-height:1.55;letter-spacing:.04em;font-weight:600;padding:10px 0}
+#teach .courseLinks a{background:var(--blue);color:white;padding-inline:1.2em;border-radius:6px}
+#teach .courseLinks a:hover,.classroom .inkButton:hover{background:#10359d}
+#teach .courseLinks button{color:#124493;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#8caadc}
+#teach .courseLinks button:hover{color:#006b68}
+#teach .lessons>div>button{padding-block:.69em}
+#teach .lessons{margin:2.2svh 0 1.3svh}
+#teach .duration{font-size:15px}
+#teach .more{color:#315477}
+.classroom [hidden]{display:none!important}
+.inner .classroom{width:min(86vw,1220px);padding-top:clamp(101px,12.5svh,150px)}
+.classroom .lessonHead{align-items:baseline;gap:.85em 1.3em;margin:.5em 0 1.65em}
+.classroom h1{font-size:clamp(28px,2.65vw,44px)}
+.classroom .editionNav{flex-wrap:wrap;gap:0 clamp(12px,1.6vw,30px)}
+.classroom .editionNav a{padding-bottom:.4em}
+#rehearsal{position:relative;grid-template-columns: .94fr 1.06fr;border:0;border-radius:4px;box-shadow:0 17px 53px -23px #173e722f,0 0 0 1px #c5d6ed}
+#rehearsal,#extraClue,#worked{scroll-margin-top:max(94px,12svh)}
+#rehearsal .taskSide{position:relative;display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#f5faff,#e8f2ff);padding-bottom:1.55em}
+#rehearsal .taskSide:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.48;background:linear-gradient(90deg,#4672a315 1px,transparent 1px),linear-gradient(#4672a315 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(123deg,#000,#0002 50%,#000)}
+#rehearsal .taskSide:after{content:"";position:absolute;top:-1px;right:8%;width:21px;height:40px;background:linear-gradient(90deg,#007673,#1fb7a4 38%,#078a80);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+#rehearsal .taskSide blockquote{color:#123d9e;margin:.72em 0 .86em;border:0;font-size:clamp(24px,2.13vw,36px);padding:0;line-height:1.65;text-wrap:pretty}
+#rehearsal .taskSide .eyebrow{margin:0;padding-right:32px}
+#rehearsal .taskSide .fiction{font-size:14px;margin-top:auto;padding-top:1.6em;color:#496480}
+#extraClue{border-top:1px solid #aec6df;margin:1.3em 0 0;padding-top:1.3em}
+#extraClue p{margin-top:.55em;font:700 clamp(18px,1.45vw,25px)/1.75 var(--serif);color:#0c4665;white-space:pre-line}
+#rehearsal .solutionSide{border-left:1px dashed #b6cde4;min-height:clamp(340px,39svh,540px)}
+.roundHead{display:flex;align-items:center;justify-content:space-between}
+#round{margin:0}
+.labMeter{display:flex;width:72px;gap:4px}
+.labMeter i{height:4px;flex:1;background:#dee8f6;transition:background .42s;border-radius:2px}
+.labMeter i:first-child,#rehearsal[data-stage="1"] .labMeter i{background:#1b50bf}
+#rehearsal[data-stage="1"] .labMeter i:first-child,#rehearsal[data-stage="2"] .labMeter i{background:#07827c}
+#prompt{font-size:clamp(21px,1.75vw,30px);line-height:1.55;margin:.82em 0 1em;outline:none;text-wrap:pretty}
+.decide{display:grid;gap:13px}
+.decide button{position:relative;min-height:58px;border-radius:7px;background:white;border:1px solid #b5cbe3;color:#193858;padding:.88em 1em .88em 3em;font-size:clamp(16px,1.19vw,20px);line-height:1.7;text-align:left;transition:border-color .25s,background .25s}
+.decide button:before{content:"";position:absolute;left:1.1em;top:calc(50% - 9px);border-radius:50%;width:16px;height:16px;border:1px solid #8caac9;background:white}
+.decide button:hover,.decide button[aria-pressed=true]{border-color:#2855c9;background:#f3f7ff;color:#133e9f}
+.decide button[aria-pressed=true]:before{background:#1c4cc0;box-shadow:inset 0 0 0 3px white;border-color:#1c4cc0}
+#advice:not(:empty),#result{margin-top:1.4em;border-left:3px solid #008782;padding:0 0 0 1em}
+#advice b,#result h3{font:700 16px/1.7 var(--sans);color:#096a64;margin:0}
+#advice p,#result p{font-size:clamp(16px,1.12vw,19px);margin:.4em 0 0;white-space:pre-line;line-height:1.82}
+#result{border:0;padding:1.1em 1.3em;background:#f0f7fe}
+#result h3{color:#143c93}
+.labActions,.classResources{display:flex;align-items:center;gap:.45em 1.5em;flex-wrap:wrap}
+.labActions{scroll-margin-bottom:20px}
+.labActions button{margin-top:1.4em}
+#recordStatus{color:#0a6a64;font-size:15px;margin-top:.6em}
+#manualRecord{height:8em;font:inherit}
+.inviteStrip{display:grid;grid-template-columns:1fr auto;gap:2.6vw;align-items:center;padding:clamp(32px,4vw,55px) 0 2em}
+.inviteStrip h2{font-size:clamp(22px,1.96vw,34px);margin:.4em 0}
+.inviteStrip p{max-width:44em}
+.inviteStrip>div+div{display:grid;justify-items:center;gap:4px}
+.classResources{padding-block:1em;border-block:1px solid #cbdaeb}
+.classResources>details{flex:1 1 auto}
+.classResources>details[open]{flex-basis:100%}
+.classResources>details[open]>summary{margin-bottom:.7em}
+.classResources .practiceAgain{margin:1.4em 0 .2em}
+.classroom .continue{margin-top:.8em;border-top:none}
+@media(max-width:850px){
+ #rehearsal{grid-template-columns:1fr}
+ #rehearsal .solutionSide{border-left:none;border-top:1px dashed #b6cde4;min-height:0}
+ #rehearsal .taskSide{padding-bottom:1.1em}
+ #rehearsal .taskSide blockquote{font-size:22px;margin:.5em 0}
+ #rehearsal .taskSide .fiction{padding-top:.65em}
+ .classroom .lessonHead{display:block}
+ .classroom .editionNav{margin-top:.7em;justify-content:space-between}
+ .inviteStrip{grid-template-columns:1fr;gap:1.3em}
+ .inviteStrip>div+div{display:flex;flex-wrap:wrap;gap:1em}
+ .classResources>details{flex-basis:100%}
+}
+@media(max-width:740px){
+ .inner .classroom{padding-top:76px;width:89vw}
+ .classroom .lessonHead{margin:.2em 0 1.17em}
+ .classroom h1{font-size:clamp(23px,6.2vw,32px)}
+ .classroom .editionNav a{font-size:15px}
+ .classroom .editionNav{gap:0 8px}
+ #rehearsal .taskSide:after{height:31px;width:17px}
+ #prompt{margin:.5em 0 .75em}
+ .decide{gap:10px}
+ .decide button{padding:.72em .72em .72em 2.42em}
+ .decide button:before{left:.74em}
+ .classResources{gap:0 1em}
+ .classResources a{font-size:15px}
+ .labActions{gap:0 1.1em}
+ .labActions .inkButton,.inviteStrip .inkButton{padding:.65em .86em}
+}
+@media(max-width:355px){
+ .classroom .editionNav a{font-size:14px;letter-spacing:0}
+ .classroom .editionNav{gap:0 4px}
+}
+@media(prefers-reduced-motion:reduce){.decide button,.labMeter i{transition:none}}

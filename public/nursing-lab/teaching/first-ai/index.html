@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>交了作業，就代表學會了嗎？｜Bob 的護理研究室</title>
+<meta name="description" content="把原始紀錄和 AI 摘要並排，讓學員逐句標出依據。互換稿件後，再試著修正同伴漏掉的一個條件。">
+<link rel="preload" as="image" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="preload" as="font" href="/personal-website/nursing-lab/serif.woff" type="font/woff" crossorigin>
+
+<link rel="stylesheet" href="/personal-website/nursing-lab/site.css">
+<link rel="icon" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="stylesheet" href="/personal-website/nursing-lab/edition.css"><link rel="stylesheet" href="/personal-website/nursing-lab/pages.css">
+<script defer src="/personal-website/nursing-lab/navigation.js"></script>
+<script defer src="/personal-website/nursing-lab/classroom.js"></script>
+<script defer src="/personal-website/nursing-lab/routes.js"></script>
+<script defer src="/personal-website/nursing-lab/agenda.js"></script>
+<script defer src="/personal-website/nursing-lab/planner.js"></script>
+<script defer src="/personal-website/nursing-lab/motion.js"></script>
+<link rel="stylesheet" href="/personal-website/nursing-lab/classroom.css">
+<script defer src="/personal-website/nursing-lab/rehearsal.js"></script>
+<link rel="canonical" href="https://bobyu89.github.io/personal-website/nursing-lab/teaching/first-ai/">
+</head>
+<body data-section="teaching" data-key="first-ai" class="inner">
+<a class="skipContent" href="#content">跳至主要內容</a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+<a href="/personal-website/nursing-lab/" class="brand" aria-label="Bob 的護理研究室，回到首頁"><img id="signature" width="530" height="404" alt="" src="/personal-website/nursing-lab/Bob-Yu-C.png" fetchpriority="high"><span>Bob 的護理研究室</span></a>
+<nav id="siteMenu" aria-label="主選單"><a href="/personal-website/nursing-lab/research/">研究</a><a href="/personal-website/nursing-lab/teaching/" aria-current="page">教學</a><a href="/personal-website/nursing-lab/projects/">專案</a><a href="/personal-website/nursing-lab/contact/">合作</a></nav>
+<div class="tools">
+<button id="pause" title="暫停動態" aria-label="暫停動態"><img src="/personal-website/nursing-lab/Pause.svg" alt=""></button>
+<button id="menu" aria-controls="siteMenu" aria-expanded="false" aria-label="開啟導覽"><img src="/personal-website/nursing-lab/Menu.svg" alt=""></button>
+</div>
+</header>
+<main id="content" tabindex="-1">
+
+<section class="edition page detail classroom" aria-labelledby="pageTitle">
+<div class="crumb"><a href="/personal-website/nursing-lab/teaching/#teach/first-ai">教學與工作坊</a>　／　課堂體驗</div>
+<div class="lessonHead"><h1 id="pageTitle">交了作業，就代表學會了嗎？</h1><nav class="editionNav" aria-label="切換課堂體驗"><a href="/personal-website/nursing-lab/teaching/reasoning/">臨床推理</a><a href="/personal-website/nursing-lab/teaching/first-ai/" aria-current="page">AI 查核</a><a href="/personal-website/nursing-lab/teaching/obsidian/">研究筆記</a><a href="/personal-website/nursing-lab/teaching/first-tool/">護理工具</a></nav></div>
+<div id="rehearsal" class="folioPaper" tabindex="-1">
+<div class="taskSide">
+<div class="eyebrow">課後活動紀錄</div>
+<blockquote>12 人報名，8 人交作業。</blockquote>
+<p>AI 初稿寫道「三分之二的學員已掌握技巧，對課程感到滿意。」</p>
+<div id="extraClue" hidden><div class="eyebrow">主辦人補充</div><p>沒有安排能力測驗，也沒有做滿意度調查。</p></div>
+<p class="fiction">自編練習，僅供課堂討論。</p>
+</div>
+<div class="solutionSide">
+<div class="roundHead"><span class="eyebrow" id="round">第一輪</span><div class="labMeter" aria-hidden="true"><i></i><i></i></div></div>
+<h2 id="prompt" tabindex="-1">第一眼，你會先核對哪裡？</h2>
+<div class="decide" role="group" aria-labelledby="prompt"><button aria-pressed="false">算一次，8 除以 12 是多少？</button><button aria-pressed="false">圈出「交作業」和「掌握技巧」。</button></div>
+<div id="advice" role="status" aria-atomic="true"></div>
+<div id="result" hidden><h3>參考成品</h3><p></p></div>
+<div class="labActions">
+<button class="inkButton" id="advance" hidden>看下一條線索</button>
+<button class="textAction" id="retry" hidden>重新練習</button>
+</div>
+<div id="recordStatus" role="status"></div>
+<textarea readonly id="manualRecord" hidden aria-label="手動複製練習紀錄"></textarea>
+</div>
+</div>
+<div class="inviteStrip"><div><div class="eyebrow">邀請 Bob 授課</div><h2>讀懂 AI 摘要的盲點</h2><p>把原始紀錄和 AI 摘要並排，讓學員逐句標出依據。互換稿件後，再試著修正同伴漏掉的一個條件。</p></div>
+<div><button class="inkButton" data-plan="current">選擇對象與時長</button><a class="textAction" href="/personal-website/nursing-lab/contact/#lesson/first-ai">直接討論邀課</a></div></div>
+<div class="classResources"><details id="worked"><summary>看完整示範與第二題</summary>
+<div class="folioPaper"><div class="taskSide"><div class="eyebrow">課堂示範</div><p>帶一段 AI 寫的成果報告進教室。先遮住結論，只讀活動紀錄，請大家圈出這次真正量到的事。</p><blockquote>活動紀錄｜12 人報名，8 人交作業。課程沒有安排能力測驗，也沒做滿意度調查。
+
+AI 初稿｜三分之二的學員已掌握技巧，對課程感到滿意。</blockquote><p>保留能被原文支持的部分，讓下一位讀者知道，還有哪些問題不能回答。</p></div>
+<div class="solutionSide"><div class="eyebrow">示範成品</div><dl><dt>可以保留</dt><dd>12 位報名者中有 8 位交作業，繳交率約為 67%。</dd><dt>必須刪除</dt><dd>「已掌握技巧」需要作品評分或測驗支持。「感到滿意」需要另有回饋紀錄。</dd><dt>交出去的版本</dt><dd>本次活動有 12 人報名，其中 8 人繳交作業。尚無資料可判斷學習成效及滿意度。</dd></dl><h4>我會這樣給回饋</h4><p>分母寫清楚了。再把「繳交」和「學會」各圈一次，看看哪個動詞可以直接從活動紀錄中找到。</p></div></div>
+<div class="practiceAgain"><div><strong>換你試試</strong><p>紀錄寫著「六組完成練習，其中四組經教師提示後完成」。把 AI 寫的「六組都能獨立完成」改成有根據的版本。</p><details><summary>看參考解法</summary><p>六組完成練習，其中四組曾接受教師提示。其餘兩組是否獨立完成，紀錄沒有說明。</p></details></div></div></details>
+<a class="textAction" download="Bob-first-ai.html" href="/personal-website/nursing-lab/sheets/first-ai.html">下載可列印講義</a><a class="textAction" href="https://bobyu89.github.io/personal-website/first-ai/" target="_blank" rel="noopener">學習森林的 AI 入門練習</a></div>
+<div class="continue"><span>下一堂</span><a class="textAction" href="/personal-website/nursing-lab/teaching/obsidian/">讓下一位讀者找得回原文</a></div></section></main>
+<footer class="endbar"><a href="/personal-website/nursing-lab/">Bob 的護理研究室</a><a href="/personal-website/nursing-lab/contact/">討論合作</a></footer>
+<dialog id="sheet" aria-labelledby="title">
+<div class="sheetTop"><button class="close" aria-label="關閉" autofocus><img alt="" src="/personal-website/nursing-lab/X.svg"></button></div>
+<article></article>
+</dialog>
+<template id="planner">
+<div class="planBody">
+<small>WORKSHOP　／　邀課提案</small>
+<h2>規劃一堂課</h2>
+<div class="pickers">
+<fieldset><legend>主題</legend><div id="planTopics"></div></fieldset>
+<fieldset><legend>對象</legend><div id="planGroup"></div></fieldset>
+<fieldset><legend>時間</legend><div id="planTime"></div></fieldset>
+</div>
+<div class="planSummary" aria-live="polite" aria-atomic="true">
+<div class="planFace" aria-hidden="true"><svg viewBox="0 0 120 120"></svg><div><b></b>分鐘</div></div>
+<div><small id="planMeta"></small><h3 id="planName"></h3><p id="planResult"></p></div>
+</div>
+<ol class="agendaRows" aria-label="建議課程流程"></ol>
+<div class="prepNote"><h3>課前準備</h3><p></p></div>
+<p class="aside">課綱供邀課討論，內容與時段由雙方確認。</p>
+</div>
+<div class="planActions"><a href="/personal-website/nursing-lab/contact/#contact/teach" data-topic="0" class="planInvite">用這份課綱邀課</a><button id="copyPlan" aria-live="polite">複製課綱</button><button id="downloadPlan" title="下載可列印的 HTML 課綱">下載課綱</button></div>
+</template>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一起合作｜Bob 的護理研究室</title>
+<meta name="description" content="邀請 Bob 授課、討論研究合作或開發護理工具。">
+<link rel="preload" as="image" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="preload" as="font" href="/personal-website/nursing-lab/serif.woff" type="font/woff" crossorigin>
+
+<link rel="stylesheet" href="/personal-website/nursing-lab/site.css">
+<link rel="icon" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="stylesheet" href="/personal-website/nursing-lab/edition.css"><link rel="stylesheet" href="/personal-website/nursing-lab/pages.css">
+<script defer src="/personal-website/nursing-lab/navigation.js"></script>
+<script defer src="/personal-website/nursing-lab/routes.js"></script>
+<script defer src="/personal-website/nursing-lab/agenda.js"></script>
+<script defer src="/personal-website/nursing-lab/planner.js"></script>
+<script defer src="/personal-website/nursing-lab/research.js"></script>
+<script defer src="/personal-website/nursing-lab/cases.js"></script>
+<script defer src="/personal-website/nursing-lab/edition.js"></script>
+<script defer src="/personal-website/nursing-lab/contact.js"></script>
+<script defer src="/personal-website/nursing-lab/motion.js"></script>
+<link rel="canonical" href="https://bobyu89.github.io/personal-website/nursing-lab/contact/">
+</head>
+<body data-section="contact" data-key="" class="inner">
+<a class="skipContent" href="#content">跳至主要內容</a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+<a href="/personal-website/nursing-lab/" class="brand" aria-label="Bob 的護理研究室，回到首頁"><img id="signature" width="530" height="404" alt="" src="/personal-website/nursing-lab/Bob-Yu-C.png" fetchpriority="high"><span>Bob 的護理研究室</span></a>
+<nav id="siteMenu" aria-label="主選單"><a href="/personal-website/nursing-lab/research/">研究</a><a href="/personal-website/nursing-lab/teaching/">教學</a><a href="/personal-website/nursing-lab/projects/">專案</a><a href="/personal-website/nursing-lab/contact/" aria-current="page">合作</a></nav>
+<div class="tools">
+<button id="pause" title="暫停動態" aria-label="暫停動態"><img src="/personal-website/nursing-lab/Pause.svg" alt=""></button>
+<button id="menu" aria-controls="siteMenu" aria-expanded="false" aria-label="開啟導覽"><img src="/personal-website/nursing-lab/Menu.svg" alt=""></button>
+</div>
+</header>
+<main id="content" tabindex="-1">
+<section id="contact" class="chapter" aria-labelledby="contact-title">
+<div class="spread">
+<div class="narrative">
+<div class="small">COLLABORATION</div>
+<h2 id="contact-title">一起合作</h2>
+<div class="offer"><p class="lead"></p><a class="exampleLink" href="/personal-website/nursing-lab/teaching/#teach/first-ai"></a></div>
+<div class="bring" aria-live="polite"><h3></h3><p></p><p></p></div>
+<div class="identity"><img src="/personal-website/nursing-lab/Bob-Yu-C.png" alt="" class="finalmark">
+<div><h3>Bob</h3><p>護理師・跨領域研究者</p></div></div>
+</div>
+<div class="scene letter">
+<div class="topics" role="group" aria-label="合作類型"><button aria-pressed="true">邀請授課</button><button aria-pressed="false">研究合作</button><button aria-pressed="false">系統開發</button></div>
+<div class="brief" aria-live="polite"><p></p><a class="exampleLink" href="/personal-website/nursing-lab/teaching/#teach/first-ai"></a><strong></strong><button class="planText" data-plan="contact">規劃一堂課</button><button id="clearFrom" hidden>移除主題</button></div>
+<label for="message">想跟 Bob 討論的事</label>
+<textarea id="message" maxlength="550" aria-describedby="privacy" rows="3"></textarea>
+<p id="privacy">請勿填入可辨識個人身分的資料。郵件須由你確認後寄出。</p>
+<div class="actions"><a id="compose" class="primary" href="mailto:bobyu89@gmail.com">開啟郵件草稿</a><button id="copy">複製草稿</button></div>
+<div class="email"><a href="mailto:bobyu89@gmail.com">bobyu89@gmail.com</a><button id="address">複製信箱</button></div><div role="status" id="status"></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="endbar"><a href="/personal-website/nursing-lab/">Bob 的護理研究室</a><a href="/personal-website/nursing-lab/">回到首頁</a></footer>
+<dialog id="sheet" aria-labelledby="title">
+<div class="sheetTop"><button class="close" aria-label="關閉" autofocus><img alt="" src="/personal-website/nursing-lab/X.svg"></button></div>
+<article></article>
+</dialog>
+<template id="planner">
+<div class="planBody">
+<small>WORKSHOP　／　邀課提案</small>
+<h2>規劃一堂課</h2>
+<div class="pickers">
+<fieldset><legend>主題</legend><div id="planTopics"></div></fieldset>
+<fieldset><legend>對象</legend><div id="planGroup"></div></fieldset>
+<fieldset><legend>時間</legend><div id="planTime"></div></fieldset>
+</div>
+<div class="planSummary" aria-live="polite" aria-atomic="true">
+<div class="planFace" aria-hidden="true"><svg viewBox="0 0 120 120"></svg><div><b></b>分鐘</div></div>
+<div><small id="planMeta"></small><h3 id="planName"></h3><p id="planResult"></p></div>
+</div>
+<ol class="agendaRows" aria-label="建議課程流程"></ol>
+<div class="prepNote"><h3>課前準備</h3><p></p></div>
+<p class="aside">課綱供邀課討論，內容與時段由雙方確認。</p>
+</div>
+<div class="planActions"><a href="/personal-website/nursing-lab/contact/#contact/teach" data-topic="0" class="planInvite">用這份課綱邀課</a><button id="copyPlan" aria-live="polite">複製課綱</button><button id="downloadPlan" title="下載可列印的 HTML 課綱">下載課綱</button></div>
+</template>
+</body>
+</html>

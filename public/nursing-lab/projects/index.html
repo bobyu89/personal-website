@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>公開專案｜Bob 的護理研究室</title>
+<meta name="description" content="探索四個護理專案的設計取捨，試用教學、排班、文獻查核與交班工具。">
+<link rel="preload" as="image" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="preload" as="font" href="/personal-website/nursing-lab/serif.woff" type="font/woff" crossorigin>
+
+<link rel="stylesheet" href="/personal-website/nursing-lab/site.css">
+<link rel="icon" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="stylesheet" href="/personal-website/nursing-lab/edition.css"><link rel="stylesheet" href="/personal-website/nursing-lab/pages.css">
+<script defer src="/personal-website/nursing-lab/navigation.js"></script>
+<script defer src="/personal-website/nursing-lab/forms.js"></script>
+<script defer src="/personal-website/nursing-lab/routes.js"></script>
+<script defer src="/personal-website/nursing-lab/cases.js"></script>
+<script defer src="/personal-website/nursing-lab/case-view.js"></script>
+<script defer src="/personal-website/nursing-lab/motion.js"></script>
+<link rel="canonical" href="https://bobyu89.github.io/personal-website/nursing-lab/projects/">
+</head>
+<body data-section="projects" data-key="" class="inner">
+<a class="skipContent" href="#content">跳至主要內容</a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+<a href="/personal-website/nursing-lab/" class="brand" aria-label="Bob 的護理研究室，回到首頁"><img id="signature" width="530" height="404" alt="" src="/personal-website/nursing-lab/Bob-Yu-C.png" fetchpriority="high"><span>Bob 的護理研究室</span></a>
+<nav id="siteMenu" aria-label="主選單"><a href="/personal-website/nursing-lab/research/">研究</a><a href="/personal-website/nursing-lab/teaching/">教學</a><a href="/personal-website/nursing-lab/projects/" aria-current="page">專案</a><a href="/personal-website/nursing-lab/contact/">合作</a></nav>
+<div class="tools">
+<button id="pause" title="暫停動態" aria-label="暫停動態"><img src="/personal-website/nursing-lab/Pause.svg" alt=""></button>
+<button id="menu" aria-controls="siteMenu" aria-expanded="false" aria-label="開啟導覽"><img src="/personal-website/nursing-lab/Menu.svg" alt=""></button>
+</div>
+</header>
+<main id="content" tabindex="-1">
+<section id="work" class="chapter" aria-labelledby="work-title">
+<div class="spread">
+<div class="narrative">
+<div class="small">PROJECTS</div>
+<h2 id="work-title">公開專案</h2>
+<div class="projectText" aria-live="polite" aria-atomic="true">
+<div><small>臨床教育　／　遊戲原型</small>
+<h3>霧港公會</h3><p>聽到個案說「吃不下」，下一句該問什麼？在回合制遊戲裡，專科護理師學員從主訴追查線索，練習說明每一步判斷的理由。</p>
+<a href="https://github.com/bobyu89/np-games1" target="_blank" rel="noopener">查看 GitHub 專案</a></div>
+<div hidden><small>護理管理　／　團隊展示</small>
+<h3>班守 ShiftGuard</h3><p>同事臨時請假，誰能補班？班守把資格、班距和替補理由放在一起，讓主管看清楚有哪些選項，再決定如何調度。</p>
+<a href="https://bobyu89.github.io/nursing-agent/" target="_blank" rel="noopener">開啟排班展示</a></div>
+<div hidden><small>研究工具　／　Zotero 外掛</small>
+<h3>ZotMax</h3><p>寫到文獻探討時，還記得那句話是從哪篇讀來的嗎？把原文劃記、研究設計、評讀和 AI 筆記留在同一篇文獻下，方便回頭核對。</p>
+<a href="https://bobyu89.github.io/ZotMax/" target="_blank" rel="noopener">查看安裝指南</a></div>
+<div hidden><small>臨床工作　／　互動清單</small>
+<h3>ISBAR 交班小抄</h3><p>交班時突然被打斷，回來還記得講到哪裡嗎？逐項勾選已經說明的內容，保留進度，無須輸入病人資料。</p>
+<a href="https://github.com/bobyu89/isbar-demo" target="_blank" rel="noopener">查看 GitHub 專案</a></div>
+</div>
+<a class="textAction" id="toCasebook" href="/personal-website/nursing-lab/projects/harbour/">讀霧港公會的設計手記</a><br class="folioBreak"><button class="inspect" type="button">預覽專案</button><a class="discuss" href="/personal-website/nursing-lab/contact/#project/harbour">討論類似需求</a>
+</div>
+<div class="scene showcase"><button class="artworkButton" aria-label="開啟霧港公會預覽">
+<canvas class="lattice" width="960" height="900" aria-hidden="true"></canvas></button>
+</div>
+<div class="selector" role="group" aria-label="選擇公開專案">
+<button aria-pressed="true">霧港公會</button><button aria-pressed="false">班守</button><button aria-pressed="false">ZotMax</button><button aria-pressed="false">交班小抄</button>
+</div></div>
+</section>
+</main>
+<footer class="endbar"><a href="/personal-website/nursing-lab/">Bob 的護理研究室</a><a href="/personal-website/nursing-lab/contact/">討論合作</a></footer>
+<dialog id="sheet" aria-labelledby="title">
+<div class="sheetTop"><button class="close" aria-label="關閉" autofocus><img alt="" src="/personal-website/nursing-lab/X.svg"></button></div>
+<article></article>
+</dialog>
+<template id="examine">
+<div class="caseHead"><small></small><h2></h2></div>
+<div class="caseBody">
+<div class="caseDemo">
+<div class="demoKicker"></div><h3></h3>
+<div class="interaction"></div>
+<p class="caseDisclaimer"></p>
+</div>
+<div class="caseBrief">
+<h3></h3><p class="caseText"></p>
+<h3>試用時，你想先看什麼？</h3>
+<div class="pilotChoices" role="group" aria-label="選擇評估重點"></div>
+<p class="pilotNote" role="status"></p>
+<a href="/personal-website/nursing-lab/contact/#contact/develop" data-topic="2" class="caseInvite">討論這個需求</a>
+<div class="caseLinks"></div>
+</div>
+</div>
+<div class="switchCases" role="group" aria-label="試用其他專案">
+<button>霧港公會</button><button>班守</button><button>ZotMax</button><button>交班小抄</button>
+</div>
+</template>
+<template id="demo-harbour">
+<div class="dialogue"><b>模擬個案</b><p>「這兩天，東西都吃不太下。」</p></div>
+<div class="questChoices"><strong>你會先問哪一句？</strong>
+<button>是不是最近沒胃口？</button>
+<button>吃東西的時候，有什麼感覺？</button></div>
+<div class="questReply" aria-live="polite"></div>
+<details class="actual"><summary>查看原型的四幕畫面</summary>
+<div class="screens"><div class="folioSlide"><img src="/personal-website/nursing-lab/quest.jpg" alt="霧港公會的臨床對話原型"></div>
+<div class="slideCtrl"><button aria-label="上一幕">上一幕</button><span role="status"></span><button aria-label="下一幕">下一幕</button></div>
+<a href="/personal-website/nursing-lab/quest.jpg" target="_blank" rel="noopener">開啟完整原圖</a></div></details>
+</template>
+<template id="demo-shiftguard">
+<div class="guardInfo"><img src="/personal-website/nursing-lab/guard.svg" alt="班守吉祥物守守"><p>晚班缺一人。試著切換同事 B 的回覆，看看還有哪些人可以聯絡。</p></div>
+<div class="rosterChoices" role="group" aria-label="同事 B 的回覆"><button>尚未回覆</button><button>無法出勤</button></div>
+<div class="rosterTable"></div>
+<p class="demoResult" role="status"></p>
+</template>
+<template id="demo-zotmax">
+<div class="citation"><b>練習筆記　／　第 6 頁</b><p>「受訪的護理師表示，使用清單後交班更順暢。」</p></div>
+<div class="claimChoices" role="group" aria-label="選擇筆記的結論"><strong>哪句話可以寫進文獻整理？</strong>
+<button>清單縮短了交班時間。</button>
+<button>受訪者覺得交班更順暢。</button></div>
+<div class="claimResult" aria-live="polite"></div>
+<details class="actual"><summary>查看 ZotMax 筆記畫面</summary>
+<div class="paper"><div class="zoomNote" tabindex="0" aria-label="左右捲動查看筆記細節"><img src="/personal-website/nursing-lab/note.png" alt="ZotMax 的文獻筆記與劃記欄位"></div><button id="enlarge">放大筆記</button><a href="/personal-website/nursing-lab/note.png" target="_blank" rel="noopener">開啟原圖</a></div></details>
+</template>
+<template id="demo-isbar">
+<div class="handoffList">
+<p class="handoffHint">勾選已說明的項目。試著在中途接一通電話。</p>
+<div class="checkRows"></div>
+<div class="resumeStatus" role="status"></div>
+<div class="handoffControls"><button class="interrupt">模擬來電</button><button class="resetList">重新練習</button></div>
+</div>
+<div class="interrupted" hidden>
+<svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="36" cy="36" r="34" opacity=".25"/><path d="M23 18q-10 4 2 19t22 16q6 0 7-9l-10-5-5 5q-8-3-12-12l5-5-5-10Z"/><path d="M41 24q7 1 8 8M40 17q14 1 16 16"/></svg>
+<h4>交班暫停</h4><p>同事來電確認會議時間。通話結束後，你還記得要從哪一項接續嗎？</p>
+<button class="resume">回到交班清單</button></div>
+</template>
+</body>
+</html>

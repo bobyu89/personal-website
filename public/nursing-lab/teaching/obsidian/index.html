@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>讓下一位讀者找得回原文｜Bob 的護理研究室</title>
+<meta name="description" content="用 Zotero 留下文獻定位，再把原話、評讀和待查問題寫進 Obsidian。交換筆記，請同伴從每一句話找回原文。">
+<link rel="preload" as="image" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="preload" as="font" href="/personal-website/nursing-lab/serif.woff" type="font/woff" crossorigin>
+
+<link rel="stylesheet" href="/personal-website/nursing-lab/site.css">
+<link rel="icon" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="stylesheet" href="/personal-website/nursing-lab/edition.css"><link rel="stylesheet" href="/personal-website/nursing-lab/pages.css">
+<script defer src="/personal-website/nursing-lab/navigation.js"></script>
+<script defer src="/personal-website/nursing-lab/classroom.js"></script>
+<script defer src="/personal-website/nursing-lab/routes.js"></script>
+<script defer src="/personal-website/nursing-lab/agenda.js"></script>
+<script defer src="/personal-website/nursing-lab/planner.js"></script>
+<script defer src="/personal-website/nursing-lab/motion.js"></script>
+<link rel="stylesheet" href="/personal-website/nursing-lab/classroom.css">
+<script defer src="/personal-website/nursing-lab/rehearsal.js"></script>
+<link rel="canonical" href="https://bobyu89.github.io/personal-website/nursing-lab/teaching/obsidian/">
+</head>
+<body data-section="teaching" data-key="obsidian" class="inner">
+<a class="skipContent" href="#content">跳至主要內容</a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+<a href="/personal-website/nursing-lab/" class="brand" aria-label="Bob 的護理研究室，回到首頁"><img id="signature" width="530" height="404" alt="" src="/personal-website/nursing-lab/Bob-Yu-C.png" fetchpriority="high"><span>Bob 的護理研究室</span></a>
+<nav id="siteMenu" aria-label="主選單"><a href="/personal-website/nursing-lab/research/">研究</a><a href="/personal-website/nursing-lab/teaching/" aria-current="page">教學</a><a href="/personal-website/nursing-lab/projects/">專案</a><a href="/personal-website/nursing-lab/contact/">合作</a></nav>
+<div class="tools">
+<button id="pause" title="暫停動態" aria-label="暫停動態"><img src="/personal-website/nursing-lab/Pause.svg" alt=""></button>
+<button id="menu" aria-controls="siteMenu" aria-expanded="false" aria-label="開啟導覽"><img src="/personal-website/nursing-lab/Menu.svg" alt=""></button>
+</div>
+</header>
+<main id="content" tabindex="-1">
+
+<section class="edition page detail classroom" aria-labelledby="pageTitle">
+<div class="crumb"><a href="/personal-website/nursing-lab/teaching/#teach/obsidian">教學與工作坊</a>　／　課堂體驗</div>
+<div class="lessonHead"><h1 id="pageTitle">讓下一位讀者找得回原文</h1><nav class="editionNav" aria-label="切換課堂體驗"><a href="/personal-website/nursing-lab/teaching/reasoning/">臨床推理</a><a href="/personal-website/nursing-lab/teaching/first-ai/">AI 查核</a><a href="/personal-website/nursing-lab/teaching/obsidian/" aria-current="page">研究筆記</a><a href="/personal-website/nursing-lab/teaching/first-tool/">護理工具</a></nav></div>
+<div id="rehearsal" class="folioPaper" tabindex="-1">
+<div class="taskSide">
+<div class="eyebrow">模擬文獻 A　／　第 6 頁</div>
+<blockquote>「受訪者表示，使用清單後，交班進行得更順暢。」</blockquote>
+<p>你在 Obsidian 寫下「交班清單有效縮短交班時間」。</p>
+<div id="extraClue" hidden><div class="eyebrow">模擬文獻 B　／　第 9 頁</div><p>「本次僅訪談願意持續使用工具的人。」</p></div>
+<p class="fiction">自編練習，僅供課堂討論。</p>
+</div>
+<div class="solutionSide">
+<div class="roundHead"><span class="eyebrow" id="round">第一輪</span><div class="labMeter" aria-hidden="true"><i></i><i></i></div></div>
+<h2 id="prompt" tabindex="-1">讀書會要引用這句話，先留下什麼？</h2>
+<div class="decide" role="group" aria-labelledby="prompt"><button aria-pressed="false">加上「交班效率」和「節省時間」標籤。</button><button aria-pressed="false">把第 6 頁的原句和自己的解讀分行寫。</button></div>
+<div id="advice" role="status" aria-atomic="true"></div>
+<div id="result" hidden><h3>參考成品</h3><p></p></div>
+<div class="labActions">
+<button class="inkButton" id="advance" hidden>看下一條線索</button>
+<button class="textAction" id="retry" hidden>重新練習</button>
+</div>
+<div id="recordStatus" role="status"></div>
+<textarea readonly id="manualRecord" hidden aria-label="手動複製練習紀錄"></textarea>
+</div>
+</div>
+<div class="inviteStrip"><div><div class="eyebrow">邀請 Bob 授課</div><h2>從文獻劃記到研究筆記</h2><p>用 Zotero 留下文獻定位，再把原話、評讀和待查問題寫進 Obsidian。交換筆記，請同伴從每一句話找回原文。</p></div>
+<div><button class="inkButton" data-plan="current">選擇對象與時長</button><a class="textAction" href="/personal-website/nursing-lab/contact/#lesson/obsidian">直接討論邀課</a></div></div>
+<div class="classResources"><details id="worked"><summary>看完整示範與第二題</summary>
+<div class="folioPaper"><div class="taskSide"><div class="eyebrow">課堂示範</div><p>我會先請兩個人交換筆記。一個人只能看筆記，另一個人拿著文獻。兩人能找到同一句話嗎？</p><blockquote>模擬文獻 A，第 6 頁，結果段
+「受訪者表示，使用清單後，交班進行得更順暢。」
+
+原筆記｜交班清單有效縮短交班時間。</blockquote><p>將頁碼、原句與自己的想法拆開，寫成一則適合放進 Obsidian 的筆記。</p></div>
+<div class="solutionSide"><div class="eyebrow">示範成品</div><dl><dt>來源與定位</dt><dd>模擬文獻 A｜結果段，第 6 頁。實際閱讀時，這裡放 Zotero 劃記連結。</dd><dt>原文摘錄</dt><dd>「受訪者表示，使用清單後，交班進行得更順暢。」</dd><dt>我的評讀</dt><dd>這句話支持的是受訪者的感受。若要談耗時，還得查研究方法和計時結果。</dd></dl><h4>我會這樣給回饋</h4><p>可以試著把自己的評論整行遮掉。留下來的文字要能讓同學知道，哪一句是研究參與者的經驗。</p></div></div>
+<div class="practiceAgain"><div><strong>換你試試</strong><p>模擬文獻 B 第 9 頁寫著「僅訪談願意持續使用工具的人」。和文獻 A 一起整理時，可以說所有人都喜歡清單嗎？</p><details><summary>看參考解法</summary><p>不行。A 只呈現受訪者對流程的感受。B 的招募方式又可能漏掉停用者。可把「停用的原因」另列為待查問題。</p></details></div></div></details>
+<a class="textAction" download="Bob-obsidian.html" href="/personal-website/nursing-lab/sheets/obsidian.html">下載可列印講義</a><a class="textAction" href="https://bobyu89.github.io/personal-website/workshop/obsidian/" target="_blank" rel="noopener">學習森林的研究筆記課</a></div>
+<div class="continue"><span>下一堂</span><a class="textAction" href="/personal-website/nursing-lab/teaching/first-tool/">交班到一半被打斷，回來先看哪裡？</a></div></section></main>
+<footer class="endbar"><a href="/personal-website/nursing-lab/">Bob 的護理研究室</a><a href="/personal-website/nursing-lab/contact/">討論合作</a></footer>
+<dialog id="sheet" aria-labelledby="title">
+<div class="sheetTop"><button class="close" aria-label="關閉" autofocus><img alt="" src="/personal-website/nursing-lab/X.svg"></button></div>
+<article></article>
+</dialog>
+<template id="planner">
+<div class="planBody">
+<small>WORKSHOP　／　邀課提案</small>
+<h2>規劃一堂課</h2>
+<div class="pickers">
+<fieldset><legend>主題</legend><div id="planTopics"></div></fieldset>
+<fieldset><legend>對象</legend><div id="planGroup"></div></fieldset>
+<fieldset><legend>時間</legend><div id="planTime"></div></fieldset>
+</div>
+<div class="planSummary" aria-live="polite" aria-atomic="true">
+<div class="planFace" aria-hidden="true"><svg viewBox="0 0 120 120"></svg><div><b></b>分鐘</div></div>
+<div><small id="planMeta"></small><h3 id="planName"></h3><p id="planResult"></p></div>
+</div>
+<ol class="agendaRows" aria-label="建議課程流程"></ol>
+<div class="prepNote"><h3>課前準備</h3><p></p></div>
+<p class="aside">課綱供邀課討論，內容與時段由雙方確認。</p>
+</div>
+<div class="planActions"><a href="/personal-website/nursing-lab/contact/#contact/teach" data-topic="0" class="planInvite">用這份課綱邀課</a><button id="copyPlan" aria-live="polite">複製課綱</button><button id="downloadPlan" title="下載可列印的 HTML 課綱">下載課綱</button></div>
+</template>
+</body>
+</html>

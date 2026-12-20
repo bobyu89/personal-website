@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>交班被打斷，回來先看哪裡？｜Bob 的護理研究室</title>
+<meta name="description" content="從一個重複操作開始，畫出兩種做法，交給同伴走一次。把節省的操作、漏掉的步驟與額外核對一起記下來。">
+<link rel="preload" as="image" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="preload" as="font" href="/personal-website/nursing-lab/serif.woff" type="font/woff" crossorigin>
+
+<link rel="stylesheet" href="/personal-website/nursing-lab/site.css">
+<link rel="icon" href="/personal-website/nursing-lab/Bob-Yu-C.png">
+<link rel="stylesheet" href="/personal-website/nursing-lab/edition.css"><link rel="stylesheet" href="/personal-website/nursing-lab/pages.css">
+<script defer src="/personal-website/nursing-lab/navigation.js"></script>
+<script defer src="/personal-website/nursing-lab/classroom.js"></script>
+<script defer src="/personal-website/nursing-lab/routes.js"></script>
+<script defer src="/personal-website/nursing-lab/agenda.js"></script>
+<script defer src="/personal-website/nursing-lab/planner.js"></script>
+<script defer src="/personal-website/nursing-lab/motion.js"></script>
+<link rel="stylesheet" href="/personal-website/nursing-lab/classroom.css">
+<script defer src="/personal-website/nursing-lab/rehearsal.js"></script>
+<link rel="canonical" href="https://bobyu89.github.io/personal-website/nursing-lab/teaching/first-tool/">
+</head>
+<body data-section="teaching" data-key="first-tool" class="inner">
+<a class="skipContent" href="#content">跳至主要內容</a>
+<div id="progress" aria-hidden="true"></div>
+<header>
+<a href="/personal-website/nursing-lab/" class="brand" aria-label="Bob 的護理研究室，回到首頁"><img id="signature" width="530" height="404" alt="" src="/personal-website/nursing-lab/Bob-Yu-C.png" fetchpriority="high"><span>Bob 的護理研究室</span></a>
+<nav id="siteMenu" aria-label="主選單"><a href="/personal-website/nursing-lab/research/">研究</a><a href="/personal-website/nursing-lab/teaching/" aria-current="page">教學</a><a href="/personal-website/nursing-lab/projects/">專案</a><a href="/personal-website/nursing-lab/contact/">合作</a></nav>
+<div class="tools">
+<button id="pause" title="暫停動態" aria-label="暫停動態"><img src="/personal-website/nursing-lab/Pause.svg" alt=""></button>
+<button id="menu" aria-controls="siteMenu" aria-expanded="false" aria-label="開啟導覽"><img src="/personal-website/nursing-lab/Menu.svg" alt=""></button>
+</div>
+</header>
+<main id="content" tabindex="-1">
+
+<section class="edition page detail classroom" aria-labelledby="pageTitle">
+<div class="crumb"><a href="/personal-website/nursing-lab/teaching/#teach/first-tool">教學與工作坊</a>　／　課堂體驗</div>
+<div class="lessonHead"><h1 id="pageTitle">交班被打斷，回來先看哪裡？</h1><nav class="editionNav" aria-label="切換課堂體驗"><a href="/personal-website/nursing-lab/teaching/reasoning/">臨床推理</a><a href="/personal-website/nursing-lab/teaching/first-ai/">AI 查核</a><a href="/personal-website/nursing-lab/teaching/obsidian/">研究筆記</a><a href="/personal-website/nursing-lab/teaching/first-tool/" aria-current="page">護理工具</a></nav></div>
+<div id="rehearsal" class="folioPaper" tabindex="-1">
+<div class="taskSide">
+<div class="eyebrow">介面試用　／　虛構流程</div>
+<blockquote>「都已經寫在紀錄裡，我只想記住講到哪了。」</blockquote>
+<p>交班順序為確認、現況、背景、評估、建議。現在先說了「確認」，接著跳到「背景」。</p>
+<div id="extraClue" hidden><div class="eyebrow">回來後核對進度</div><p>確認　✓　　 現況　□　　 背景　✓
+評估　□　　 建議　□</p></div>
+<p class="fiction">自編練習，僅供課堂討論。</p>
+</div>
+<div class="solutionSide">
+<div class="roundHead"><span class="eyebrow" id="round">第一輪</span><div class="labMeter" aria-hidden="true"><i></i><i></i></div></div>
+<h2 id="prompt" tabindex="-1">同事臨時打斷你，你想用哪個做法？</h2>
+<div class="decide" role="group" aria-labelledby="prompt"><button aria-pressed="false">按一次書籤，記住剛說完「背景」。</button><button aria-pressed="false">勾選說完的「確認」和「背景」。</button></div>
+<div id="advice" role="status" aria-atomic="true"></div>
+<div id="result" hidden><h3>參考成品</h3><p></p></div>
+<div class="labActions">
+<button class="inkButton" id="advance" hidden>看下一條線索</button>
+<button class="textAction" id="retry" hidden>重新練習</button>
+</div>
+<div id="recordStatus" role="status"></div>
+<textarea readonly id="manualRecord" hidden aria-label="手動複製練習紀錄"></textarea>
+</div>
+</div>
+<div class="inviteStrip"><div><div class="eyebrow">邀請 Bob 授課</div><h2>做一個少抄一次的護理工具</h2><p>從一個重複操作開始，畫出兩種做法，交給同伴走一次。把節省的操作、漏掉的步驟與額外核對一起記下來。</p></div>
+<div><button class="inkButton" data-plan="current">選擇對象與時長</button><a class="textAction" href="/personal-website/nursing-lab/contact/#lesson/first-tool">直接討論邀課</a></div></div>
+<div class="classResources"><details id="worked"><summary>看完整示範與第二題</summary>
+<div class="folioPaper"><div class="taskSide"><div class="eyebrow">課堂示範</div><p>用一張紙畫出五個交班項目。請同伴說到一半先停下，打岔問他別的事，再請他繼續。</p><blockquote>需求訪談練習｜「資料都有，我只是忘了說到哪一段。再開一個地方輸入，我真的沒時間。」</blockquote><p>在既有紀錄之外，你願意留下哪一個資訊？把第一版縮到同伴拿起來就能試。</p></div>
+<div class="solutionSide"><div class="eyebrow">示範成品</div><dl><dt>保留的資訊</dt><dd>只標出哪一段已說明，不複製任何個案資料。</dd><dt>紙上原型</dt><dd>☑ 確認　☐ 現況　☑ 背景　☐ 評估　☐ 建議。恢復時標出第一個未勾選的「現況」。</dd><dt>怎麼驗收</dt><dd>讓同伴跳過現況再被打斷。回來後觀察能否補上現況，記下重講的段落和額外點擊。</dd></dl><h4>我會這樣給回饋</h4><p>如果同伴一邊交班、一邊找按鈕，勾選也可能成為負擔。試著拿掉一個操作，再走一次相同情境。</p></div></div>
+<div class="practiceAgain"><div><strong>換你試試</strong><p>同伴只想在被打斷時做一次記號。你會怎麼改？下一輪要觀察什麼？</p><details><summary>看參考解法</summary><p>可試做「停在這裡」的書籤，和逐項勾選版比較。書籤操作較少，但可能漏掉先前跳過的段落，所以兩輪都要檢查遺漏。</p></details></div></div></details>
+<a class="textAction" download="Bob-first-tool.html" href="/personal-website/nursing-lab/sheets/first-tool.html">下載可列印講義</a><a class="textAction" href="https://bobyu89.github.io/personal-website/workshop/first-tool/" target="_blank" rel="noopener">學習森林的七天實作</a></div>
+<div class="continue"><span>下一堂</span><a class="textAction" href="/personal-website/nursing-lab/teaching/reasoning/">如果先把 AI 的答案蓋起來呢？</a></div></section></main>
+<footer class="endbar"><a href="/personal-website/nursing-lab/">Bob 的護理研究室</a><a href="/personal-website/nursing-lab/contact/">討論合作</a></footer>
+<dialog id="sheet" aria-labelledby="title">
+<div class="sheetTop"><button class="close" aria-label="關閉" autofocus><img alt="" src="/personal-website/nursing-lab/X.svg"></button></div>
+<article></article>
+</dialog>
+<template id="planner">
+<div class="planBody">
+<small>WORKSHOP　／　邀課提案</small>
+<h2>規劃一堂課</h2>
+<div class="pickers">
+<fieldset><legend>主題</legend><div id="planTopics"></div></fieldset>
+<fieldset><legend>對象</legend><div id="planGroup"></div></fieldset>
+<fieldset><legend>時間</legend><div id="planTime"></div></fieldset>
+</div>
+<div class="planSummary" aria-live="polite" aria-atomic="true">
+<div class="planFace" aria-hidden="true"><svg viewBox="0 0 120 120"></svg><div><b></b>分鐘</div></div>
+<div><small id="planMeta"></small><h3 id="planName"></h3><p id="planResult"></p></div>
+</div>
+<ol class="agendaRows" aria-label="建議課程流程"></ol>
+<div class="prepNote"><h3>課前準備</h3><p></p></div>
+<p class="aside">課綱供邀課討論，內容與時段由雙方確認。</p>
+</div>
+<div class="planActions"><a href="/personal-website/nursing-lab/contact/#contact/teach" data-topic="0" class="planInvite">用這份課綱邀課</a><button id="copyPlan" aria-live="polite">複製課綱</button><button id="downloadPlan" title="下載可列印的 HTML 課綱">下載課綱</button></div>
+</template>
+</body>
+</html>
