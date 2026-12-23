@@ -5,6 +5,7 @@ import Copy from "../../../components/guide/Copy.astro";
 import Shots from "../../../components/guide/Shots.astro";
 import GTable from "../../../components/guide/Table.astro";
 import ModelPicker from "../../../components/guide/ModelPicker.astro";
+import { chapterArt } from "../../../components/guide/scenes";
 import { fmt } from "../../../components/guide/fmt";
 import { chapters, guide, parts, type Chapter } from "../../../data/claude-guide";
 
@@ -19,7 +20,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const root = `${base}claude-guide/`;
 const link = (h: string) => (/^https?:/.test(h) ? h : base + h);
 const f = (s: string) => fmt(s, base);
-const illustrated = c.no === 5;
+const scene = chapterArt[c.no];
+if (!scene) throw new Error(`第 ${c.no} 章缺少開場插畫`);
 const art = `${base}img/claude-guide-art/`;
 const at = chapters.findIndex((x) => x.no === c.no);
 const prev = chapters[at - 1];
@@ -28,12 +30,12 @@ const part = parts.find((p) => p.id === c.part)!;
 ---
 
 <Base title={`${c.no}. ${c.title}｜${guide.title}`} current="ai" description={`${guide.title}第 ${c.no} 章：${c.sub}。做完會有：${c.output}`}>
-  <div class:list={["wrap page", illustrated && "fieldbook"]} data-guide-ui data-guide={guide.key} data-ch={String(c.no)}>
-    <p class="crumb"><a href={root}>← 回攻略目錄</a>{illustrated && <a href="#steps">跳到步驟 ↓</a>}</p>
+  <div class="wrap page fieldbook" data-guide-ui data-guide={guide.key} data-ch={String(c.no)}>
+    <p class="crumb"><a href={root}>← 回攻略目錄</a><a href="#steps">跳到步驟 ↓</a></p>
     <header class="head">
       <p class="eyebrow">{part.name}・第 {c.no} 章</p>
       <h1>{c.title}</h1>
-      {illustrated && <img class="scene" src={`${art}verify.webp`} alt="熊用放大鏡查原文，兔子在衛教單上圈出要確認的句子" width="1024" height="518" fetchpriority="high" />}
+      <img class="scene" src={`${art}${scene.file}.webp`} alt={scene.alt} width="1024" height="512" fetchpriority="high" />
       <p class="goal" set:html={f(c.goal)} />
       <dl class="facts">
         <div><dt>這章做出</dt><dd set:html={f(c.output)} /></div>
@@ -42,7 +44,7 @@ const part = parts.find((p) => p.id === c.part)!;
       </dl>
     </header>
 
-    <nav class="toc card" id={illustrated ? "steps" : undefined} aria-label="這一章的步驟">
+    <nav class="toc card" id="steps" aria-label="這一章的步驟">
       <p><b>這章的步驟</b><span data-prog>已完成 0／{c.steps.length}</span></p>
       <ol>{c.steps.map((s, i) => <li><a href={`#s${i + 1}`}>{s.title}</a></li>)}</ol>
     </nav>
@@ -59,11 +61,11 @@ const part = parts.find((p) => p.id === c.part)!;
     {
       c.steps.map((s, i) => (
         <article class="card step" id={`s${i + 1}`}>
-          {illustrated && i === 5 && <img class="scene" src={`${art}lookup.webp`} width="1024" height="506" loading="lazy" alt="狗從索引櫃找出書目卡，對照手裡的書" />}
+          {scene.beforeStep?.[i + 1] && <img class="scene" src={`${art}${scene.beforeStep[i + 1].file}.webp`} width="1024" height="506" loading="lazy" alt={scene.beforeStep[i + 1].alt} />}
           <div class="step-h">
             <small>步驟 {i + 1}</small>
             <label class="done"><input type="checkbox" data-step={`${c.no}-${i + 1}`} />做完了</label>
-            <h2>{s.title}</h2>
+            <h2>{s.title.split(/(?<=，)/).map((phrase) => <span>{phrase}</span>)}</h2>
           </div>
           {s.why && <p class="why" set:html={f(s.why)} />}
           {s.do.length > 0 && <ol class:list={["do", s.do.some((x) => /^[①-⑨]/.test(x)) && "marked"]}>{s.do.map((t) => <li class={/^[①-⑨]/.test(t) ? "mk" : undefined} set:html={f(t)} />)}</ol>}
@@ -73,7 +75,7 @@ const part = parts.find((p) => p.id === c.part)!;
           {s.note && <p class="note" set:html={f(s.note)} />}
           {s.warn && <p class="warn" set:html={f(s.warn)} />}
           {s.link && <p class="lnk"><a href={link(s.link.href)} target={/^https?:/.test(s.link.href) ? "_blank" : undefined} rel="noopener">{s.link.label}{/^https?:/.test(s.link.href) && " ↗"}</a></p>}
-          {illustrated && <a class="back-steps" href="#steps">回到步驟清單 ↑</a>}
+          <a class="back-steps" href="#steps">回到步驟清單 ↑</a>
         </article>
       ))
     }
@@ -84,7 +86,7 @@ const part = parts.find((p) => p.id === c.part)!;
     </section>
 
     <section class="part">
-      {illustrated && <img class="scene" src={`${art}finish.webp`} width="1024" height="501" loading="lazy" alt="三位夥伴完成查證，兔子舉起打勾的紀錄" />}
+      {scene.finish && <img class="scene" src={`${art}${scene.finish.file}.webp`} width="1024" height="501" loading="lazy" alt={scene.finish.alt} />}
       <h2>自己檢查</h2>
       <ul class="check card">{c.check.map((t) => <li set:html={f(t)} />)}</ul>
     </section>

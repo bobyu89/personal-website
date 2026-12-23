@@ -38,7 +38,7 @@
   overflow-wrap: anywhere;
 }
 
-/* 圖解試讀只套用到第 5 章。保留截圖、紅色索引及其他章節的原樣。 */
+/* 森林繪本版面共用於 18 章、提示詞總表與常見問答。保留操作截圖和紅色索引。 */
 .page.fieldbook[data-guide-ui] {
   --g-width: 52rem;
   --g-radius: 4px;
@@ -132,10 +132,13 @@
 .fieldbook.page[data-guide-ui] .gt tbody th small { font-size: 1.08rem }
 @media (max-width: 45.99rem) {
   .fieldbook.page[data-guide-ui] .facts div { display: grid; grid-template-columns: 4.6rem 1fr; gap: .6rem }
+  .fieldbook.page[data-guide-ui][data-ch="5"] #s4 .gt { --label-width: 6.8rem }
+  .fieldbook.page[data-guide-ui][data-ch="5"] #s4 .gt th small { white-space: nowrap }
+  .fieldbook.page[data-guide-ui][data-ch="5"] #s8 .step-h h2 span { display: block }
   .fieldbook.page[data-guide-ui] .gt tr { border: none; border-radius: 0; background: transparent; margin-bottom: 1.25rem }
   .fieldbook.page[data-guide-ui] .gt tbody th { display: flex; gap: .6rem; padding: .5rem 0; color: var(--rust-deep); background: none; border-bottom: 1px solid #b48d50 }
-  .fieldbook.page[data-guide-ui] .gt th small { flex: 0 0 5.7rem }
-  .fieldbook.page[data-guide-ui] .gt td { grid-template-columns: 5.7rem minmax(0,1fr); padding-inline: 0 }
+  .fieldbook.page[data-guide-ui] .gt th small { flex: 0 0 var(--label-width, 5.7rem) }
+  .fieldbook.page[data-guide-ui] .gt td { grid-template-columns: var(--label-width, 5.7rem) minmax(0,1fr); padding-inline: 0 }
   .fieldbook.page[data-guide-ui] .cb-h { flex-wrap: wrap; gap: .25rem .6rem }
   .fieldbook.page[data-guide-ui] .cb-h button { margin-left: auto }
 }
@@ -148,3 +151,20 @@
 }
 
 .fieldbook.page[data-guide-ui] .gt tbody th { font-size: 1.125rem }
+
+.fieldbook.page[data-guide-ui] .pick small { font-size: 1.08rem }
+.fieldbook.page[data-guide-ui] .head h1 { text-wrap: balance }
+.fieldbook.page.reference { max-width: var(--g-width); padding-bottom: 2rem }
+.fieldbook.page.reference .toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  column-gap: 2rem;
+  border-block: 1px solid var(--line);
+  padding-block: .75rem;
+  margin-top: 1.5rem;
+}
+.fieldbook.page.reference .toc a { padding: .55rem 0 .55rem 1.5rem; position: relative }
+.fieldbook.page.reference .toc a::before { content: "›"; position: absolute; left: .2rem; color: var(--rust-deep) }
+.fieldbook.page.reference section { margin-top: 2.5rem; scroll-margin-top: 9rem; padding-top: 1.5rem; border-top: 1px dashed #a8864f }
+.fieldbook.page.reference h2, .fieldbook.page.reference h2 a { color: var(--moss-deep) }
+.fieldbook.page.reference h3 { color: var(--rust-deep) }

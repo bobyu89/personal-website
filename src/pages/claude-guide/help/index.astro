@@ -11,49 +11,39 @@ const f = (s: string) => fmt(s, base);
 ---
 
 <Base title={`常見問答和名詞｜${guide.title}`} current="ai" description="Claude 和 Claude Code 的常見問答、名詞對照、和其他 AI 工具怎麼選、官方免費課程。">
-  <div class="wrap page" data-guide-ui>
-    <p class="crumb"><a href={root}>← 回攻略目錄</a></p>
-    <p class="eyebrow">查詢頁</p>
-    <h1>常見問答和名詞</h1>
-    <nav class="toc" aria-label="這一頁有"><a href="#faq">常見問答</a><a href="#compare">和其他工具怎麼選</a><a href="#cases">兩個真實案例</a><a href="#words">名詞對照</a><a href="#courses">官方免費課程</a></nav>
+  <div class="wrap page fieldbook reference" data-guide-ui>
+    <p class="crumb"><a href={root}>← 回攻略目錄</a><a href="#contents">跳到索引 ↓</a></p>
+    <header class="head">
+      <p class="eyebrow">查詢頁</p>
+      <h1>常見問答和名詞</h1>
+      <img class="scene" src={`${base}img/claude-guide-art/help.webp`} alt="狗拿著指南針問路，熊在森林地圖上指出方向" width="1024" height="512" fetchpriority="high" />
+    </header>
+    <nav id="contents" class="toc" aria-label="這一頁有"><a href="#faq">常見問答</a><a href="#compare">和其他工具怎麼選</a><a href="#cases">兩個真實案例</a><a href="#words">名詞對照</a><a href="#courses">官方免費課程</a></nav>
 
-    <section id="faq"><h2>常見問答</h2>{faq.map((x) => <details class="card"><summary>{x.q}</summary><p set:html={f(x.a)} /></details>)}</section>
-    <section id="compare"><h2>和其他工具怎麼選</h2><p set:html={f(compare.lead)} /><GTable t={compare.table} /><p class="note" set:html={f(compare.note)} /></section>
-    <section id="cases"><h2>兩個真實案例</h2>{cases.map((x) => <article class="card case"><h3>{x.title}</h3><p set:html={f(x.what)} /><p set:html={f(`**學到什麼：**${x.lesson}`)} /></article>)}</section>
-    <section id="words"><h2>名詞對照</h2><dl class="words">{words.map((w) => <div class="card"><dt>{w.t}<small>{w.zh}</small></dt><dd set:html={f(w.d)} /></div>)}</dl></section>
-    <section id="courses"><h2>官方免費課程和說明</h2><ul>{courses.map((c) => <li><a href={c.href} target="_blank" rel="noopener">{c.label} ↗</a><span set:html={f(c.note)} /></li>)}</ul></section>
+    <section id="faq"><h2>常見問答</h2>{faq.map((x) => <details class="card"><summary>{x.q}</summary><p set:html={f(x.a)} /></details>)}
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <section id="compare"><h2>和其他工具怎麼選</h2><p set:html={f(compare.lead)} /><GTable t={compare.table} /><p class="note" set:html={f(compare.note)} />
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <section id="cases"><h2>兩個真實案例</h2>{cases.map((x) => <article class="case"><h3>{x.title}</h3><p set:html={f(x.what)} /><p set:html={f(`**學到什麼：**${x.lesson}`)} /></article>)}
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <section id="words"><h2>名詞對照</h2><dl class="words">{words.map((w) => <div class="card"><dt>{w.t}<small>{w.zh}</small></dt><dd set:html={f(w.d)} /></div>)}</dl>
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <section id="courses"><h2>官方免費課程和說明</h2><ul>{courses.map((c) => <li><a href={c.href} target="_blank" rel="noopener">{c.label} ↗</a><span set:html={f(c.note)} /></li>)}</ul>
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
     <p class="unof">查證日 {guide.checked}。{guide.unofficial}</p>
   </div>
 </Base>
 
 <style>
-  .page {
-    max-width: 62rem;
-    padding-bottom: 2rem;
-  }
-  .crumb {
-    margin: 1.4rem 0 0.6rem;
-  }
-  h1 {
-    font-size: clamp(1.8rem, 5vw, 2.7rem);
-  }
-  .toc {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.4rem;
-  }
-  .toc a {
-    padding: 0.3rem 0;
-  }
-  section {
-    margin-top: 2.4rem;
-    scroll-margin-top: 5rem;
-  }
   h2 {
     font-size: clamp(1.4rem, 3.5vw, 1.8rem);
   }
   details {
-    padding: 0.2rem 1.1rem;
     margin-top: 0.6rem;
   }
   summary {
@@ -63,14 +53,9 @@ const f = (s: string) => fmt(s, base);
   details p {
     margin: 0 0 0.8rem;
   }
-  .note {
-    margin-top: 0.9rem;
-    padding: 0.6rem 0.9rem;
-    border-radius: 10px;
-    background: var(--g-note);
-  }
   .case {
-    padding: 1rem 1.2rem;
+    padding-block: .75rem;
+    border-top: 1px dashed var(--line);
     margin-top: 0.8rem;
   }
   .case h3 {
@@ -80,13 +65,18 @@ const f = (s: string) => fmt(s, base);
     margin: 0;
   }
   .words {
-    display: grid;
-    gap: 0.7rem;
     margin: 0;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
   .words .card {
-    padding: 0.7rem 1rem;
+    padding-block: .9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 46rem) {
+    .words .card {
+      display: grid;
+      grid-template-columns: 16rem 1fr;
+      gap: 1.2rem;
+    }
   }
   .words dt {
     font-size: 1.1rem;
@@ -94,7 +84,7 @@ const f = (s: string) => fmt(s, base);
   }
   .words small {
     margin-left: 0.6rem;
-    font-size: 0.95rem;
+    font-size: 1.08rem;
     color: var(--ink-soft);
   }
   .words dd {
