@@ -1,10 +1,11 @@
 ---
 import "../../styles/claude-guide.css";
 import Base from "../../layouts/Base.astro";
-import Pic from "../../components/Pic.astro";
 import { chapters, guide, parts } from "../../data/claude-guide";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const root = `${base}claude-guide/`;
+const art = `${base}img/claude-guide-art/`;
+const cut = guide.title.lastIndexOf(" ") + 1;
 const total = chapters.reduce((n, c) => n + c.steps.length, 0);
 const starts = [
   { t: "從來沒用過 AI", d: "先走這四章：學會交辦，也學會檢查。", n: [1, 3, 4, 5] },
@@ -17,55 +18,76 @@ const title = (n: number) => chapters.find((c) => c.no === n)?.title;
 
 <Base title={`${guide.title}｜Bob 的學習森林`} current="ai" description={`${guide.sub}。${chapters.length} 章、${total} 個步驟，寫給不會寫程式的護理師、護理教師和研究生。`}>
   <div class="wrap" data-guide-ui data-guide={guide.key}>
-    <p class="crumb"><a href={`${base}#ai`}>← 回「開始用 AI」路線</a></p>
-    <header class="head">
-      <div>
-        <p class="eyebrow">開始用 AI・自學頁</p>
-        <h1>{guide.title}</h1>
-        <p class="sub">{guide.sub}</p>
-        <p class="who">寫給不會寫程式的護理師、護理教師和研究生。整套用同一份虛構的術後衛教單當例子，跟著做，最後會有一個手機打得開的網頁。</p>
-        <p class="links">
-          <a class="btn btn-primary" href={`${root}1/`} data-go>從第 1 章開始 →</a>
-          <a class="btn btn-quiet" href={`${root}prompts/`}>提示詞全部在這</a>
-          <a class="btn btn-quiet" href={`${root}help/`}>常見問答和名詞</a>
-        </p>
-        <p class="prog" data-prog>{chapters.length} 章・{total} 個步驟</p>
+    <nav class="return" aria-label="攻略導覽">
+      <a href={`${base}#ai`}>← 回「開始用 AI」路線</a>
+      <a href="#chapters">看全部章節 ↓</a>
+    </nav>
+    <header class="opening">
+      <div class="name">
+        <p class="eyebrow">開始用 AI・森林自學手冊</p>
+        <h1><span>{guide.title.slice(0, cut).trim()}</span> {guide.title.slice(cut)}</h1>
       </div>
-      <Pic name="rabbit" alt="撐著銀杏葉的兔子，森林的引路員" size="10rem" eager />
+      <img class="painting hero" src={`${art}forest-desk.webp`} width="1440" height="720" alt="銀杏樹下，兔子和狗陪熊用筆電把手稿做成網頁" fetchpriority="high"/>
+      <div class="intro">
+        <p class="sub">{guide.sub}</p>
+        <div class="begin">
+          <a class="btn btn-primary" href={`${root}1/`} data-go>從第 1 章開始 →</a>
+          <span data-prog>{chapters.length} 章・{total} 個步驟</span>
+        </div>
+      </div>
     </header>
 
-    <section class="part">
-      <h2>你現在在哪裡？</h2>
+    <section class="routes">
+      <div>
+        <h2>你現在在哪裡？</h2>
+        <p>寫給不會寫程式的護理師、護理教師和研究生。整套用同一份虛構的術後衛教單當例子，跟著做，最後會有一個手機打得開的網頁。</p>
+        <p class="links">
+          <a href={`${root}prompts/`}>提示詞全部在這</a>
+          <a href={`${root}help/`}>常見問答和名詞</a>
+        </p>
+      </div>
       <div class="starts">
         {starts.map((s) => (
-          <div class="card">
-            <h3>{s.t}</h3>
+          <details name="route">
+            <summary>{s.t}</summary>
             <p>{s.d}</p>
             <ul>{s.n.map((n) => <li><a href={`${root}${n}/`}>{n}. {title(n)}</a></li>)}</ul>
-          </div>
+          </details>
         ))}
       </div>
     </section>
 
+    <nav id="chapters" aria-label="按篇跳讀">
+      {parts.map(p => <a href={`#part-${p.id}`}>{p.name}</a>)}
+    </nav>
     {parts.map((p) => (
-      <section class="part">
-        <h2>{p.name}</h2>
-        <p class="lead">{p.lead}</p>
+      <section class="part" id={`part-${p.id}`}>
+        <div class="part-name">
+          <h2>{p.name}</h2>
+          <p>{p.lead}</p>
+        </div>
         <ol class="chs">
           {chapters.filter((c) => c.part === p.id).map((c) => (
             <li>
-              <a class="card ch" href={`${root}${c.no}/`} data-ch={String(c.no)} data-n={String(c.steps.length)}>
-                <span class="no">{c.no}</span>
-                <span class="tx"><b>{c.title}</b><small>{c.sub}</small><small class="out">做出：{c.output.replace(/\*\*|`/g, "")}</small></span>
-                <span class="st" data-st>{c.time}</span>
+              <a class="ch" href={`${root}${c.no}/`} data-ch={String(c.no)} data-n={String(c.steps.length)}>
+                <img class="painting" src={`${art}chapter-${String(c.no).padStart(2,"0")}.webp`} width="418" height="418" alt="" loading="lazy" decoding="async"/>
+                <div class="entry">
+                  <div class="meta"><span>第 <b>{String(c.no).padStart(2, "0")}</b> 章</span><span data-st>{c.time}</span></div>
+                  <h3>{c.title}</h3>
+                </div>
+                <div class="detail">
+                  <p>{c.sub}</p>
+                  <p class="out">做出：{c.output.replace(/\*\*|`/g, "")}</p>
+                </div>
               </a>
             </li>
           ))}
         </ol>
+        <a href="#chapters" class="up">回到篇目 ↑</a>
       </section>
     ))}
 
-    <section class="card about">
+    <section class="about">
       <h2>圖片怎麼看</h2>
       <p>標「真實畫面」的，是在標示的日期實際操作拍下來的。標「示意圖」的，是照官方說明畫出按鈕的位置，樣子會和你的畫面不同，按鈕上的字以你看到的為準。</p>
       <p>功能、價格和規定的查證日是 {guide.checked}。{guide.unofficial}衛教內容是教學範例，不能取代醫療團隊的指示。</p>
@@ -99,133 +121,102 @@ const title = (n: number) => chapters.find((c) => c.no === n)?.title;
 </script>
 
 <style>
-  .crumb {
-    margin: 1.4rem 0 0.6rem;
-  }
-  .head {
-    display: grid;
-    gap: 1rem;
-    align-items: center;
-  }
-  @media (min-width: 52rem) {
-    .head {
-      grid-template-columns: 1fr auto;
-    }
-  }
-  h1 {
-    font-size: clamp(1.9rem, 5vw, 3rem);
-    margin: 0.2rem 0 0.4rem;
-  }
-  .sub {
-    color: var(--rust);
-    font-size: 1.15rem;
-    max-width: 42rem;
-  }
-  .who {
-    max-width: 42rem;
-  }
-  .links {
+  .return, .links, .begin, #chapters, .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
+    align-items: center;
+    gap: .5rem 1.2rem;
   }
-  .prog {
+  .return, .meta { justify-content: space-between }
+  .return { padding-block: 1rem }
+  .return a, .up { color: var(--moss-deep); text-decoration: none }
+  .return a:hover, .up:hover, .ch:hover h3 { text-decoration: underline }
+  .opening { display: grid; text-align: center; gap: .8rem; padding: .6rem 0 2rem }
+  .eyebrow { font-size: 1.08rem; color: var(--rust-deep) }
+  h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.2; margin: 0; color: var(--ink) }
+  h1 span {
+    font-family: var(--display);
+    font-size: clamp(1.45rem, 7.8vw, 2.8rem);
+    display: block;
+    letter-spacing: -.035em;
     color: var(--moss-deep);
-    margin: 0;
+    margin-bottom: .22em;
   }
-  .part {
-    margin-top: 2.6rem;
-  }
-  .part h2,
-  .about h2 {
-    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
-  }
-  .lead {
-    color: var(--ink-soft);
-  }
-  .starts {
-    display: grid;
-    gap: 0.9rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  }
-  .starts .card {
-    padding: 1rem 1.2rem;
-  }
-  .starts h3 {
-    font-size: 1.2rem;
-    margin: 0 0 0.2rem;
-  }
-  .starts p {
-    margin: 0 0 0.4rem;
-    color: var(--ink-soft);
-  }
-  .starts ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .starts a {
-    display: inline-block;
-    padding: 0.2rem 0;
-  }
-  .chs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.7rem;
-  }
-  @media (min-width: 60rem) {
-    .chs {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
+  .painting { display: block; width: 100%; height: auto; mix-blend-mode: multiply }
+  .hero { align-self: center; max-width: 42rem; margin: auto }
+  .intro { max-width: 34rem; margin: auto }
+  .sub { margin: 0 auto 1.1rem; font-size: clamp(1.125rem, 2vw, 1.32rem); line-height: 1.55; text-wrap: pretty }
+  .begin { justify-content: center; color: var(--moss-deep); gap: .8rem }
+  .begin a { padding: .46rem 1rem }
+  .begin span { text-wrap: balance }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.35rem); color: var(--moss-deep) }
+  .routes { display: grid; align-items: start; gap: 1.25rem; padding: clamp(1.4rem, 4vw, 3rem) 0; border-top: 1px solid var(--line) }
+  .links { margin: 0 }
+  details { border-bottom: 1px dashed #ae8a50 }
+  summary { cursor: pointer; font-size: 1.23rem; display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .72rem 0; line-height: 1.45 }
+  summary::-webkit-details-marker { display: none }
+  summary::after { content: "＋"; color: var(--rust-deep) }
+  details[open] summary::after { content: "−" }
+  details p { margin: 0; color: var(--ink-soft) }
+  details ul { padding: 0; margin: .3rem 0 1rem; list-style: none }
+  details a { display: inline-block; padding: .35rem 0 }
+  #chapters, .part { scroll-margin-top: 9.5rem }
+  #chapters { padding: .95rem 0; border-block: 1px solid var(--ink-soft); justify-content: space-around; gap: .3rem .9rem }
+  #chapters a { font-family: var(--display); padding: .25rem 0; color: var(--moss-deep) }
+  .part { padding-block: 2.6rem 1rem; display: grid }
+  .part-name { max-width: 32rem }
+  .part-name h2 { font-family: var(--display); margin-bottom: .35em }
+  .part-name p { text-wrap: pretty; color: var(--ink-soft); font-size: 1.16rem }
+  .chs { list-style: none; margin: 0; padding: 0 }
+  .chs li + li { border-top: 1px dashed #b89a64 }
   .ch {
-    height: 100%;
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.3rem 0.9rem;
-    align-items: start;
-    padding: 0.9rem 1.1rem;
+    grid-template-columns: 32% minmax(0,1fr);
+    grid-template-areas: "pic title" "detail detail";
+    gap: .6rem 1rem;
     color: inherit;
     text-decoration: none;
+    align-items: center;
+    padding: 1.4rem 0;
   }
-  .ch.is-done {
-    border-color: var(--moss);
+  .ch img { grid-area: pic; aspect-ratio: 1; object-fit: contain }
+  .meta { color: var(--rust-deep); gap: 0 .5rem }
+  .meta b { font: 400 1.5rem/1.2 var(--display) }
+  .entry { grid-area: title }
+  .entry h3 { margin: .4rem 0 0; font: 400 clamp(1.35rem,3vw,1.85rem)/1.35 var(--display); text-wrap: pretty }
+  .detail { grid-area: detail; overflow-wrap: anywhere }
+  .detail p { margin: 0; text-wrap: pretty }
+  .out, .ch.is-done [data-st] { color: var(--moss-deep) }
+  .ch.is-done [data-st]::before { content: "✓ " }
+  .ch:hover { color: inherit }
+  .ch:hover h3 { color: var(--rust-deep); text-underline-offset: .24em }
+  .up { justify-self: end; padding: .5rem 0 }
+  .part + .part, .about { border-top: 1px solid var(--line) }
+  .about { padding: 2rem 0; color: var(--ink-soft) }
+  .about p { max-width: 48rem }
+  @media (min-width: 36rem) {
+    .ch {
+      grid-template-columns: 28% 1fr;
+      grid-template-areas: "pic title" "pic detail";
+      gap: .45rem 1.7rem; padding: 1.7rem 0;
+    }
+    .entry { align-self: end }
+    .detail { align-self: start }
+    .chs li:nth-child(even) .ch { grid-template-areas: "title pic" "detail pic"; grid-template-columns: 1fr 28% }
   }
-  .no {
-    display: grid;
-    place-items: center;
-    width: 2.3rem;
-    height: 2.3rem;
-    border-radius: 50%;
-    background: var(--ginkgo);
-    font-family: var(--display);
-  }
-  .tx b {
-    display: block;
-    font-weight: 400;
-    font-size: 1.2rem;
-    line-height: 1.4;
-  }
-  .tx small {
-    display: block;
-    font-size: 0.97rem;
-    color: var(--ink-soft);
-  }
-  .tx .out {
-    color: var(--moss-deep);
-  }
-  .st {
-    grid-column: 2;
-    font-size: 0.95rem;
-    color: var(--rust);
-  }
-  .about {
-    margin: 2.6rem 0 2rem;
-    padding: 1.2rem 1.4rem;
-  }
-  .about p:last-child {
-    margin: 0;
+  @media (min-width: 55rem) {
+    .opening { grid-template-columns: 42% 1fr; text-align: left; padding-block: 2.5rem 3rem; row-gap: 1.15rem; column-gap: .8rem }
+    .hero { grid-column: 2; grid-row: 1/3 }
+    .name { align-self: end }
+    .intro { align-self: start; margin: 0; padding-right: 1rem }
+    .begin { justify-content: start }
+    h1 span { font-size: clamp(1.8rem, 3.25vw, 2.75rem) }
+    .routes { grid-template-columns: 43% 1fr; gap: 8% }
+    .part { grid-template-columns: 26% 1fr; column-gap: 5%; align-items: start }
+    .part-name { position: sticky; top: 8.5rem; align-self: start }
+    .part-name h2 { font-size: clamp(1.55rem,2.4vw,2.1rem) }
+    .chs li:first-child .ch { padding-top: 0 }
+    .up { grid-column: 2 }
+    #chapters a { font-size: 1.3rem }
   }
 </style>

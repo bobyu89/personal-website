@@ -37,3 +37,114 @@
   font-size: 0.92em;
   overflow-wrap: anywhere;
 }
+
+/* 圖解試讀只套用到第 5 章。保留截圖、紅色索引及其他章節的原樣。 */
+.page.fieldbook[data-guide-ui] {
+  --g-width: 52rem;
+  --g-radius: 4px;
+  --g-prompt-bg: #203e32;
+  --g-prompt-head: #fff1c7;
+  --g-prompt-ink: #fffaf0;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.fieldbook.page[data-guide-ui] .crumb {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.5rem;
+}
+.fieldbook.page[data-guide-ui] .crumb a, .fieldbook.page[data-guide-ui] .back-steps {
+  color: var(--moss-deep);
+  font-size: 1.08rem;
+}
+.fieldbook.page[data-guide-ui] .head { text-align: center }
+.fieldbook.page[data-guide-ui] .head h1 {
+  font-size: clamp(1.68rem, 7.7vw, 3.2rem);
+  color: var(--moss-deep);
+  margin: .35rem 0 1rem;
+}
+.fieldbook.page[data-guide-ui] .scene {
+  display: block;
+  mix-blend-mode: multiply;
+  width: min(100%, 35rem);
+  height: auto;
+  margin: .6rem auto 1.6rem;
+}
+.fieldbook.page[data-guide-ui] .head .scene { width: min(100%, 42rem) }
+.fieldbook.page[data-guide-ui] .goal { text-align: left; font-size: clamp(1.16rem, 2.6vw, 1.36rem) }
+.fieldbook.page[data-guide-ui] .facts { text-align: left; margin: 1.45rem 0 0; padding-block: 1rem; border-block: 1px solid var(--line) }
+.fieldbook.page[data-guide-ui] .facts dt, .fieldbook.page[data-guide-ui] .eyebrow, .fieldbook.page[data-guide-ui] .step-h small {
+  color: var(--rust-deep);
+  font-size: 1.1rem;
+}
+.fieldbook.page[data-guide-ui] .card { background: none; box-shadow: none; border: none; border-radius: 0; padding: 0 }
+.fieldbook.page[data-guide-ui] .toc, .fieldbook.page[data-guide-ui] .step { margin-top: 2.5rem; scroll-margin-top: 9rem }
+.fieldbook.page[data-guide-ui] .toc b, .fieldbook.page[data-guide-ui] .files h2 { font-weight: 400; font-size: 1.5rem; line-height: 1.35; color: var(--moss-deep) }
+.fieldbook.page[data-guide-ui] .toc a { display: block; padding-block: .28rem; line-height: 1.5; text-decoration: none; color: var(--ink) }
+.fieldbook.page[data-guide-ui] .toc a:hover { text-decoration: underline }
+.fieldbook.page[data-guide-ui] li::marker { color: var(--rust-deep); font-family: var(--display) }
+.fieldbook.page[data-guide-ui] .files {
+  background: var(--paper);
+  margin-block: 1.5rem 2.4rem;
+  padding: 1.2rem clamp(.8rem,3vw,1.6rem);
+  border-block: 1px solid var(--line);
+}
+.fieldbook.page[data-guide-ui] .files ul { margin: .4rem 0 0; list-style: none; padding: 0 }
+.fieldbook.page[data-guide-ui] .files span { display: block; margin: 0 }
+.fieldbook.page[data-guide-ui] .files li + li { margin-top: .7rem }
+.fieldbook.page[data-guide-ui] .files li:first-child span { color: var(--rust-deep) }
+.fieldbook.page[data-guide-ui] .step { padding-top: 1.5rem; border-top: 1.5px dashed #a8864f }
+.fieldbook.page[data-guide-ui] .step-h small { font: 400 1.35rem var(--display) }
+.fieldbook.page[data-guide-ui] .done { min-height: 2.8rem }
+.fieldbook.page[data-guide-ui] .step h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.42; margin: .28rem 0 }
+.fieldbook.page[data-guide-ui] .step.is-done .step-h small { color: var(--moss-deep) }
+.fieldbook.page[data-guide-ui] .step.is-done h2 { color: var(--moss-deep); text-decoration: underline var(--ginkgo) .16em; text-underline-offset: .15em }
+.fieldbook.page[data-guide-ui] .why { color: var(--moss-deep); margin: .6rem 0 1rem }
+.fieldbook.page[data-guide-ui] .do { gap: .75rem; padding-left: 1.8rem; margin-bottom: 1.6rem }
+.fieldbook.page[data-guide-ui] .back-steps { display: block; width: fit-content; margin: 1rem 0 0 auto; padding: .35rem 0 }
+.fieldbook.page[data-guide-ui] :is(.note, .warn) {
+  margin: 1.35rem 0 0;
+  border-radius: 0;
+  padding: .6rem .85rem;
+  border-left: 4px solid var(--ginkgo-deep);
+  background: #fbf4e28c;
+}
+.fieldbook.page[data-guide-ui] .warn { border-color: var(--rust-deep); background: var(--g-warn) }
+.fieldbook.page[data-guide-ui] .codebox { margin-block: 1.5rem }
+.fieldbook.page[data-guide-ui] .codebox pre { padding: 1rem; line-height: 1.85 }
+.fieldbook.page[data-guide-ui] .cp { min-height: 2.75rem; padding-inline: .85rem; border-radius: 5px }
+.fieldbook.page[data-guide-ui] .gt { margin-block: 1.6rem; text-align: left }
+.fieldbook.page[data-guide-ui] .gt caption { color: var(--moss-deep); font-size: 1.25rem; margin-bottom: .5rem }
+.fieldbook.page[data-guide-ui] .shot { max-width: 100% }
+.fieldbook.page[data-guide-ui] .shots { margin: 1.75rem 0 }
+.fieldbook.page[data-guide-ui] .shot img { border: none; cursor: zoom-in }
+.fieldbook.page[data-guide-ui] .shot figcaption { margin-top: .8rem }
+.fieldbook.page[data-guide-ui] .shot .tag { padding-inline: .32rem; border-radius: 2px }
+.fieldbook.page[data-guide-ui] :is(.gt, .gt th small, .mock, .bar, .it small, .cb-h, pre, .shot figcaption, .shot .tag, code) {
+  font-size: 1.08rem;
+}
+.fieldbook.page[data-guide-ui] .part > h2 { color: var(--moss-deep) }
+.fieldbook.page[data-guide-ui] details.card { border-bottom: 1px dashed #b59968 }
+.fieldbook.page[data-guide-ui] .check { gap: .75rem }
+.fieldbook.page[data-guide-ui] .pn a { border-radius: 6px; line-height: 1.55 }
+.fieldbook.page[data-guide-ui] .gt tbody th small { font-size: 1.08rem }
+@media (max-width: 45.99rem) {
+  .fieldbook.page[data-guide-ui] .facts div { display: grid; grid-template-columns: 4.6rem 1fr; gap: .6rem }
+  .fieldbook.page[data-guide-ui] .gt tr { border: none; border-radius: 0; background: transparent; margin-bottom: 1.25rem }
+  .fieldbook.page[data-guide-ui] .gt tbody th { display: flex; gap: .6rem; padding: .5rem 0; color: var(--rust-deep); background: none; border-bottom: 1px solid #b48d50 }
+  .fieldbook.page[data-guide-ui] .gt th small { flex: 0 0 5.7rem }
+  .fieldbook.page[data-guide-ui] .gt td { grid-template-columns: 5.7rem minmax(0,1fr); padding-inline: 0 }
+  .fieldbook.page[data-guide-ui] .cb-h { flex-wrap: wrap; gap: .25rem .6rem }
+  .fieldbook.page[data-guide-ui] .cb-h button { margin-left: auto }
+}
+@media (min-width: 46rem) {
+  .fieldbook.page[data-guide-ui] .files ul { display: flex; justify-content: space-between; gap: 1rem }
+  .fieldbook.page[data-guide-ui] .files li + li { margin-top: 0 }
+  .fieldbook.page[data-guide-ui] .files li { flex: 1 }
+  .fieldbook.page[data-guide-ui] .gt th, .fieldbook.page[data-guide-ui] .gt td { padding: .9rem }
+  .fieldbook.page[data-guide-ui] .gt tbody tr:nth-child(odd) { background: #fbf4e288 }
+}
+
+.fieldbook.page[data-guide-ui] .gt tbody th { font-size: 1.125rem }
