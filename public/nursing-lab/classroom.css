@@ -90,3 +90,11 @@
  .classroom .editionNav{gap:0 4px}
 }
 @media(prefers-reduced-motion:reduce){.decide button,.labMeter i{transition:none}}
+#teach .fullClass{margin:26px 0 1.3svh}
+#teach .fullClass h3{font:600 15px/1.5 var(--sans);letter-spacing:.05em;color:var(--teal);margin:0 0 4px}
+#teach .fullClass a{display:block;position:relative;padding:12px 2.2em 12px 0;border-bottom:1px solid #bacce3;color:var(--ink);text-decoration:none}
+#teach .fullClass a:after{content:"→";position:absolute;right:0;top:12px;font:400 18px/1.5 Arial;color:var(--blue)}
+#teach .fullClass b{display:block;font:600 clamp(17px,1.25vw,22px)/1.5 var(--sans)}
+#teach .fullClass span{display:block;font-size:clamp(16px,1.1vw,20px);line-height:1.65;color:#304567;margin-top:2px}
+#teach .fullClass i{display:block;font-size:15px;font-style:normal;line-height:1.6;color:#315477}
+#teach .fullClass a:hover b{color:var(--blue)}
