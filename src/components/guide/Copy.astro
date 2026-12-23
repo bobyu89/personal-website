@@ -1,0 +1,71 @@
+---
+interface Props {
+  text: string;
+  label?: string;
+}
+const { text, label = "提示詞" } = Astro.props;
+const parts = text.split(/(＿{2,}|_{3,})/); // 填空的底線不要從中間斷行
+---
+
+<div class="codebox">
+  <p class="cb-h"><span>{label}</span><button type="button" class="cp" data-copy={text}>複製</button></p>
+  <pre>{parts.map((p, i) => (i % 2 ? <span class="blank">{p}</span> : p))}</pre>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = "已複製";
+      } catch {
+        b.textContent = "請長按文字複製";
+      }
+      setTimeout(() => (b.textContent = "複製"), 1800);
+    }),
+  );
+</script>
+
+<style>
+  .codebox {
+    margin: 0.9rem 0 0;
+    background: var(--g-prompt-bg);
+    border-radius: var(--g-radius);
+    overflow: hidden;
+  }
+  .cb-h {
+    margin: 0;
+    padding: 0.45rem 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--g-prompt-head);
+    font-size: 0.92rem;
+    border-bottom: 1px solid #ffffff22;
+  }
+  pre {
+    margin: 0;
+    padding: 0.8rem 1rem 1rem;
+    color: var(--g-prompt-ink);
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .blank {
+    white-space: nowrap;
+  }
+  .cp {
+    flex: none;
+    font: inherit;
+    min-height: 2.4rem;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.1rem 1rem;
+    cursor: pointer;
+  }
+</style>

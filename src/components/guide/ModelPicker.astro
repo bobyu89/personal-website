@@ -1,0 +1,75 @@
+---
+import { picks } from "../../data/claude-guide/picks";
+// 第 2 章的小工具：點一件要做的事，看先用哪個模型。
+---
+
+<section class="card pick" data-pick>
+  <h2>你現在要做的事，先用哪一個？</h2>
+  <div class="opts">{picks.map((p, i) => <button type="button" data-i={String(i)} aria-pressed={i === 0 ? "true" : "false"}>{p.task}</button>)}</div>
+  <div aria-live="polite">
+    {picks.map((p, i) => (
+      <div class="ans" data-a={String(i)} hidden={i !== 0}>
+        <p class="m">{p.model}<small>effort：{p.effort}</small></p>
+        <p>{p.why}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-pick]").forEach((box) => {
+    const bs = Array.from(box.querySelectorAll<HTMLButtonElement>("[data-i]"));
+    bs.forEach((b) =>
+      b.addEventListener("click", () => {
+        bs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        box.querySelectorAll<HTMLElement>("[data-a]").forEach((a) => (a.hidden = a.dataset.a !== b.dataset.i));
+      }),
+    );
+  });
+</script>
+
+<style>
+  .pick {
+    padding: 1.1rem 1.2rem 1.2rem;
+    margin-top: 1.2rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+  .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  button {
+    font: inherit;
+    min-height: 2.75rem;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fffdf6;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+  }
+  button[aria-pressed="true"] {
+    background: var(--moss);
+    border-color: var(--moss-deep);
+    color: #fff;
+  }
+  .ans {
+    margin-top: 1rem;
+  }
+  .ans p {
+    margin: 0;
+  }
+  .m {
+    font-size: 1.5rem;
+    color: var(--rust-deep);
+  }
+  .m small {
+    margin-left: 0.8rem;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+</style>

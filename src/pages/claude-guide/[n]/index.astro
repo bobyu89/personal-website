@@ -1,0 +1,352 @@
+---
+import "../../../styles/claude-guide.css";
+import Base from "../../../layouts/Base.astro";
+import Copy from "../../../components/guide/Copy.astro";
+import Shots from "../../../components/guide/Shots.astro";
+import GTable from "../../../components/guide/Table.astro";
+import ModelPicker from "../../../components/guide/ModelPicker.astro";
+import { fmt } from "../../../components/guide/fmt";
+import { chapters, guide, parts, type Chapter } from "../../../data/claude-guide";
+
+export function getStaticPaths() {
+  return chapters.map((c) => ({ params: { n: String(c.no) }, props: { c } }));
+}
+interface Props {
+  c: Chapter;
+}
+const { c } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}claude-guide/`;
+const link = (h: string) => (/^https?:/.test(h) ? h : base + h);
+const f = (s: string) => fmt(s, base);
+const at = chapters.findIndex((x) => x.no === c.no);
+const prev = chapters[at - 1];
+const next = chapters[at + 1];
+const part = parts.find((p) => p.id === c.part)!;
+---
+
+<Base title={`${c.no}. ${c.title}｜${guide.title}`} current="ai" description={`${guide.title}第 ${c.no} 章：${c.sub}。做完會有：${c.output}`}>
+  <div class="wrap page" data-guide-ui data-guide={guide.key} data-ch={String(c.no)}>
+    <p class="crumb"><a href={root}>← 回攻略目錄</a></p>
+    <header class="head">
+      <p class="eyebrow">{part.name}・第 {c.no} 章</p>
+      <h1>{c.title}</h1>
+      <p class="goal" set:html={f(c.goal)} />
+      <dl class="facts">
+        <div><dt>這章做出</dt><dd set:html={f(c.output)} /></div>
+        <div><dt>要準備</dt><dd set:html={f(c.need)} /></div>
+        <div><dt>大約</dt><dd>{c.time}</dd></div>
+      </dl>
+    </header>
+
+    <nav class="toc card" aria-label="這一章的步驟">
+      <p><b>這章的步驟</b><span data-prog>已完成 0／{c.steps.length}</span></p>
+      <ol>{c.steps.map((s, i) => <li><a href={`#s${i + 1}`}>{s.title}</a></li>)}</ol>
+    </nav>
+
+    {c.files && (
+      <section class="files card">
+        <h2>這章用到的檔案</h2>
+        <ul>{c.files.map((x) => <li><a href={link(x.href)} download={x.save ?? (/\.(zip|md|txt|csv)$/.test(x.href) ? "" : undefined)}>{x.label}</a><span set:html={f(x.note)} /></li>)}</ul>
+      </section>
+    )}
+
+    {c.no === 2 && <ModelPicker />}
+
+    {
+      c.steps.map((s, i) => (
+        <article class="card step" id={`s${i + 1}`}>
+          <div class="step-h">
+            <small>步驟 {i + 1}</small>
+            <label class="done"><input type="checkbox" data-step={`${c.no}-${i + 1}`} />做完了</label>
+            <h2>{s.title}</h2>
+          </div>
+          {s.why && <p class="why" set:html={f(s.why)} />}
+          {s.do.length > 0 && <ol class:list={["do", s.do.some((x) => /^[①-⑨]/.test(x)) && "marked"]}>{s.do.map((t) => <li class={/^[①-⑨]/.test(t) ? "mk" : undefined} set:html={f(t)} />)}</ol>}
+          {s.prompt && <Copy text={s.prompt} label={s.promptLabel} />}
+          {s.table && <GTable t={s.table} />}
+          {s.shots && <Shots shots={s.shots} />}
+          {s.note && <p class="note" set:html={f(s.note)} />}
+          {s.warn && <p class="warn" set:html={f(s.warn)} />}
+          {s.link && <p class="lnk"><a href={link(s.link.href)} target={/^https?:/.test(s.link.href) ? "_blank" : undefined} rel="noopener">{s.link.label}{/^https?:/.test(s.link.href) && " ↗"}</a></p>}
+        </article>
+      ))
+    }
+
+    <section class="part">
+      <h2>卡住怎麼辦</h2>
+      {c.stuck.map((x) => <details class="card"><summary>{x.q}</summary><p set:html={f(x.a)} /></details>)}
+    </section>
+
+    <section class="part">
+      <h2>自己檢查</h2>
+      <ul class="check card">{c.check.map((t) => <li set:html={f(t)} />)}</ul>
+    </section>
+
+    <section class="part src">
+      <h2>資料來源</h2>
+      <p>查證日 {guide.checked}。介面和價格常改，畫面和這裡不一樣時，以官方說明為準。</p>
+      <ul>{c.sources.map((s) => <li><a href={link(s.href)} target="_blank" rel="noopener">{s.label} ↗</a></li>)}</ul>
+    </section>
+
+    <nav class="pn" aria-label="上一章下一章">
+      {prev && <a class="btn btn-quiet" href={`${root}${prev.no}/`}>← {prev.no}. {prev.title}</a>}
+      {next ? <a class="btn btn-primary" href={`${root}${next.no}/`}>下一章：{next.title} →</a> : <a class="btn btn-primary" href={`${root}help/`}>看常見問答 →</a>}
+    </nav>
+    <p class="unof">{guide.unofficial}</p>
+  </div>
+</Base>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>("[data-guide]")!;
+  const KEY = wrap.dataset.guide!;
+  const read = (): string[] => {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      return Array.isArray(s.done) ? s.done : [];
+    } catch {
+      return [];
+    }
+  };
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>("[data-step]"));
+  const prog = document.querySelector<HTMLElement>("[data-prog]")!;
+  const paint = () => {
+    boxes.forEach((b) => b.closest(".step")!.classList.toggle("is-done", b.checked));
+    prog.textContent = `已完成 ${boxes.filter((b) => b.checked).length}／${boxes.length}`;
+  };
+  const had = read();
+  boxes.forEach((b) => {
+    b.checked = had.includes(b.dataset.step!);
+    b.addEventListener("change", () => {
+      const keep = read().filter((x) => !boxes.some((y) => y.dataset.step === x));
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ done: [...keep, ...boxes.filter((x) => x.checked).map((x) => x.dataset.step)] }));
+      } catch {}
+      paint();
+    });
+  });
+  paint();
+</script>
+
+<style>
+  .page {
+    max-width: var(--g-width);
+  }
+  .crumb {
+    margin: 1.4rem 0 0.6rem;
+  }
+  .head h1 {
+    font-size: clamp(1.8rem, 5vw, 2.7rem);
+    margin: 0.2rem 0 0.4rem;
+  }
+  .goal {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .facts {
+    display: grid;
+    gap: 0.4rem 1.6rem;
+    margin: 1rem 0 0;
+  }
+  @media (min-width: 46rem) {
+    .facts {
+      grid-template-columns: 1.2fr 1.4fr 0.6fr;
+    }
+  }
+  .facts dt {
+    color: var(--rust);
+    font-size: 0.95rem;
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .toc,
+  .files {
+    padding: 0.9rem 1.2rem;
+    margin-top: 1.2rem;
+  }
+  .toc p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.3rem;
+  }
+  .toc span {
+    color: var(--moss-deep);
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 1.6rem;
+    display: grid;
+    gap: 0.2rem 2rem;
+  }
+  @media (min-width: 46rem) {
+    .toc ol {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .toc li {
+    padding: 0.15rem 0;
+  }
+  .files h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.3rem;
+  }
+  .files ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .files span {
+    margin-left: 0.5rem;
+    color: var(--ink-soft);
+  }
+  .step {
+    padding: 1.1rem 1.2rem 1.3rem;
+    margin-top: 1.2rem;
+    scroll-margin-top: 6rem;
+  }
+  @media (min-width: 46rem) {
+    .step {
+      padding: 1.3rem 1.7rem 1.6rem;
+    }
+  }
+  .step.is-done {
+    border-color: var(--moss);
+  }
+  .step-h {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 1rem;
+  }
+  .step h2 {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: clamp(1.25rem, 3.4vw, 1.55rem);
+  }
+  .step-h small {
+    color: var(--rust);
+    font-size: 0.95rem;
+  }
+  .done {
+    flex: none;
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 2.4rem;
+    color: var(--moss-deep);
+    cursor: pointer;
+  }
+  .done input {
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--moss);
+  }
+  .why {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+  }
+  .do {
+    margin: 0.7rem 0 0;
+    padding-left: 1.5rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .do .mk {
+    list-style: none;
+    margin-left: -1.75rem;
+    padding-left: 1.75rem;
+    text-indent: -1.75rem;
+  }
+  /* 步驟有紅色編號時就不再顯示 1. 2. 3.，免得兩套編號並排 */
+  .do.marked {
+    list-style: disc;
+  }
+  .page :global(.nb) {
+    white-space: nowrap;
+  }
+  .page :global(.cn) {
+    display: inline-grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+    background: var(--g-mark);
+    color: #fff;
+    font: 700 0.85rem/1 system-ui, sans-serif;
+    text-indent: 0;
+    vertical-align: 0.08em;
+  }
+  .note,
+  .warn {
+    margin: 0.9rem 0 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+  }
+  .note {
+    background: var(--g-note);
+  }
+  .warn {
+    background: var(--g-warn);
+  }
+  .warn::before {
+    content: "注意　";
+    color: var(--rust-deep);
+  }
+  .lnk {
+    margin: 0.7rem 0 0;
+  }
+  .part {
+    margin-top: 2.4rem;
+  }
+  .part > h2 {
+    font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+  }
+  details {
+    padding: 0.2rem 1.1rem;
+    margin-top: 0.6rem;
+  }
+  summary {
+    padding: 0.6rem 0;
+    cursor: pointer;
+  }
+  details p {
+    margin: 0 0 0.8rem;
+    color: var(--ink-soft);
+  }
+  .check {
+    list-style: none;
+    margin: 0;
+    padding: 1rem 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .check li {
+    padding-left: 1.6rem;
+    text-indent: -1.6rem;
+  }
+  .check li::before {
+    content: "☐ ";
+    display: inline-block;
+    width: 1.6rem;
+    text-indent: 0;
+    color: var(--moss);
+  }
+  .src p,
+  .unof {
+    color: var(--ink-soft);
+  }
+  .src li {
+    overflow-wrap: anywhere;
+  }
+  .pn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: space-between;
+    margin: 2.4rem 0 1rem;
+  }
+</style>

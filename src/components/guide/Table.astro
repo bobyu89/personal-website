@@ -1,0 +1,101 @@
+---
+import type { Table } from "../../data/claude-guide";
+import { fmt } from "./fmt";
+// 電腦上是表格；手機直式改成一列一張小卡，不用左右滑。
+interface Props {
+  t: Table;
+}
+const { t } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<table class="gt">
+  {t.cap && <caption set:html={fmt(t.cap, base)} />}
+  <thead><tr>{t.head.map((h) => <th scope="col" set:html={fmt(h, base)} />)}</tr></thead>
+  <tbody>
+    {t.rows.map((r) => (
+      <tr>{r.map((c, i) => i === 0 ? <th scope="row"><small>{t.head[0]}</small><span set:html={fmt(c, base)} /></th> : <td data-h={t.head[i]}><span set:html={fmt(c, base)} /></td>)}</tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .gt {
+    width: 100%;
+    margin-top: 0.9rem;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  caption {
+    text-align: left;
+    color: var(--ink-soft);
+    padding-bottom: 0.4rem;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  thead th {
+    background: var(--kraft-deep);
+    color: var(--ink);
+  }
+  tbody th {
+    color: var(--rust-deep);
+    min-width: 7rem;
+    overflow-wrap: break-word;
+  }
+  tbody th small {
+    display: none;
+  }
+  @media (max-width: 45.99rem) {
+    .gt,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+    }
+    caption {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      margin-bottom: 0.8rem;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fffdf6;
+    }
+    tbody th {
+      background: var(--kraft-deep);
+      border: 0;
+      font-size: 1.05rem;
+    }
+    tbody th small {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    td {
+      display: grid;
+      grid-template-columns: 6.2rem 1fr;
+      gap: 0.6rem;
+      border-bottom: 1px dashed var(--line);
+    }
+    td:last-child {
+      border-bottom: 0;
+    }
+    td::before {
+      content: attr(data-h);
+      color: var(--ink-soft);
+    }
+  }
+</style>

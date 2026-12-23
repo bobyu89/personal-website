@@ -61,6 +61,14 @@ export const routes: Route[] = [
         tone: "amber",
       },
       {
+        title: "Claude 與 Claude Code 全方位攻略",
+        sub: "一步一張圖：從第一次交辦、整理資料夾，做到自己的網頁上線",
+        href: "claude-guide/",
+        time: "18 章・每章 15–60 分",
+        format: "站內自學頁・網頁步驟",
+        tone: "rust",
+      },
+      {
         title: "第一次用 AI：10 分鐘先學會檢查",
         sub: "請 AI 摘要一份公開資料，再一句一句對回原文",
         href: "first-ai/",

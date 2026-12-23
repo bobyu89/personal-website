@@ -1,0 +1,39 @@
+/* 攻略的外觀設定：要換風格，改這一個檔案就好，18 章、提示詞頁、問答頁、示意圖會一起變。
+   沒寫在這裡的（字體、頁首頁尾、按鈕）跟著全站的 global.css。 */
+[data-guide-ui] {
+  /* 版面 */
+  --g-width: 58rem;
+  --g-radius: 12px;
+  --g-text: 1rem;
+  /* 重點框 */
+  --g-note: #f3cf6340;
+  --g-warn: #b4552d1f;
+  --g-code: #ead9b0;
+  /* 紅色編號和紅框 */
+  --g-mark: #d63a2f;
+  /* 提示詞框 */
+  --g-prompt-bg: #2b2620;
+  --g-prompt-ink: #f4ead8;
+  --g-prompt-head: #e8d9bc;
+  /* 圖說標籤 */
+  --g-tag-real: #dfe8d6;
+  --g-tag-draw: #efe0b8;
+  /* 示意圖 */
+  --g-mock-bg: #fffdf7;
+  --g-mock-side: #f8f0dc;
+  --g-mock-bar: #efe4ca;
+  --g-mock-edge: #cdb98f;
+  --g-mock-row: #f6eeda;
+  --g-mock-on: #e4d3a8;
+  --g-mock-me: #ece0c3;
+  --g-mock-ink: #3b342b;
+  --g-mock-btn: #4a3424;
+}
+[data-guide-ui] code {
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  background: var(--g-code);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}

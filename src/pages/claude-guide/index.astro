@@ -1,0 +1,231 @@
+---
+import "../../styles/claude-guide.css";
+import Base from "../../layouts/Base.astro";
+import Pic from "../../components/Pic.astro";
+import { chapters, guide, parts } from "../../data/claude-guide";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}claude-guide/`;
+const total = chapters.reduce((n, c) => n + c.steps.length, 0);
+const starts = [
+  { t: "從來沒用過 AI", d: "先走這四章：學會交辦，也學會檢查。", n: [1, 3, 4, 5] },
+  { t: "會聊天，想少重講幾次", d: "把固定資料和做法存起來，讓它記得。", n: [6, 8, 9] },
+  { t: "電腦裡的檔案一團亂", d: "不用寫程式，直接請它整理資料夾。", n: [11, 12, 14] },
+  { t: "想做一個網頁放上網路", d: "從一份衛教單，做到手機打得開。", n: [11, 13, 16] },
+];
+const title = (n: number) => chapters.find((c) => c.no === n)?.title;
+---
+
+<Base title={`${guide.title}｜Bob 的學習森林`} current="ai" description={`${guide.sub}。${chapters.length} 章、${total} 個步驟，寫給不會寫程式的護理師、護理教師和研究生。`}>
+  <div class="wrap" data-guide-ui data-guide={guide.key}>
+    <p class="crumb"><a href={`${base}#ai`}>← 回「開始用 AI」路線</a></p>
+    <header class="head">
+      <div>
+        <p class="eyebrow">開始用 AI・自學頁</p>
+        <h1>{guide.title}</h1>
+        <p class="sub">{guide.sub}</p>
+        <p class="who">寫給不會寫程式的護理師、護理教師和研究生。整套用同一份虛構的術後衛教單當例子，跟著做，最後會有一個手機打得開的網頁。</p>
+        <p class="links">
+          <a class="btn btn-primary" href={`${root}1/`} data-go>從第 1 章開始 →</a>
+          <a class="btn btn-quiet" href={`${root}prompts/`}>提示詞全部在這</a>
+          <a class="btn btn-quiet" href={`${root}help/`}>常見問答和名詞</a>
+        </p>
+        <p class="prog" data-prog>{chapters.length} 章・{total} 個步驟</p>
+      </div>
+      <Pic name="rabbit" alt="撐著銀杏葉的兔子，森林的引路員" size="10rem" eager />
+    </header>
+
+    <section class="part">
+      <h2>你現在在哪裡？</h2>
+      <div class="starts">
+        {starts.map((s) => (
+          <div class="card">
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            <ul>{s.n.map((n) => <li><a href={`${root}${n}/`}>{n}. {title(n)}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {parts.map((p) => (
+      <section class="part">
+        <h2>{p.name}</h2>
+        <p class="lead">{p.lead}</p>
+        <ol class="chs">
+          {chapters.filter((c) => c.part === p.id).map((c) => (
+            <li>
+              <a class="card ch" href={`${root}${c.no}/`} data-ch={String(c.no)} data-n={String(c.steps.length)}>
+                <span class="no">{c.no}</span>
+                <span class="tx"><b>{c.title}</b><small>{c.sub}</small><small class="out">做出：{c.output.replace(/\*\*|`/g, "")}</small></span>
+                <span class="st" data-st>{c.time}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <section class="card about">
+      <h2>圖片怎麼看</h2>
+      <p>標「真實畫面」的，是在標示的日期實際操作拍下來的。標「示意圖」的，是照官方說明畫出按鈕的位置，樣子會和你的畫面不同，按鈕上的字以你看到的為準。</p>
+      <p>功能、價格和規定的查證日是 {guide.checked}。{guide.unofficial}衛教內容是教學範例，不能取代醫療團隊的指示。</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>("[data-guide]")!;
+  let done: string[] = [];
+  try {
+    const s = JSON.parse(localStorage.getItem(wrap.dataset.guide!) || "{}");
+    if (Array.isArray(s.done)) done = s.done;
+  } catch {}
+  if (done.length) {
+    let first: HTMLAnchorElement | null = null;
+    document.querySelectorAll<HTMLAnchorElement>("[data-ch]").forEach((a) => {
+      const n = done.filter((d) => d.startsWith(`${a.dataset.ch}-`)).length;
+      const all = Number(a.dataset.n);
+      if (n) a.querySelector("[data-st]")!.textContent = n >= all ? "做完了" : `${n}／${all}`;
+      a.classList.toggle("is-done", n >= all);
+      if (!first && n < all) first = a;
+    });
+    document.querySelector("[data-prog]")!.textContent += `・你已完成 ${done.length} 步`;
+    if (first) {
+      const go = document.querySelector<HTMLAnchorElement>("[data-go]")!;
+      go.href = (first as HTMLAnchorElement).href;
+      go.textContent = `接著做第 ${(first as HTMLAnchorElement).dataset.ch} 章 →`;
+    }
+  }
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.6rem;
+  }
+  .head {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (min-width: 52rem) {
+    .head {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    margin: 0.2rem 0 0.4rem;
+  }
+  .sub {
+    color: var(--rust);
+    font-size: 1.15rem;
+    max-width: 42rem;
+  }
+  .who {
+    max-width: 42rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .prog {
+    color: var(--moss-deep);
+    margin: 0;
+  }
+  .part {
+    margin-top: 2.6rem;
+  }
+  .part h2,
+  .about h2 {
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  }
+  .lead {
+    color: var(--ink-soft);
+  }
+  .starts {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .starts .card {
+    padding: 1rem 1.2rem;
+  }
+  .starts h3 {
+    font-size: 1.2rem;
+    margin: 0 0 0.2rem;
+  }
+  .starts p {
+    margin: 0 0 0.4rem;
+    color: var(--ink-soft);
+  }
+  .starts ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .starts a {
+    display: inline-block;
+    padding: 0.2rem 0;
+  }
+  .chs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  @media (min-width: 60rem) {
+    .chs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .ch {
+    height: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 0.9rem;
+    align-items: start;
+    padding: 0.9rem 1.1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ch.is-done {
+    border-color: var(--moss);
+  }
+  .no {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--ginkgo);
+    font-family: var(--display);
+  }
+  .tx b {
+    display: block;
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  .tx small {
+    display: block;
+    font-size: 0.97rem;
+    color: var(--ink-soft);
+  }
+  .tx .out {
+    color: var(--moss-deep);
+  }
+  .st {
+    grid-column: 2;
+    font-size: 0.95rem;
+    color: var(--rust);
+  }
+  .about {
+    margin: 2.6rem 0 2rem;
+    padding: 1.2rem 1.4rem;
+  }
+  .about p:last-child {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,249 @@
+---
+import type { Ui, UiItem } from "../../data/claude-guide";
+// 示意圖：只畫「東西在哪裡」，不仿製官方介面。拍到真畫面後，把資料裡的 ui 換成 img 就好。
+interface Props {
+  ui: Ui;
+  alt: string;
+}
+const { ui, alt } = Astro.props;
+// 連續的按鈕排在同一列
+const rows: UiItem[][] = [];
+const isBtn = (i: UiItem) => i.k === "btn" || i.k === "primary";
+for (const i of ui.main) {
+  const last = rows[rows.length - 1];
+  if (last && isBtn(i) && isBtn(last[0])) last.push(i);
+  else rows.push([i]);
+}
+const cls = (i: UiItem) => ["it", i.k ?? "text", i.on && "on", i.n && "hit"];
+---
+
+<div class:list={["mock", ui.frame]} role="img" aria-label={`示意圖：${alt}`}>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{ui.bar}</span></div>
+  <div class="body" aria-hidden="true">
+    {ui.side && (
+      <div class="side">
+        {ui.side.map((i) => (
+          <div class:list={cls(i)}>{i.n && <b class="num">{i.n}</b>}<span>{i.t}</span>{i.r && <small>{i.r}</small>}{i.k === "toggle" && <u></u>}</div>
+        ))}
+      </div>
+    )}
+    <div class="main">
+      {rows.map((r) => (
+        <div class="line">
+          {r.map((i) => (
+            <div class:list={cls(i)}>{i.n && <b class="num">{i.n}</b>}<span>{i.t}</span>{i.r && <small>{i.r}</small>}{i.k === "toggle" && <u></u>}</div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .mock {
+    border: 2px solid var(--g-mock-edge);
+    border-radius: var(--g-radius);
+    background: var(--g-mock-bg);
+    overflow: hidden;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--g-mock-ink);
+  }
+  .phone {
+    max-width: 20rem;
+    border-radius: 26px;
+    border-width: 5px;
+  }
+  .menu {
+    max-width: 24rem;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    background: var(--g-mock-bar);
+    border-bottom: 1px solid var(--g-mock-edge);
+    font-size: 0.9rem;
+    color: #6f5440;
+  }
+  .bar i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--g-mock-edge);
+    flex: none;
+  }
+  .bar span {
+    margin-left: 0.4rem;
+    overflow-wrap: anywhere;
+  }
+  .menu .bar i,
+  .phone .bar i {
+    display: none;
+  }
+  .body {
+    display: grid;
+  }
+  .side {
+    padding: 0.6rem;
+    background: var(--g-mock-side);
+    border-bottom: 1px solid var(--g-mock-edge);
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+  }
+  @media (min-width: 46rem) {
+    .body:has(.side) {
+      grid-template-columns: 13rem 1fr;
+    }
+    .side {
+      border-bottom: 0;
+      border-right: 1px solid var(--g-mock-edge);
+    }
+  }
+  .main {
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    min-width: 0;
+  }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.95rem;
+  }
+  .line > .it {
+    flex: 1 1 100%;
+  }
+  .line > .btn,
+  .line > .primary {
+    flex: 0 1 auto;
+  }
+  .line > .me {
+    flex: 0 1 auto;
+    margin-left: auto;
+  }
+  .it {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    border-radius: 8px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .it span {
+    flex: 1;
+    min-width: 0;
+  }
+  .it small {
+    color: #7d6a55;
+    font-size: 0.9rem;
+  }
+  .hit {
+    outline: 3px solid var(--g-mark);
+    outline-offset: 2px;
+  }
+  .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 50%;
+    background: var(--g-mark);
+    color: #fff;
+    font-size: 0.9rem;
+    margin-left: 0.2rem;
+  }
+  .h {
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+  .btn,
+  .primary {
+    align-self: flex-start;
+    padding: 0.35rem 0.9rem;
+    border: 1.5px solid #8f7b5e;
+    background: #fff;
+  }
+  .btn span,
+  .primary span {
+    flex: none;
+    max-width: 100%;
+  }
+  .primary {
+    background: var(--g-mock-btn);
+    border-color: var(--g-mock-btn);
+    color: #fff;
+  }
+  .primary small {
+    color: #eadcc0;
+  }
+  .field {
+    padding: 0.5rem 0.8rem;
+    border: 1.5px solid #b9a784;
+    background: #fff;
+    color: #5d5142;
+  }
+  .row,
+  .file,
+  .toggle {
+    padding: 0.4rem 0.7rem;
+    background: var(--g-mock-row);
+  }
+  .row.on {
+    background: var(--g-mock-on);
+    font-weight: 700;
+  }
+  .row.on::after {
+    content: "✓";
+  }
+  .file span::before {
+    content: "▤ ";
+    color: #8f7b5e;
+  }
+  .toggle u {
+    flex: none;
+    width: 2.3rem;
+    height: 1.3rem;
+    border-radius: 99px;
+    background: radial-gradient(circle at 0.65rem 50%, #fff 0.42rem, transparent 0.46rem) #a99a80;
+  }
+  .toggle.on u {
+    background: radial-gradient(circle at calc(100% - 0.65rem) 50%, #fff 0.42rem, transparent 0.46rem) #3f6b4d;
+  }
+  .me {
+    max-width: 88%;
+    padding: 0.5rem 0.8rem;
+    background: var(--g-mock-me);
+  }
+  .ai {
+    max-width: 94%;
+    padding: 0.3rem 0;
+  }
+  .code,
+  .term .main {
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .code {
+    padding: 0.4rem 0.7rem;
+    background: #2b2620;
+    color: #f4ead8;
+  }
+  .term {
+    background: #22201d;
+    color: #e8e4dc;
+  }
+  .term .bar {
+    background: #38342f;
+    color: #cfc7ba;
+  }
+  .term .row {
+    background: #38342f;
+  }
+</style>

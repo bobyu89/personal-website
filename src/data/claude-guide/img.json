@@ -1,0 +1,490 @@
+{
+ "01-download": [
+  1240,
+  960
+ ],
+ "01-pricing-cards": [
+  1256,
+  1540
+ ],
+ "01-pricing-paid": [
+  900,
+  1440
+ ],
+ "01-pricing-tools": [
+  900,
+  1580
+ ],
+ "02-overview": [
+  1500,
+  979
+ ],
+ "02-pricing-models": [
+  1460,
+  874
+ ],
+ "03-help-incognito": [
+  1120,
+  768
+ ],
+ "03-help-privacy": [
+  1080,
+  324
+ ],
+ "03-hidden-text": [
+  1396,
+  800
+ ],
+ "03-regions-rule": [
+  1150,
+  660
+ ],
+ "03-regions-taiwan": [
+  800,
+  700
+ ],
+ "04-upload-menu": [
+  780,
+  400
+ ],
+ "05-crossref-found": [
+  1120,
+  940
+ ],
+ "05-crossref-notfound": [
+  1120,
+  510
+ ],
+ "05-doi-notfound": [
+  1080,
+  710
+ ],
+ "05-nhs-bath": [
+  1120,
+  676
+ ],
+ "06-files": [
+  519,
+  430
+ ],
+ "06-instructions": [
+  1020,
+  790
+ ],
+ "06-project-new": [
+  740,
+  550
+ ],
+ "07-help-export": [
+  1500,
+  383
+ ],
+ "07-help-share": [
+  1500,
+  341
+ ],
+ "07-help-templates": [
+  1500,
+  606
+ ],
+ "07-ppt-pages": [
+  1500,
+  1284
+ ],
+ "07-ppt-report": [
+  1500,
+  1029
+ ],
+ "07-word-pages": [
+  1500,
+  1059
+ ],
+ "07-word-report": [
+  1500,
+  1141
+ ],
+ "08-help-trust": [
+  1500,
+  723
+ ],
+ "08-help-upload": [
+  1434,
+  534
+ ],
+ "08-skill-draft": [
+  1396,
+  1328
+ ],
+ "08-skill-in-menu": [
+  1396,
+  464
+ ],
+ "08-skill-permission": [
+  1396,
+  704
+ ],
+ "08-test-errors": [
+  1500,
+  910
+ ],
+ "08-test-good": [
+  1500,
+  1392
+ ],
+ "08-test-id": [
+  1500,
+  1003
+ ],
+ "09-connectors": [
+  1110,
+  470
+ ],
+ "09-help-allow": [
+  1434,
+  329
+ ],
+ "09-help-permissions": [
+  1500,
+  691
+ ],
+ "09-help-research": [
+  1500,
+  624
+ ],
+ "09-pubmed-plugin": [
+  1144,
+  1280
+ ],
+ "09-pubmed": [
+  1070,
+  290
+ ],
+ "09-search-caution": [
+  1500,
+  520
+ ],
+ "09-search-top": [
+  1500,
+  645
+ ],
+ "10-help-auto": [
+  1500,
+  276
+ ],
+ "10-help-create": [
+  1500,
+  574
+ ],
+ "10-help-manage": [
+  1500,
+  718
+ ],
+ "10-help-nosend": [
+  1500,
+  253
+ ],
+ "10-help-paid": [
+  1500,
+  221
+ ],
+ "10-run-item": [
+  1500,
+  910
+ ],
+ "10-run-top": [
+  1500,
+  632
+ ],
+ "11-docs-choose-local": [
+  1500,
+  422
+ ],
+ "11-docs-open-code-tab": [
+  1500,
+  450
+ ],
+ "11-download-page": [
+  787,
+  1087
+ ],
+ "11-support-plan-table": [
+  1500,
+  436
+ ],
+ "12-after": [
+  1316,
+  848
+ ],
+ "12-all-done": [
+  1396,
+  1232
+ ],
+ "12-ask-edit": [
+  1396,
+  1136
+ ],
+ "12-ask-manual-move": [
+  1396,
+  1376
+ ],
+ "12-ask-manual-read": [
+  1316,
+  560
+ ],
+ "12-auto-delete": [
+  1396,
+  1184
+ ],
+ "12-before": [
+  1316,
+  848
+ ],
+ "12-evidence-done": [
+  1376,
+  1376
+ ],
+ "12-evidence-xlsx": [
+  890,
+  666
+ ],
+ "12-first3-done": [
+  1396,
+  1136
+ ],
+ "12-list-lines": [
+  1376,
+  1328
+ ],
+ "12-list": [
+  1396,
+  1376
+ ],
+ "12-rewind-forgets": [
+  1396,
+  1232
+ ],
+ "12-rewind-names-not-back": [
+  1316,
+  416
+ ],
+ "12-sop-diff": [
+  1396,
+  1472
+ ],
+ "12-trust": [
+  1396,
+  704
+ ],
+ "12-undo-by-log": [
+  1376,
+  1088
+ ],
+ "13-ask-command": [
+  1316,
+  608
+ ],
+ "13-ask-create": [
+  1396,
+  848
+ ],
+ "13-ask-question": [
+  1356,
+  752
+ ],
+ "13-before-after": [
+  1500,
+  1300
+ ],
+ "13-cite-before-after": [
+  1500,
+  1300
+ ],
+ "13-diff-ask": [
+  1396,
+  1280
+ ],
+ "13-done-report": [
+  1396,
+  1328
+ ],
+ "13-plan-approve": [
+  1356,
+  512
+ ],
+ "13-plan-mode-prompt": [
+  1396,
+  1040
+ ],
+ "13-plan": [
+  1396,
+  1424
+ ],
+ "13-result-phone": [
+  780,
+  1328
+ ],
+ "13-rewind-confirm": [
+  1316,
+  1184
+ ],
+ "14-ask-before-command": [
+  1396,
+  1040
+ ],
+ "14-diff": [
+  1396,
+  1136
+ ],
+ "14-docs-desktop-modes": [
+  1500,
+  1321
+ ],
+ "14-docs-diff-view": [
+  1500,
+  330
+ ],
+ "14-mode-manual": [
+  1396,
+  320
+ ],
+ "14-modes-all": [
+  1396,
+  1340
+ ],
+ "14-plan-choose": [
+  1396,
+  800
+ ],
+ "14-plan": [
+  1396,
+  1136
+ ],
+ "14-rewind-list": [
+  1396,
+  1184
+ ],
+ "14-rewind-options": [
+  1396,
+  1232
+ ],
+ "15-bath-after": [
+  1316,
+  1328
+ ],
+ "15-bath-before": [
+  1316,
+  944
+ ],
+ "15-create-rules": [
+  1396,
+  1568
+ ],
+ "15-memory": [
+  1396,
+  848
+ ],
+ "15-rules-review": [
+  1396,
+  1232
+ ],
+ "16-add-file": [
+  924,
+  328
+ ],
+ "16-docs-unpublish": [
+  747,
+  202
+ ],
+ "16-final-phone": [
+  780,
+  1328
+ ],
+ "16-gh-create": [
+  928,
+  342
+ ],
+ "16-gh-new-menu": [
+  872,
+  692
+ ],
+ "16-gh-pages": [
+  948,
+  808
+ ],
+ "16-gh-upload": [
+  1000,
+  764
+ ],
+ "16-precheck": [
+  1396,
+  800
+ ],
+ "16-qr": [
+  900,
+  900
+ ],
+ "16-repo-name": [
+  888,
+  440
+ ],
+ "16-site-live": [
+  888,
+  372
+ ],
+ "17-agents": [
+  1396,
+  656
+ ],
+ "17-docs-add-plugins": [
+  1500,
+  690
+ ],
+ "17-docs-install-command": [
+  974,
+  647
+ ],
+ "17-docs-remote-control": [
+  1500,
+  820
+ ],
+ "17-docs-schedule-compare": [
+  960,
+  544
+ ],
+ "17-mcp": [
+  1396,
+  656
+ ],
+ "18-clear": [
+  1396,
+  438
+ ],
+ "18-compact": [
+  1396,
+  944
+ ],
+ "18-context": [
+  1316,
+  1040
+ ],
+ "18-docs-limit-message": [
+  1500,
+  739
+ ],
+ "18-effort-menu": [
+  1396,
+  752
+ ],
+ "18-model-menu": [
+  1396,
+  992
+ ],
+ "18-usage-session": [
+  1316,
+  416
+ ],
+ "18-wrong-folder": [
+  1396,
+  1184
+ ]
+}
