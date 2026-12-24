@@ -1,0 +1,104 @@
+---
+import "../../../styles/claude-guide.css";
+import Base from "../../../layouts/Base.astro";
+import GTable from "../../../components/guide/Table.astro";
+import { fmt } from "../../../components/guide/fmt";
+import { guide } from "../../../data/claude-guide";
+import { faq, words, compare, courses, cases } from "../../../data/claude-guide/help";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}claude-guide/`;
+const f = (s: string) => fmt(s, base);
+---
+
+<Base title={`常見問答和名詞｜${guide.title}`} current="ai" description="Claude 和 Claude Code 的常見問答、名詞對照、和其他 AI 工具怎麼選、官方免費課程。">
+  <div class="wrap page fieldbook reference" data-guide-ui>
+    <p class="crumb"><a href={root}>← 回攻略目錄</a><a href="#contents">跳到索引 ↓</a></p>
+    <header class="head">
+      <p class="eyebrow">查詢頁</p>
+      <h1>常見問答和名詞</h1>
+      <img class="scene" src={`${base}img/claude-guide-art/help.webp`} alt="狗拿著指南針問路，熊在森林地圖上指出方向" width="1024" height="512" fetchpriority="high" />
+    </header>
+    <nav id="contents" class="toc" aria-label="這一頁有"><a href="#faq">常見問答</a><a href="#compare">和其他工具怎麼選</a><a href="#cases">兩個真實案例</a><a href="#words">名詞對照</a><a href="#courses">官方免費課程</a></nav>
+
+    <section id="faq"><h2>常見問答</h2>{faq.map((x) => <details class="card"><summary>{x.q}</summary><p set:html={f(x.a)} /></details>)}
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <section id="compare"><h2>和其他工具怎麼選</h2><p set:html={f(compare.lead)} /><GTable t={compare.table} /><p class="note" set:html={f(compare.note)} />
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <section id="cases"><h2>兩個真實案例</h2>{cases.map((x) => <article class="case"><h3>{x.title}</h3><p set:html={f(x.what)} /><p set:html={f(`**學到什麼：**${x.lesson}`)} /></article>)}
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <section id="words"><h2>名詞對照</h2><dl class="words">{words.map((w) => <div class="card"><dt>{w.t}<small>{w.zh}</small></dt><dd set:html={f(w.d)} /></div>)}</dl>
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <section id="courses"><h2>官方免費課程和說明</h2><ul>{courses.map((c) => <li><a href={c.href} target="_blank" rel="noopener">{c.label} ↗</a><span set:html={f(c.note)} /></li>)}</ul>
+      <a class="back-steps" href="#contents">回到索引 ↑</a>
+    </section>
+    <p class="unof">查證日 {guide.checked}。{guide.unofficial}</p>
+  </div>
+</Base>
+
+<style>
+  h2 {
+    font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+  }
+  details {
+    margin-top: 0.6rem;
+  }
+  summary {
+    padding: 0.6rem 0;
+    cursor: pointer;
+  }
+  details p {
+    margin: 0 0 0.8rem;
+  }
+  .case {
+    padding-block: .75rem;
+    border-top: 1px dashed var(--line);
+    margin-top: 0.8rem;
+  }
+  .case h3 {
+    font-size: 1.2rem;
+  }
+  .case p:last-child {
+    margin: 0;
+  }
+  .words {
+    margin: 0;
+  }
+  .words .card {
+    padding-block: .9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 46rem) {
+    .words .card {
+      display: grid;
+      grid-template-columns: 16rem 1fr;
+      gap: 1.2rem;
+    }
+  }
+  .words dt {
+    font-size: 1.1rem;
+    color: var(--rust-deep);
+  }
+  .words small {
+    margin-left: 0.6rem;
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+  }
+  .words dd {
+    margin: 0.2rem 0 0;
+  }
+  #courses li {
+    margin-bottom: 0.4rem;
+  }
+  #courses span {
+    margin-left: 0.5rem;
+    color: var(--ink-soft);
+  }
+  .unof {
+    margin-top: 2.4rem;
+    color: var(--ink-soft);
+  }
+</style>

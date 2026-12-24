@@ -1,0 +1,95 @@
+---
+import type { Shot } from "../../data/claude-guide";
+import Mock from "./Mock.astro";
+import sizes from "../../data/claude-guide/img.json";
+import { fmt } from "./fmt";
+interface Props {
+  shots: Shot[];
+}
+const { shots } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const dim = (n: string) => {
+  const d = (sizes as Record<string, number[]>)[n];
+  if (!d) throw new Error(`img.json 沒有 ${n}，先跑 python3 scripts/claude-guide/img.py`);
+  return d;
+};
+---
+
+<div class="shots">
+  {
+    shots.map((s) => {
+      if (s.ui)
+        return (
+          <figure class:list={["shot", s.ui.frame]}>
+            <Mock ui={s.ui} alt={s.alt} />
+            <figcaption><b class="tag draw">示意圖</b><span set:html={fmt(s.cap ?? s.alt, base)} /></figcaption>
+          </figure>
+        );
+      const [w, h] = dim(s.img!);
+      const src = `${base}img/claude-guide/${s.img}.webp`;
+      return (
+        <figure class:list={["shot", h > w * 1.25 && "tall"]}>
+          <a href={src} target="_blank" rel="noopener" aria-label={`開大圖：${s.alt}`}>
+            <img src={src} alt={s.alt} width={w} height={h} loading="lazy" decoding="async" />
+          </a>
+          <figcaption><b class="tag real">{s.from ?? "真實畫面"}</b><span set:html={fmt(s.cap ?? s.alt, base)} />{w > h && <span class="zoom">（點圖放大）</span>}</figcaption>
+        </figure>
+      );
+    })
+  }
+</div>
+
+<style>
+  .shots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .shot {
+    margin: 0;
+    flex: 1 1 100%;
+    max-width: 46rem;
+    min-width: 0;
+  }
+  .shot.tall,
+  .shot.phone {
+    flex: 0 1 20rem;
+  }
+  .shot.menu {
+    flex: 0 1 24rem;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--g-radius);
+    border: 2px solid var(--line);
+    background: #fff;
+  }
+  figcaption {
+    margin-top: 0.45rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .zoom {
+    display: none;
+  }
+  @media (max-width: 45.99rem) {
+    .zoom {
+      display: inline;
+    }
+  }
+  .tag {
+    margin-right: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+  .draw {
+    background: var(--g-tag-draw);
+  }
+  .real {
+    background: var(--g-tag-real);
+    color: var(--moss-deep);
+  }
+</style>

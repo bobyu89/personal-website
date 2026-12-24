@@ -1,0 +1,54 @@
+---
+import "../../../styles/claude-guide.css";
+import Base from "../../../layouts/Base.astro";
+import Copy from "../../../components/guide/Copy.astro";
+import { chapters, guide } from "../../../data/claude-guide";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}claude-guide/`;
+const list = chapters
+  .map((c) => ({ c, items: c.steps.map((s, i) => ({ s, i })).filter((x) => x.s.prompt && !x.s.notPrompt) }))
+  .filter((x) => x.items.length);
+const total = list.reduce((n, x) => n + x.items.length, 0);
+---
+
+<Base title={`提示詞總表｜${guide.title}`} current="ai" description={`${guide.title}用到的 ${total} 段提示詞，按章節排好，可以直接複製。`}>
+  <div class="wrap page fieldbook reference" data-guide-ui>
+    <p class="crumb"><a href={root}>← 回攻略目錄</a><a href="#contents">跳到索引 ↓</a></p>
+    <header class="head">
+      <p class="eyebrow">查詢頁</p>
+      <h1>提示詞總表</h1>
+      <img class="scene" src={`${base}img/claude-guide-art/prompts.webp`} alt="兔子用打字機寫下提示詞，熊整理印有相同葉子的副本" width="1024" height="512" fetchpriority="high" />
+    </header>
+    <p class="goal">各章用到的 {total} 段提示詞都在這裡。＿＿＿ 是要你填的地方，例子換成你自己的，不要放病人或學生的資料。</p>
+    <nav id="contents" class="toc" aria-label="章節">{list.map((x) => <a href={`#c${x.c.no}`}>{x.c.no}. {x.c.title}</a>)}</nav>
+    {list.map((x) => (
+      <section id={`c${x.c.no}`}>
+        <h2><img loading="lazy" width="86" height="86" src={`${base}img/claude-guide-art/chapter-${String(x.c.no).padStart(2, "0")}.webp`} alt="" /><a href={`${root}${x.c.no}/`}>{x.c.no}. {x.c.title}</a></h2>
+        {x.items.map(({ s, i }) => <div class="p"><h3>{s.title}</h3><Copy text={s.prompt!} label={s.promptLabel} /><a class="back" href={`${root}${x.c.no}/#s${i + 1}`}>看這一步怎麼做</a></div>)}
+        <a class="back-steps" href="#contents">回到索引 ↑</a>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  h2 img {
+    width: clamp(4rem, 18vw, 6.5rem);
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+  h2 {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-size: clamp(1.35rem, 3.5vw, 1.8rem);
+  }
+  h3 {
+    font-size: 1.15rem;
+    margin: 1.4rem 0 0;
+  }
+  .back {
+    display: inline-block;
+    margin-top: 0.4rem;
+  }
+</style>
