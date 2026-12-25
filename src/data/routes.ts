@@ -76,6 +76,22 @@ export const routes: Route[] = [
         format: "實作課・網頁學習單",
         tone: "ginkgo",
       },
+      {
+        title: "國外高手怎麼用 Claude",
+        sub: "115 個可以照著做的操作，附步驟、提示詞和原文連結",
+        href: "claude-experts/",
+        time: "115 個・挑需要的看",
+        format: "站內自學頁・可用關鍵字找",
+        tone: "moss",
+      },
+      {
+        title: "Grok Bot 全方位攻略",
+        sub: "把事情交給一個有自己電腦的 AI 助理，從安裝做到每週固定幫你工作",
+        href: "grok-bot/",
+        time: "18 章・每章 15–60 分",
+        format: "站內自學頁・網頁步驟",
+        tone: "rust",
+      },
     ],
   },
   {

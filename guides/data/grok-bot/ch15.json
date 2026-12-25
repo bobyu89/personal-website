@@ -1,0 +1,458 @@
+{
+ "no": 15,
+ "part": "reach",
+ "title": "手機、語音、X、會議",
+ "sub": "離開電腦時，怎麼交代、怎麼收結果",
+ "goal": "在手機上用同一隊 Bot：打字、講話、丟照片、按核准。最後知道怎麼在 X 上叫它，以及會議筆記能不能用。",
+ "time": "35 分鐘",
+ "need": "已經照[第 4 章](#/4)在電腦上裝好，也有至少一個 Bot。手機要 iOS 18 以上，或 Android 9 以上。",
+ "output": "一支可以交代工作、收通知、按核准的手機，加上一則你用講的交出去的任務。",
+ "steps": [
+  {
+   "title": "先試一次：手機看得到同一隊 Bot，也會響",
+   "why": "電腦和手機共用同一隊 Bot、同一段對話、同一台雲端電腦。App 關掉，它在雲端還是繼續做。",
+   "do": [
+    "還沒裝手機版，先照[第 4 章](#/4)裝好。登入方式要和電腦上選的一樣。",
+    "看清單裡有沒有你在電腦上做的 Bot。",
+    "打開一個 Bot 的對話，按最上面它的名字，確認 ① `Notifications` 是開的。每個 Bot 各有一個開關。",
+    "送出下面的小事，把 App 關掉，等通知。",
+    "看到 `Notifications are off` 就按 `Open Settings`，到手機設定裡允許通知。"
+   ],
+   "prompt": "請查今天台北的日出和日落時間，附上資料來源的連結。查不到就說查不到。做完通知我。",
+   "shots": [
+    {
+     "alt": "手機上 Bot 的個人頁，Notifications 開關是開的",
+     "cap": "看開關是不是開的。說明寫的是「它做完或在等你時通知你」。",
+     "shoot": "手機上點 Bot 名字後的個人頁，拍 Notifications 開關和下面的說明",
+     "ui": {
+      "frame": "phone",
+      "main": [
+       {
+        "t": "讀書會小幫手",
+        "k": "h"
+       },
+       {
+        "t": "Notifications",
+        "k": "toggle",
+        "n": 1,
+        "on": true
+       },
+       {
+        "t": "Get notified when this Bot finishes or is waiting for you",
+        "k": "text"
+       },
+       {
+        "t": "Library",
+        "k": "row"
+       }
+      ]
+     }
+    }
+   ],
+   "note": "你正在用電腦版時，通知會去電腦，手機不一定會響。要測手機，先把電腦版關掉。官方也寫，iPhone 的推播通知還在分批開放，都設對了還是沒響，可能是還沒輪到你。",
+   "warn": "已經在網頁上訂了方案，就不要在手機上再買一次。方案跟著帳號走。",
+   "link": {
+    "label": "官方說明：手機版（英文）",
+    "href": "https://docs.grok.com/grok-bot/mobile"
+   }
+  },
+  {
+   "title": "用聽寫交代一件事",
+   "why": "事情已經想清楚、只是不想打字時，用聽寫最合適。送出前你看得到每一個字。",
+   "do": [
+    "在輸入框旁邊按 ① `Start dictation`（把你講的話變成文字）。",
+    "講完先停下來，看一次文字。人名、藥名、數字最容易聽錯。",
+    "改好再送出。它會用文字回你。",
+    "電腦版是 `Start voice input`，快捷鍵 `Cmd/Ctrl+D`。"
+   ],
+   "prompt": "我要準備一場 20 分鐘的讀書會分享，題目是＿＿＿。請先問我三個問題，問完再幫我列大綱。大綱不超過十行。先不要做投影片。",
+   "promptLabel": "可以照著唸",
+   "shots": [
+    {
+     "alt": "手機輸入框裡有剛聽寫出來的文字，還沒送出",
+     "cap": "文字會先停在輸入框，等你看過。",
+     "shoot": "手機對話畫面，剛講完、文字還在輸入框裡的時候",
+     "ui": {
+      "frame": "phone",
+      "main": [
+       {
+        "t": "讀書會小幫手",
+        "k": "h"
+       },
+       {
+        "t": "我要準備一場 20 分鐘的讀書會分享…",
+        "k": "field"
+       },
+       {
+        "t": "Start dictation",
+        "k": "btn",
+        "n": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "事情還沒想清楚時，跟它語音對話",
+   "do": [
+    "先把輸入框清空。有字的時候看不到語音對話的按鈕。",
+    "按 ① `Start voice chat`，允許使用麥克風。",
+    "把目前的想法講給它聽，請它一次問你一個問題。",
+    "② `Show transcript` 可以看逐字稿，`Mute` 是關麥克風。",
+    "講完按 ③ `Hang up`。對話裡會留一張 `Voice chat` 卡片，點開看全文。"
+   ],
+   "prompt": "我想跟你討論一個還很亂的想法。你一次只問我一個問題，等我回答再問下一個。問滿五題就停，用五行整理我說過的重點。我沒說的不要補。",
+   "promptLabel": "接通後可以這樣講",
+   "shots": [
+    {
+     "alt": "語音對話進行中，有逐字稿、靜音和掛斷",
+     "cap": "掛斷以後，逐字稿會留在對話裡。",
+     "shoot": "手機語音對話接通後的畫面，拍到 Mute、Show transcript、Hang up",
+     "ui": {
+      "frame": "phone",
+      "main": [
+       {
+        "t": "Start voice chat",
+        "k": "btn",
+        "n": 1
+       },
+       {
+        "t": "你最想先解決哪一段？",
+        "k": "ai"
+       },
+       {
+        "t": "Mute",
+        "k": "btn"
+       },
+       {
+        "t": "Show transcript",
+        "k": "btn",
+        "n": 2
+       },
+       {
+        "t": "Hang up",
+        "k": "btn",
+        "n": 3
+       }
+      ]
+     }
+    }
+   ],
+   "note": "按鈕的圖案改過。官方說明寫波形，2026-12-04 的更新紀錄寫手機改成電話話筒。照位置和文字找就好。語音對話一次只能跟一個 Bot，群組裡不能用。",
+   "warn": "不要在護理站、病房或會議室外講病人的事。聽寫和語音對話都會留下文字紀錄。"
+  },
+  {
+   "title": "從別的 App 把照片或連結丟給它",
+   "do": [
+    "在相簿、瀏覽器或檔案 App 裡打開你要給它的東西。",
+    "按手機的分享，選 **Grok Bot**。",
+    "在 ① `To:` 選要給哪一個 Bot。",
+    "在 ② `Add a note` 寫一句你要它做什麼。",
+    "按 ③ `Send`。你會留在原本的 App 裡。"
+   ],
+   "prompt": "這是我在書店拍的一頁公開課程表。請整理成表格：日期、時間、主題、地點。看不清楚的字寫「看不清楚」，不要猜。",
+   "promptLabel": "Add a note 可以這樣寫",
+   "shots": [
+    {
+     "alt": "手機分享畫面，選了 Grok Bot，有收件 Bot、備註和送出",
+     "cap": "沒寫備註，它只收到一張圖，不知道要做什麼。",
+     "shoot": "在相簿選一張不含個資的照片，分享到 Grok Bot 的畫面",
+     "ui": {
+      "frame": "phone",
+      "main": [
+       {
+        "t": "To: 讀書會小幫手",
+        "k": "field",
+        "n": 1
+       },
+       {
+        "t": "課程表.jpg",
+        "k": "file"
+       },
+       {
+        "t": "Add a note",
+        "k": "field",
+        "n": 2
+       },
+       {
+        "t": "Send",
+        "k": "primary",
+        "n": 3
+       }
+      ]
+     }
+    }
+   ],
+   "note": "iPhone 可以分享照片、檔案、連結、文字。Android 可以分享文字、照片、影片、音訊、PDF。",
+   "warn": "分享前看一眼照片背景。拍到病人、病歷、床頭卡、白板名單的照片都不要傳。"
+  },
+  {
+   "title": "分清楚手機能做什麼、什麼要回電腦",
+   "do": [
+    "照下面的表試兩件事：看一次 routine 的紀錄，打開一次 Bot 的電腦畫面。",
+    "要看 routine，按 Bot 的名字，往下找 `Routines`。",
+    "手機上刪 routine 是在清單上滑動。只想暫停就關掉 `Active`，不要滑。"
+   ],
+   "table": {
+    "cap": "2026-12-24 查官方手機版說明",
+    "head": [
+     "事情",
+     "手機",
+     "要回電腦"
+    ],
+    "rows": [
+     [
+      "交代、聽寫、語音對話、傳檔案",
+      "可以",
+      ""
+     ],
+     [
+      "按核准、改草稿、按 `Send`",
+      "可以",
+      ""
+     ],
+     [
+      "接手登入或驗證碼，按 `I'm done` 交回",
+      "可以",
+      ""
+     ],
+     [
+      "看 routine、暫停、看 `Run history`",
+      "可以",
+      ""
+     ],
+     [
+      "按 `Test` 試跑 routine",
+      "不行",
+      "電腦版"
+     ],
+     [
+      "更新或復原 Bot 的電腦",
+      "不行",
+      "電腦版，見[第 18 章](#/18)"
+     ],
+     [
+      "替頁面改名、指著頁面一塊留言",
+      "不行",
+      "電腦版，見[第 16 章](#/16)"
+     ]
+    ]
+   },
+   "note": "核准卡怎麼看、什麼時候該拒絕，照[第 11 章](#/11)。手機螢幕小，更要把整張卡看完再按。"
+  },
+  {
+   "title": "讓它看手機行事曆（可以跳過）",
+   "do": [
+    "在手機打開 `Settings`，再進 `Connect apps`。",
+    "在 `All` 旁邊選 ① `iPhone` 或 `Android`。",
+    "找到 `Calendar`，按 ② `Allow`。其他的先不要開。",
+    "回到對話，請它看明天的行程。手機上的 Grok Bot 要一直開著，它才看得到。"
+   ],
+   "prompt": "請看我手機行事曆明天的行程，列出時間和名稱，標出中間超過 60 分鐘的空檔。只讀，不要新增、修改或刪除任何行程。",
+   "shots": [
+    {
+     "alt": "手機設定裡的 Connect apps，Calendar 旁邊有 Allow",
+     "cap": "一次只開一個你用得到的。",
+     "shoot": "手機 Settings → Connect apps，選 iPhone 或 Android 之後的清單",
+     "ui": {
+      "frame": "phone",
+      "main": [
+       {
+        "t": "Connect apps",
+        "k": "h"
+       },
+       {
+        "t": "iPhone",
+        "k": "btn",
+        "n": 1
+       },
+       {
+        "t": "Calendar",
+        "k": "row",
+        "r": "行事曆"
+       },
+       {
+        "t": "Allow",
+        "k": "primary",
+        "n": 2
+       },
+       {
+        "t": "Contacts",
+        "k": "row",
+        "r": "通訊錄，先不開"
+       }
+      ]
+     }
+    }
+   ],
+   "warn": "行事曆它可以新增、修改、刪除。官方寫：`Auto Review`（自動審查）關著時，它用手機的 App 不會先問你。先確認 Auto Review 開著，做法在[第 11 章](#/11)。",
+   "link": {
+    "label": "官方說明：讓 Bot 用手機的 App（英文）",
+    "href": "https://docs.grok.com/grok-bot/mobile#let-a-bot-use-your-phones-apps"
+   }
+  },
+  {
+   "title": "在 X 上標 @bot，把貼文交給它",
+   "do": [
+    "先到 grok.com 的 `Settings → Account`，在 `𝕏 Account` 旁邊按 ① `Connect`。X 帳號要連到同一個 Grok 帳號。",
+    "在 X 找一則公開貼文，回覆它，標 @bot，寫一句要做什麼。",
+    "@bot 在 X 上只會簡短回一句，表示你的 Bot 收到了。結果在 Grok Bot App 裡你的主要 Bot 那邊。",
+    "回 App 看結果，點開它附的連結核對。"
+   ],
+   "prompt": "@bot 請把這串貼文整理成五個重點，每點附上是哪一則。沒有證據的說法標「未查證」。",
+   "promptLabel": "在 X 回覆時貼上",
+   "shots": [
+    {
+     "alt": "grok.com 的帳號設定，X Account 旁邊有 Connect",
+     "cap": "連好之後，在 X 上標 @bot 才會有人收。",
+     "shoot": "grok.com 的 Settings → Account，遮住帳號與信箱",
+     "ui": {
+      "frame": "web",
+      "bar": "grok.com",
+      "main": [
+       {
+        "t": "Settings → Account",
+        "k": "h"
+       },
+       {
+        "t": "𝕏 Account",
+        "k": "row",
+        "r": "還沒連"
+       },
+       {
+        "t": "Connect",
+        "k": "btn",
+        "n": 1
+       }
+      ]
+     }
+    }
+   ],
+   "note": "標 @bot 會用你的用量。官方說多數國家的 X 帳號可以用，不能用的有澳洲、英國、歐盟、冰島、列支敦斯登、挪威。台灣沒有在排除名單裡，官方也沒有點名可以。標了沒有回覆，它就沒收到。",
+   "warn": "你的回覆是公開的，任何人都看得到。不要在裡面寫個人資料、單位內部的事。",
+   "link": {
+    "label": "官方說明：在 X 上標 @bot（英文）",
+    "href": "https://docs.grok.com/grok-bot/tag-on-x"
+   }
+  },
+  {
+   "title": "請它進會議做筆記，或貼筆記給它整理",
+   "do": [
+    "先看你的方案。官方寫會議功能在 **Team、Enterprise、Ultra、Super**，沒有寫 Premium。",
+    "方案有的話：先取得每一位與會者同意，再把 Google Meet、Zoom 或 Teams 的連結貼給它，請它加入並做筆記。",
+    "按下它給的核准卡 ①。會議開始時，主持人要放它進來。名字後面會有 `transcribing`。",
+    "要請它離開，在電腦版按 Bot 的名字，到 `Upcoming` 找那場會議。滑鼠移上去，打開選單，按 `Quit`。還沒開始的會議按 `Cancel`。",
+    "方案沒有的話：把你自己打的會議筆記貼給它，用下面的提示詞。"
+   ],
+   "prompt": "下面是我自己打的會議筆記，沒有個人資料。請整理成三段：已經決定的、還沒決定的、要做的事。要做的事用表格：事項、負責人、期限。筆記沒寫負責人就寫「未指定」，沒寫期限就寫「未定」，不要猜。不要寄給任何人。\n\n＿＿＿",
+   "promptLabel": "沒有會議功能也能用",
+   "shots": [
+    {
+     "alt": "對話裡貼了會議連結，Bot 送出一張核准卡",
+     "cap": "按之前看清楚是哪一場會議。",
+     "shoot": "貼一個自己開的測試會議連結後，Bot 回的核准卡",
+     "ui": {
+      "frame": "app",
+      "side": [
+       {
+        "t": "會議小幫手",
+        "k": "bot",
+        "on": true
+       }
+      ],
+      "main": [
+       {
+        "t": "請加入這場會議並做筆記，只聽，不要在會議裡發言。",
+        "k": "me"
+       },
+       {
+        "t": "加入會議",
+        "k": "card",
+        "lines": [
+         "Google Meet，今天 14:00",
+         "讀書會籌備"
+        ],
+        "btns": [
+         {
+          "t": "Allow once",
+          "k": "primary",
+          "n": 1
+         },
+         {
+          "t": "Deny",
+          "k": "btn"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "warn": "病人討論會、個案會議、學生輔導會談都不要讓它進去，也不要貼內容給它。使用條款也寫明，錄音或讓它進會議前，取得所有人同意是你的責任。",
+   "link": {
+    "label": "官方說明：讓 Bot 參加會議（英文）",
+    "href": "https://docs.grok.com/grok-bot/meetings"
+   }
+  }
+ ],
+ "stuck": [
+  {
+   "q": "手機登入後，一個 Bot 都沒有",
+   "a": "多半是登到另一個帳號。到電腦版看你用的是 Google、Apple 還是信箱，手機登出後用同一種再登一次。也看一下 `Show Hidden Bots`，Bot 可能只是被藏起來。"
+  },
+  {
+   "q": "找不到語音對話的按鈕",
+   "a": "先把輸入框清空。還是沒有，就更新 App。官方寫輸入框有字的時候不會顯示。"
+  },
+  {
+   "q": "出現 Voice chat failed",
+   "a": "按 `Dismiss`，確認網路，再按一次 `Start voice chat`。講到一半有電話打進來，語音對話會結束，不會自己接回去。"
+  },
+  {
+   "q": "它說沒辦法用我手機的 App",
+   "a": "手機上的 Grok Bot 要開著，放到背景也不行。再到 `Settings → Connect apps` 看是不是 `Denied`，是的話按 `Open Settings` 打開。群組對話裡不能用這個功能。"
+  },
+  {
+   "q": "在 X 標了 @bot，沒有任何回應",
+   "a": "依序看：X 帳號有沒有連到 Grok、你有沒有自己做的 Bot、X 帳號登記的國家有沒有開放、貼文裡有沒有影片或 GIF、有沒有同時標了 @grok、這週用量是不是用完了。都沒問題，就把貼文連結直接貼到 App 的對話裡，請 Bot 看。"
+  }
+ ],
+ "check": [
+  "手機和電腦看到同一隊 Bot",
+  "App 關掉後，它做完有跳通知",
+  "你用聽寫送出過一則任務，送出前改過字",
+  "你知道試跑 routine 和復原電腦要回電腦版",
+  "你知道自己的方案有沒有會議功能"
+ ],
+ "sources": [
+  {
+   "label": "Grok 官方說明：手機版（英文）",
+   "href": "https://docs.grok.com/grok-bot/mobile"
+  },
+  {
+   "label": "Grok 官方說明：聽寫、語音對話（英文）",
+   "href": "https://docs.grok.com/grok-bot/chat-and-collaboration"
+  },
+  {
+   "label": "Grok 官方說明：通知設定（英文）",
+   "href": "https://docs.grok.com/grok-bot/settings-and-notifications"
+  },
+  {
+   "label": "Grok 官方說明：在 X 上標 @bot（英文）",
+   "href": "https://docs.grok.com/grok-bot/tag-on-x"
+  },
+  {
+   "label": "Grok 官方說明：參加會議（英文）",
+   "href": "https://docs.grok.com/grok-bot/meetings"
+  },
+  {
+   "label": "Grok Bot 使用條款（英文）",
+   "href": "https://cursor.com/terms/grok-bot"
+  },
+  {
+   "label": "官方指南：替 Grok Bot 加上聲音（英文，2026-11-30）",
+   "href": "https://grok.com/guides/bot/giving-grok-bot-a-voice"
+  }
+ ]
+}

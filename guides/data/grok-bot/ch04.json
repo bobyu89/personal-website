@@ -1,0 +1,404 @@
+{
+ "no": 4,
+ "part": "start",
+ "title": "安裝、登入、換成中文",
+ "sub": "電腦和手機都裝好，用同一個帳號",
+ "goal": "這章把 Grok Bot 裝到電腦和手機，登入同一個帳號，換成繁體中文，時區設成台北，最後傳一句話確認它會動。",
+ "time": "30 分鐘",
+ "need": "含 Grok Bot 的方案（還沒有就看[第 2 章](#/2)）、你付費用的那個帳號、自己的電腦或手機、網路",
+ "output": "電腦和手機都能打開同一個 Bot，它用繁體中文回答，而且說得出台北時間",
+ "steps": [
+  {
+   "title": "先確認裝在哪裡",
+   "why": "選錯安裝檔就打不開。先花一分鐘看清楚自己的電腦。",
+   "do": [
+    "照下面的表，找到你的裝置，記下是哪一種",
+    "用自己的電腦。醫院或學校的電腦要先問資訊室",
+    "把付費用的帳號 email 寫在手邊，等一下兩台都要用同一個"
+   ],
+   "table": {
+    "cap": "官方支援的裝置（2026-12-24 查）",
+    "head": [
+     "裝置",
+     "怎麼看是哪一種",
+     "可以裝的"
+    ],
+    "rows": [
+     [
+      "Windows",
+      "設定 → 系統 → 系統資訊（或「關於」），看「系統類型」",
+      "x64 和 Arm64"
+     ],
+     [
+      "Mac",
+      "左上角蘋果圖示 → 關於這台 Mac，看晶片",
+      "Apple silicon（寫 Apple M 開頭）和 Intel"
+     ],
+     [
+      "iPhone、iPad",
+      "設定 → 一般 → 關於本機",
+      "iOS 18 以上，iPad 要 iPadOS 18 以上"
+     ],
+     [
+      "Android",
+      "設定 → 關於手機",
+      "Android 9 以上"
+     ]
+    ]
+   },
+   "note": "也有 Linux 版。Windows 和 macOS 最低要哪一版，官方沒有寫。只有手機也能先用，跳到步驟 6，但有些設定只有電腦版有。"
+  },
+  {
+   "title": "下載並安裝電腦版",
+   "do": [
+    "用電腦的瀏覽器打開 [grok.com/product/bot](https://grok.com/product/bot)。先看網址是不是 grok.com，不要從搜尋廣告點進去",
+    "選你的系統下載。檔案通常在「下載」資料夾",
+    "Windows：打開下載的安裝檔，照畫面做完",
+    "Mac：打開下載的 `.dmg` 檔，把 Grok Bot 拖進「應用程式」，再從「應用程式」打開"
+   ],
+   "table": {
+    "cap": "下載哪一個",
+    "head": [
+     "你的電腦",
+     "選哪個"
+    ],
+    "rows": [
+     [
+      "Windows，系統類型寫 x64",
+      "Windows x64"
+     ],
+     [
+      "Windows，系統類型寫 ARM",
+      "說明文件寫支援 Arm64，下載頁只看到 x64。看不到你的版本，先問客服"
+     ],
+     [
+      "Mac，晶片寫 Apple M 開頭",
+      "macOS 的 Apple Silicon"
+     ],
+     [
+      "Mac，處理器寫 Intel",
+      "macOS 的 Intel"
+     ]
+    ]
+   },
+   "note": "下載 app 不用錢，要用才需要方案。app 會自動檢查更新。",
+   "warn": "系統跳出安全警告時，先確認檔案是從 grok.com 下載的。官方沒有寫會出現哪些警告，看不懂就先停，找懂電腦的人一起看。"
+  },
+  {
+   "title": "登入",
+   "do": [
+    "打開 Grok Bot，在歡迎畫面按 ① **Sign in**（登入）",
+    "它會打開瀏覽器。用你付費的那個帳號登入。畫面上寫 Grok 或 SpaceXSI 都是正常的",
+    "瀏覽器顯示成功後，回到 Grok Bot。它沒有自己跳出來，就手動切回去",
+    "整個過程都不要關掉 Grok Bot"
+   ],
+   "shots": [
+    {
+     "alt": "歡迎畫面上的登入按鈕",
+     "cap": "按 ① 之後，剩下的在瀏覽器做。",
+     "shoot": "剛裝好、還沒登入時的歡迎畫面",
+     "ui": {
+      "frame": "app",
+      "bar": "Grok Bot",
+      "main": [
+       {
+        "t": "歡迎畫面",
+        "k": "h"
+       },
+       {
+        "t": "Sign in",
+        "k": "primary",
+        "n": 1
+       },
+       {
+        "t": "會打開瀏覽器，完成後再回來",
+        "k": "text"
+       }
+      ]
+     }
+    }
+   ],
+   "note": "有 SuperGrok 或 X Premium+ 的人，先登入，再照[第 2 章](#/2)步驟 4 連結。登入這個動作不會合併帳號，也不會換方案。",
+   "warn": "登入後帳號的 email 不能改。發現登入錯帳號，先登出，不要連結，也不要付錢。"
+  },
+  {
+   "title": "等它準備好，認得三個位置",
+   "why": "第一次要替你準備雲端電腦，可能要幾分鐘。",
+   "do": [
+    "看到 **Setting up your Grok Bot…**（正在準備）就等，app 保持開著",
+    "好了之後，會打開第一個 Bot 的對話，它的名字就叫 Grok Bot",
+    "① 左邊是 Bot 清單",
+    "② 下面的框打字，跟它說話",
+    "③ 右邊可以看到它的雲端電腦畫面",
+    "先不要交辦工作，把下面兩個設定做完"
+   ],
+   "shots": [
+    {
+     "alt": "主畫面的 Bot 清單、訊息框和雲端電腦預覽",
+     "cap": "認得這三個位置就夠了。",
+     "shoot": "第一次設定完成後的主畫面，打開右側面板",
+     "ui": {
+      "frame": "app",
+      "bar": "Grok Bot",
+      "side": [
+       {
+        "t": "New Bot",
+        "k": "btn"
+       },
+       {
+        "t": "Connect apps",
+        "k": "btn"
+       },
+       {
+        "t": "Grok Bot",
+        "k": "bot",
+        "on": true,
+        "n": 1
+       }
+      ],
+      "main": [
+       {
+        "t": "Bot 的第一句招呼",
+        "k": "ai"
+       },
+       {
+        "t": "在這裡打字",
+        "k": "field",
+        "n": 2
+       }
+      ],
+      "panel": [
+       {
+        "t": "雲端電腦畫面",
+        "k": "card",
+        "n": 3
+       }
+      ]
+     }
+    }
+   ],
+   "note": "很慢的時候會看到 **Keep waiting**（繼續等），按它就好。它問你要不要連接 app，先跳過，[第 9 章](#/9)再做。"
+  },
+  {
+   "title": "換成繁體中文，時區設台北",
+   "why": "時區沒設好，以後排程會在錯的時間跑。",
+   "do": [
+    "按帳號選單 → **Settings**。鍵盤也可以：Windows 按 `Ctrl+,`，Mac 按 `Cmd+,`",
+    "在 **General** 找到 **Appearance**，打開 ① **Language**（語言）",
+    "選 Traditional Chinese。清單上也可能直接寫「繁體中文」",
+    "往下找到 **Bot** 那一區的 ② **Timezone**（時區），選 Taipei",
+    "看選單有沒有變成中文"
+   ],
+   "shots": [
+    {
+     "alt": "設定頁的語言和時區兩個欄位",
+     "cap": "① 換語言，② 選台北。",
+     "shoot": "打開 Settings → General，拍到 Language 和 Timezone 兩個欄位，換語言之前拍一張、之後拍一張",
+     "ui": {
+      "frame": "settings",
+      "bar": "Settings",
+      "side": [
+       {
+        "t": "General",
+        "k": "row",
+        "on": true
+       },
+       {
+        "t": "Computer",
+        "k": "row"
+       },
+       {
+        "t": "Vault",
+        "k": "row"
+       },
+       {
+        "t": "Usage & billing",
+        "k": "row"
+       }
+      ],
+      "main": [
+       {
+        "t": "Appearance",
+        "k": "h"
+       },
+       {
+        "t": "Language",
+        "k": "field",
+        "r": "Traditional Chinese",
+        "n": 1
+       },
+       {
+        "t": "Bot",
+        "k": "h"
+       },
+       {
+        "t": "Timezone",
+        "k": "field",
+        "r": "Taipei",
+        "n": 2
+       }
+      ]
+     }
+    }
+   ],
+   "table": {
+    "cap": "電腦和手機的位置不一樣",
+    "head": [
+     "",
+     "電腦",
+     "手機"
+    ],
+    "rows": [
+     [
+      "語言",
+      "Settings → General → Appearance → Language",
+      "Settings → Language。選 System 是跟著手機"
+     ],
+     [
+      "時區",
+      "Settings → General → Bot → Timezone",
+      "Settings，關掉 Set Time Zone Automatically，再選 Time Zone"
+     ]
+    ]
+   },
+   "note": "這份攻略的按鈕寫英文，因為官方說明只有英文名稱。換成中文後對不上時，照位置找，或暫時切回 English 看。更新紀錄寫，新版把 **Bot** 移成自己的一頁，在 **General** 找不到時區就去那裡。"
+  },
+  {
+   "title": "手機也裝好",
+   "why": "人不在電腦前，也能看它做到哪裡、按同意或不同意。",
+   "do": [
+    "iPhone 從 [App Store](https://apps.apple.com/app/id6794501026) 裝，Android 從 [Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.bot) 裝",
+    "iPhone：用電腦上的同一種方式登入，① **Continue with Google**、② **Sign in with Apple** 或 ③ **Continue with email**",
+    "Android：按 **Log In or Sign Up**，到瀏覽器完成",
+    "看到要付錢的畫面先停。多半是登入了別的帳號",
+    "問要不要開通知，選允許。它需要你同意時才叫得到你",
+    "確認清單裡有電腦上那一個 Bot"
+   ],
+   "shots": [
+    {
+     "alt": "iPhone 登入畫面的三種方式",
+     "cap": "和電腦選同一種，才會是同一個帳號。",
+     "shoot": "iPhone 剛裝好、還沒登入時的畫面",
+     "ui": {
+      "frame": "phone",
+      "bar": "Grok Bot",
+      "main": [
+       {
+        "t": "Continue with Google",
+        "k": "btn",
+        "n": 1
+       },
+       {
+        "t": "Sign in with Apple",
+        "k": "btn",
+        "n": 2
+       },
+       {
+        "t": "Continue with email",
+        "k": "btn",
+        "n": 3
+       }
+      ]
+     }
+    }
+   ],
+   "note": "手機上有 X 或 Grok 的 app 時，可能先看到 **Continue as** 加上某個帳號。不是你要的，就按 **Other options**（其他方式）。你正在用電腦時，通知會先送到電腦，手機不一定會響。"
+  },
+  {
+   "title": "傳一句話，確認它會動",
+   "do": [
+    "在電腦上打開 Bot 的對話，貼上下面這段",
+    "看它是不是用繁體中文回答，時間對不對",
+    "拿起手機，打開同一個 Bot，看有沒有剛才的對話",
+    "都對了，回[第 3 章](#/3)，從步驟 3 把安全設定做完，再做[第 5 章](#/5)"
+   ],
+   "promptLabel": "第一句話",
+   "prompt": "以後請都用繁體中文、台灣用語回答我。\n現在只做一件事：告訴我你用的時區，還有現在那個時區的日期和時間。\n先不要連接任何 app，不要打開網站，也不要建立排程。",
+   "table": {
+    "cap": "看結果，決定下一步",
+    "head": [
+     "你看到的",
+     "怎麼做"
+    ],
+    "rows": [
+     [
+      "中文回答，時間正確",
+      "完成，去第 3 章"
+     ],
+     [
+      "回答英文或簡體",
+      "跟它說「請改用繁體中文、台灣用語，並且記住」"
+     ],
+     [
+      "時間差了好幾小時",
+      "回步驟 5 重新選時區，再問一次"
+     ],
+     [
+      "手機上沒有這段對話",
+      "手機登入了別的帳號，登出重來"
+     ]
+    ]
+   },
+   "note": "想把別的 AI 已經知道的事搬過來，留到[第 8 章](#/8)。先把安全設好。"
+  }
+ ],
+ "stuck": [
+  {
+   "q": "瀏覽器登入成功了，app 還停在登入畫面",
+   "a": "app 不要關，自己切回去，再按一次 **Sign in**。還是不行，確認這個帳號的方案含 Grok Bot。"
+  },
+  {
+   "q": "一直要我重新登入",
+   "a": "先更新 app，登出再登入。再清掉瀏覽器裡 cursor.com 和 x.ai 的 cookie，用無痕視窗登入。最近才發生的，等 30 到 60 分鐘再試。官方說重裝通常沒有用。手機一直重複時，先在電腦登入。"
+  },
+  {
+   "q": "卡在 Setting up your Grok Bot…",
+   "a": "第一次可能要好幾分鐘，保持 app 開著。很久沒動，完全關掉再打開，也看一下[狀態頁](https://status.cursor.com)的 Grok Bot 那一列。"
+  },
+  {
+   "q": "出現 Legacy Privacy Mode 的錯誤",
+   "a": "你的帳號開著舊版隱私模式，它不讓 Grok Bot 存需要的資料。照畫面換成 Privacy Mode，差別看[第 3 章](#/3)。"
+  },
+  {
+   "q": "語言清單裡找不到繁體中文",
+   "a": "先更新到最新版再找一次。官方有的頁面寫電腦和手機各有 38 種語言，有的寫手機的清單比較短。真的沒有，就先用英文介面，對話還是可以用中文。"
+  }
+ ],
+ "check": [
+  "電腦版打得開，已經登入",
+  "選單是中文，或知道怎麼切換",
+  "Bot 說得出台北現在的時間",
+  "手機看得到同一段對話",
+  "記得回第 3 章做完安全設定"
+ ],
+ "sources": [
+  {
+   "label": "開始使用（官方）",
+   "href": "https://docs.grok.com/grok-bot/get-started"
+  },
+  {
+   "label": "手機版（官方）",
+   "href": "https://docs.grok.com/grok-bot/mobile"
+  },
+  {
+   "label": "設定和通知（官方）",
+   "href": "https://docs.grok.com/grok-bot/settings-and-notifications"
+  },
+  {
+   "label": "疑難排解（官方）",
+   "href": "https://docs.grok.com/grok-bot/troubleshooting"
+  },
+  {
+   "label": "常見問題：語言和支援的平台（官方）",
+   "href": "https://docs.grok.com/grok-bot/faq"
+  },
+  {
+   "label": "下載頁（官方）",
+   "href": "https://grok.com/product/bot"
+  },
+  {
+   "label": "Grok Bot 更新紀錄（官方）",
+   "href": "https://grok.com/product/bot/changelog"
+  }
+ ]
+}

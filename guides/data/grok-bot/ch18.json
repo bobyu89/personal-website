@@ -1,0 +1,578 @@
+{
+ "no": 18,
+ "part": "reach",
+ "title": "用量、卡住、清理和離開",
+ "sub": "額度燒太快、它不動了、不想用了，各要做什麼",
+ "goal": "看得出額度花在哪裡，卡住時從傷害最小的方法試起。不用的時候，能把資料、登入和扣款都收乾淨。",
+ "time": "30 分鐘，出事時再回來查",
+ "need": "電腦版 Grok Bot。更新和復原 Bot 的電腦，只有電腦版做得到。",
+ "output": "一條調慢過的 routine，和一張自己的清理清單。",
+ "steps": [
+  {
+   "title": "先看用量花在哪裡",
+   "do": [
+    "電腦版打開 `Settings`，再進 `Usage & billing`。",
+    "看 ① `Usage limits`：這週用了多少，哪一天重新計算。",
+    "看 ② `Grok Bot usage`，切到 ③ `By Bot` 看哪個 Bot 用最多，再切到 `By source` 看用量從哪裡來。",
+    "手機在 `Settings` 裡的 `Usage`。也可以直接問 Bot。"
+   ],
+   "prompt": "請看我這週的用量，告訴我：用了百分之幾、哪一天重新計算、哪個 Bot 和哪條 routine 用最多。再列出三個可以省的地方，只建議，先不要動任何設定。查不到的就說查不到，不要估。",
+   "promptLabel": "在自己的 Bot 私訊裡問",
+   "shots": [
+    {
+     "alt": "用量頁，有每週上限和各個 Bot 的用量",
+     "cap": "先看重新計算的日期，再看誰用最多。",
+     "shoot": "電腦版 Settings → Usage & billing，遮住帳號與付款資料",
+     "ui": {
+      "frame": "settings",
+      "side": [
+       {
+        "t": "General",
+        "k": "row"
+       },
+       {
+        "t": "Usage & billing",
+        "k": "row",
+        "on": true
+       }
+      ],
+      "main": [
+       {
+        "t": "Usage limits",
+        "k": "h",
+        "n": 1
+       },
+       {
+        "t": "這週已用 62%，週三重新計算",
+        "k": "row"
+       },
+       {
+        "t": "Grok Bot usage",
+        "k": "h",
+        "n": 2
+       },
+       {
+        "t": "By Bot",
+        "k": "btn",
+        "n": 3
+       },
+       {
+        "t": "文獻小幫手　最多",
+        "k": "row"
+       }
+      ]
+     }
+    }
+   ],
+   "note": "用 The X Subscription 的方案時，每週額度和 Grok、Grok Build 共用。Bot 的用量突然變高，也看看是不是別的產品用掉的。"
+  },
+  {
+   "title": "把用得快的原因關小",
+   "do": [
+    "照下面的表找你有的情況，一次改一項。",
+    "先暫停這週用不到的 routine，之後隨時能打開。",
+    "隔兩天再看一次用量。"
+   ],
+   "prompt": "請列出我所有 Bot 的全部 routine：名稱、哪個 Bot、多久跑一次、上次結果有沒有用。跑得比一天一次還多的排在最前面，建議改成多久一次。先不要改，等我一條一條回覆。",
+   "table": {
+    "cap": "用得快的常見原因",
+    "head": [
+     "情況",
+     "差多少",
+     "怎麼改"
+    ],
+    "rows": [
+     [
+      "routine 每 5 分鐘跑一次",
+      "一週 2,016 次",
+      "改成一天一次，一週 7 次"
+     ],
+     [
+      "每小時跑一次",
+      "一週 168 次。官方寫，每小時跑可能一天用掉一週的量",
+      "改成一天一到兩次"
+     ],
+     [
+      "群組裡很多 Bot 互相回",
+      "每一則 Bot 的回覆都算",
+      "平常只跟一個 Bot 講，見[第 14 章](#/14)"
+     ],
+     [
+      "一段對話聊了好幾週",
+      "官方論壇的工作人員說，每一輪都會重讀整段對話",
+      "換長期工作時，開一個討論串或新的 Bot"
+     ],
+     [
+      "一直按 `Test`",
+      "每次都會真的做一遍",
+      "改完一次再試"
+     ],
+     [
+      "一次開很多網站、讀很多檔案",
+      "做得越多，用得越多",
+      "先縮小範圍，見[第 5 章](#/5)"
+     ]
+    ]
+   },
+   "note": "次數是用一週的時間除出來的。實際用掉多少要看每次做多少事，官方沒有公布一次算多少。",
+   "link": {
+    "label": "官方論壇：用量怎麼撐一週（英文，2026-09-10）",
+    "href": "https://forum.cursor.com/t/grok-bot-ultra-users-how-do-you-make-the-weekly-allowance-last-mine-reached-99-in-three-days/171221"
+   }
+  },
+  {
+   "title": "額度用完那天，從下面選一個",
+   "do": [
+    "它會停止回覆。Bot、對話和檔案都還在，沒有壞掉。",
+    "先看重新計算的日期。能等就等，不用花錢。",
+    "急著用，照下表選一個。",
+    "要加值之前，先照[第 2 章](#/2)看 `Auto Top-up` 是不是關的、每月上限設多少。"
+   ],
+   "table": {
+    "cap": "額度用完時的選擇（2026-12-24 查）",
+    "head": [
+     "怎麼做",
+     "會不會多花錢",
+     "要注意"
+    ],
+    "rows": [
+     [
+      "等每週重新計算",
+      "不會",
+      "日期在 `Usage limits`"
+     ],
+     [
+      "按 `Use reset`，再按 `Confirm`",
+      "不會",
+      "手上要有。用量會歸零，用過要隔一段時間才能再用，也會到期"
+     ],
+     [
+      "加值額外用量",
+      "會",
+      "先設每月上限。正在跑的工作可能會超過一點"
+     ],
+     [
+      "換成額度比較多的方案",
+      "會",
+      "價格看[第 2 章](#/2)，先把上一步的浪費關掉再決定"
+     ]
+    ]
+   },
+   "link": {
+    "label": "官方說明：用量和帳單（英文）",
+    "href": "https://docs.grok.com/grok-bot/settings-and-notifications#usage-and-billing"
+   }
+  },
+  {
+   "title": "Bot 不動了，先看它在等什麼",
+   "do": [
+    "打開對話，找有沒有 ① 等你回答的問題、核准卡、登入或驗證碼。",
+    "打開它的電腦畫面，看停在哪一頁。",
+    "方向錯了，傳一句短的改方向。要它停，就傳「Stop now」。已經做完的事不會自動復原。",
+    "看到 `Bot failed to respond` 或 `Model provider is overloaded`，等一下再送一次。",
+    "還是不行，看官方狀態頁的 **Grok Bot** 那一列。有事件就等，不要重裝，也不要重設電腦。"
+   ],
+   "prompt": "Stop now。先不要繼續。請用三行告訴我：做到哪一步、卡在哪裡、已經改動或送出了什麼。",
+   "shots": [
+    {
+     "alt": "對話裡有一張等你處理的登入卡片",
+     "cap": "多半是它在等你，沒有壞掉。",
+     "shoot": "Bot 停在登入或核准時的對話畫面",
+     "ui": {
+      "frame": "app",
+      "side": [
+       {
+        "t": "借書小幫手",
+        "k": "bot",
+        "r": "等你",
+        "on": true
+       }
+      ],
+      "main": [
+       {
+        "t": "幫我查圖書館的到期日",
+        "k": "me"
+       },
+       {
+        "t": "Action needed",
+        "k": "card",
+        "n": 1,
+        "lines": [
+         "這個網站要登入，等你接手"
+        ],
+        "btns": [
+         {
+          "t": "Take over",
+          "k": "primary"
+         }
+        ]
+       },
+       {
+        "t": "Stop now",
+        "k": "field"
+       }
+      ]
+     }
+    }
+   ],
+   "link": {
+    "label": "打開官方服務狀態頁",
+    "href": "https://status.cursor.com"
+   }
+  },
+  {
+   "title": "電腦連不上，照順序一個一個試",
+   "why": "對話存在電腦外面，電腦連不上，對話不會不見。急著重設，反而可能丟掉剛做好的檔案。",
+   "do": [
+    "照下面的表從第 1 項開始。上一項沒用，才做下一項。",
+    "每一項等它做完。不要連按，也不要同時按兩個。",
+    "看到 `Continue in Background` 可以按，它會在後面繼續。",
+    "做第 4 項之前，先確認 Bot 都還在清單裡。Bot 不見了，或它說存檔失敗，先停，聯絡客服。"
+   ],
+   "table": {
+    "cap": "官方寫的順序（2026-12-24 查）",
+    "head": [
+     "順序",
+     "做什麼",
+     "會失去什麼"
+    ],
+    "rows": [
+     [
+      "1　Retry",
+      "看到 `Reconnecting` 或 `Couldn't reach Grok Bot's computer`，等幾分鐘，按 `Retry`",
+      "不會"
+     ],
+     [
+      "2　重開",
+      "完全關閉 App 再打開。Mac 要從選單列選 `Quit`，只關視窗不算",
+      "不會"
+     ],
+     [
+      "3　Update",
+      "有顯示更新時，到 `Settings → Computer` 按 `Update Bot's computer`",
+      "按鈕下的字會寫是哪一種。軟體更新不會，電腦更新會移除裝在那台電腦上的程式"
+     ],
+     [
+      "4　Recover",
+      "按 `Recover computer`，等幾分鐘",
+      "裝在那台電腦上的程式和套件，不是你連接的 Gmail 這類 App。很近期的變更可能不見"
+     ],
+     [
+      "5　Reset",
+      "最後才按 `Reset Bot's computer`",
+      "和 Recover 一樣，從上次存好的資料重建"
+     ]
+    ]
+   },
+   "note": "2026-12-10 的更新紀錄寫設定頁改過版，電腦的控制移到 `Permissions`，更新移到 `General`。找不到 `Computer` 就看這兩頁。手機只有 `Reset Computer`，沒有前面兩項，所以先回電腦版。`Recover` 或 `Reset` 失敗，用 `Retry Recovery` 或 `Retry Reset` 再試一次就停，聯絡客服。",
+   "warn": "2026-12-20 的更新紀錄多了 `Erase computer`，寫的是把電腦清空重來。它和上面五項不同，修連線時不要按。",
+   "link": {
+    "label": "官方說明：電腦連不上（英文）",
+    "href": "https://docs.grok.com/grok-bot/troubleshooting#the-computer-cannot-be-reached"
+   }
+  },
+  {
+   "title": "要停用前，先拿東西，再收權限",
+   "do": [
+    "把要留的檔案一個一個下載到自己的電腦，打開確認。",
+    "照下面的順序收。先停工作，再收登入，最後才刪 Bot。",
+    "連接過的服務要收兩邊：在 Grok Bot 移除，也到那個服務的帳號設定撤銷授權。"
+   ],
+   "prompt": "我準備停用你。請先列出，不要刪任何東西：\n1. 你負責的全部 routine。\n2. /workspace 裡的檔案清單：檔名、大小、日期、一句話說是什麼。\n3. 這台電腦的瀏覽器還登入著哪些網站。\n4. 已經連接的 App。\n標出可能含個資的檔案。列完停下來，我會一項一項告訴你怎麼處理。",
+   "table": {
+    "cap": "清理順序",
+    "head": [
+     "順序",
+     "做什麼",
+     "在哪裡"
+    ],
+    "rows": [
+     [
+      "1",
+      "暫停或刪掉 routine",
+      "Bot 的 `Details` 分頁"
+     ],
+     [
+      "2",
+      "登出 Bot 電腦上的網站",
+      "打開它的電腦，自己按登出"
+     ],
+     [
+      "3",
+      "移除 App，再到來源撤銷授權",
+      "`Connect apps`，加上該服務的帳號設定，例如 Google 帳號的第三方存取"
+     ],
+     [
+      "4",
+      "刪掉 Vault 裡的密碼和卡片",
+      "`Settings → Vault`，每一項按 `Remove`"
+     ],
+     [
+      "5",
+      "刪 `/workspace` 裡的敏感檔案",
+      "請 Bot 刪，再請它列一次清單"
+     ],
+     [
+      "6",
+      "隱藏或刪除 Bot",
+      "看下一步"
+     ]
+    ]
+   },
+   "link": {
+    "label": "官方說明：移除權限和工作資料（英文）",
+    "href": "https://docs.grok.com/grok-bot/approvals-security-and-privacy#remove-access-and-working-data"
+   }
+  },
+  {
+   "title": "刪 Bot 之前，知道什麼會留下來",
+   "do": [
+    "以後可能還要用，選 ① `Hide from sidebar`。它的 routine 會照跑，所以先暫停。",
+    "確定不要，在清單上按右鍵，選 ② `Delete`。這個不能復原。",
+    "想刪的只有檔案或記憶，就不用刪 Bot。直接請它刪檔案，或請它忘記某件事，見[第 8 章](#/8)。"
+   ],
+   "table": {
+    "cap": "刪掉一個 Bot 以後",
+    "head": [
+     "會不見",
+     "會留下"
+    ],
+    "rows": [
+     [
+      "它的對話、附件、記憶",
+      "Bot 電腦上的檔案，所有 Bot 共用"
+     ],
+     [
+      "它的 routine",
+      "Bot 電腦上登入過的網站"
+     ],
+     [
+      "它分享出去的範本，連結也會失效",
+      "別人已經加入的那一份（官方沒寫會不會消失，當成收不回來）"
+     ],
+     [
+      "它替其他 Bot 存的共用事實",
+      "連接過的 App 和 Vault 裡的資料"
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "alt": "在清單上對 Bot 按右鍵，有隱藏和刪除",
+     "cap": "不確定就選隱藏。",
+     "shoot": "電腦版在側邊欄對一個測試 Bot 按右鍵的選單",
+     "ui": {
+      "frame": "app",
+      "side": [
+       {
+        "t": "文獻小幫手",
+        "k": "bot",
+        "on": true
+       },
+       {
+        "t": "備課小幫手",
+        "k": "bot"
+       }
+      ],
+      "main": [
+       {
+        "t": "文獻小幫手",
+        "k": "h"
+       },
+       {
+        "t": "Hide from sidebar",
+        "k": "btn",
+        "n": 1
+       },
+       {
+        "t": "Delete",
+        "k": "btn",
+        "n": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "取消訂閱，在哪裡買就在哪裡取消",
+   "do": [
+    "不記得在哪買的，看扣款通知信的寄件人，或看信用卡帳單上的名稱。",
+    "照下面的表找對地方。",
+    "取消後，回同一頁確認狀態真的變了，截圖存起來。條款寫，付過的這一期可以用到期滿。",
+    "下一個扣款日再看一次帳單。"
+   ],
+   "table": {
+    "cap": "2026-12-24 查官方說明",
+    "head": [
+     "在哪裡買的",
+     "去哪裡取消"
+    ],
+    "rows": [
+     [
+      "grok.com 網頁",
+      "`Billing & invoices`，在目前方案的選項裡取消"
+     ],
+     [
+      "X",
+      "到 X 取消"
+     ],
+     [
+      "Google Play",
+      "Google Play 的 `Payments & subscriptions → Subscriptions`"
+     ],
+     [
+      "iPhone 的 App Store",
+      "iPhone 設定，按你的名字，再按 `Subscriptions`。Grok 不能替你取消或退款"
+     ]
+    ]
+   },
+   "note": "訂閱條款寫，住在台灣的消費者從購買日算起 5 天內，可以不給理由取消，要在期限內透過服務或寫信明確提出。用過的部分，對方可以按比例扣掉。要避免續訂，條款寫至少在這一期結束前 24 小時取消。",
+   "warn": "刪 App、登出、刪 Bot 都不會停止扣款。",
+   "link": {
+    "label": "訂閱條款全文（英文）",
+    "href": "https://spacexsi.com/legal/bundled-subscription-terms"
+   }
+  },
+  {
+   "title": "最後才刪帳號",
+   "do": [
+    "先確認檔案都拿出來了，訂閱也取消了。",
+    "網頁：到 grok.com/dashboard 的 `Settings`，在 `More` 裡找 ① `Delete Account`，按 `Delete` 並確認。",
+    "手機：按你的頭像進 `Settings`，按你的帳號，再按 `Delete Account`。跳到瀏覽器後登入，輸入 `Delete` 確認。",
+    "官方寫所有資料會在 30 天內移除，不能復原。"
+   ],
+   "table": {
+    "cap": "刪掉帳號以後",
+    "head": [
+     "會不見",
+     "會留下，要自己處理"
+    ],
+    "rows": [
+     [
+      "全部 Bot、對話、電腦、連接的 App",
+      "存在你自己電腦裡的檔案"
+     ],
+     [
+      "Grok Build 的帳號、對話和設定",
+      "App Store、Google Play 的訂閱，會繼續扣款"
+     ],
+     [
+      "Grok Bot 的使用權",
+      "連結的 SuperGrok、X Premium+ 訂閱，要各自取消"
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "alt": "網頁帳號設定的 More 區，有 Delete Account",
+     "cap": "只有 Delete Account 會刪帳號，登出不會。",
+     "shoot": "grok.com/dashboard → Settings 的 More 區，遮住帳號，不要真的按下去",
+     "ui": {
+      "frame": "web",
+      "bar": "grok.com/dashboard",
+      "main": [
+       {
+        "t": "Settings",
+        "k": "h"
+       },
+       {
+        "t": "More",
+        "k": "row"
+       },
+       {
+        "t": "Delete Account",
+        "k": "row",
+        "n": 1
+       },
+       {
+        "t": "Delete",
+        "k": "btn"
+       }
+      ]
+     }
+    }
+   ],
+   "warn": "Grok Bot 沒有自己的帳號，它用的是 Grok Build 帳號。官方寫，沒辦法只刪 Grok Bot 而留下 Grok Build。只是不想用 Bot，做到上兩步就好。",
+   "link": {
+    "label": "官方說明：刪除帳號（英文）",
+    "href": "https://docs.grok.com/grok-bot/faq"
+   }
+  }
+ ],
+ "stuck": [
+  {
+   "q": "routine 該跑沒跑",
+   "a": "打開它，看是不是 `Paused`，再看 `When to run` 的時間和時區。剛建好的 routine 要等下一次時間才會跑。連接的 App 被登出也會停，請 Bot 告訴你哪個要重新登入。手機的 `Run history` 看得到失敗原因。"
+  },
+  {
+   "q": "Bot 不見了",
+   "a": "官方寫多半沒有被刪。先重開 App，再看清單最下面的 `Hidden Bots`，按 `Show in sidebar`。用手機登入同一個帳號看看。不要用 Recover 或 Reset 去找它，還是沒有就聯絡客服。"
+  },
+  {
+   "q": "核准卡寫 Expired",
+   "a": "routine 自己跑出來的核准卡，大約 30 分鐘沒按就過期，那件事不會做。打開那個 Bot 的通知，再請它做一次。"
+  },
+  {
+   "q": "一直要我登入某個網站",
+   "a": "有些網站會讓登入過期，沒辦法完全避免。按 `Take over` 自己登入，看到登入後的頁面再按 `I'm done`。用官方連接器的服務會少一點這種情況，見[第 9 章](#/9)。"
+  },
+  {
+   "q": "網站在我電腦打得開，它卻說逾時",
+   "a": "官方寫有些網站會擋 Bot 電腦的網路，更新和重設都沒有用。先請它換一個公開來源。設定裡的 `Route traffic through this computer` 可以改走你電腦的網路，用單位電腦或單位網路時不要開。"
+  },
+  {
+   "q": "要找客服",
+   "a": "要人幫忙、問帳單或取消，用官方的[聯絡客服表單](https://grok.com/help?contact=1)。只是回報問題，在電腦版打開帳號選單，選 `Support`，再選 `Send Feedback`。訊息有錯誤代碼就按 `Copy request ID` 一起附上。寫清楚做了什麼、看到什麼、試過哪幾步，截圖先遮個資。"
+  }
+ ],
+ "check": [
+  "你說得出這週用最多的是哪個 Bot",
+  "額度用完時，你知道先等、先用 `Use reset`，還是加值",
+  "你背得出前兩步：按 `Retry`，再完全關閉重開",
+  "重要成品在自己的電腦有一份",
+  "你知道自己的訂閱要去哪裡取消"
+ ],
+ "sources": [
+  {
+   "label": "Grok 官方說明：疑難排解（英文）",
+   "href": "https://docs.grok.com/grok-bot/troubleshooting"
+  },
+  {
+   "label": "Grok 官方說明：Bot 的電腦，更新與重設（英文）",
+   "href": "https://docs.grok.com/grok-bot/computer-and-apps"
+  },
+  {
+   "label": "Grok 官方說明：用量和帳單（英文）",
+   "href": "https://docs.grok.com/grok-bot/settings-and-notifications"
+  },
+  {
+   "label": "Grok 官方說明：routine 和用量（英文）",
+   "href": "https://docs.grok.com/grok-bot/skills-routines-and-automations"
+  },
+  {
+   "label": "Grok 官方說明：刪除 Bot（英文）",
+   "href": "https://docs.grok.com/grok-bot/bots"
+  },
+  {
+   "label": "Grok 官方說明：資料存在哪、怎麼刪（英文）",
+   "href": "https://docs.grok.com/grok-bot/security/data-and-privacy"
+  },
+  {
+   "label": "訂閱說明：取消訂閱（英文）",
+   "href": "https://docs.grok.com/x-subscription/cancel"
+  },
+  {
+   "label": "訂閱說明：每週額度（英文）",
+   "href": "https://docs.grok.com/x-subscription/usage-limits"
+  },
+  {
+   "label": "訂閱條款，含台灣 5 天內取消（英文）",
+   "href": "https://spacexsi.com/legal/bundled-subscription-terms"
+  },
+  {
+   "label": "Grok Bot 更新紀錄（英文）",
+   "href": "https://grok.com/product/bot/changelog"
+  }
+ ]
+}

@@ -1,0 +1,522 @@
+{
+ "no": 2,
+ "part": "know",
+ "title": "方案、費用、額度",
+ "sub": "選對方案，不重複付錢，也不會多扣",
+ "goal": "這章幫你分清楚兩條路：新加入的人直接訂，已經有舊方案的人先看能不能用。付錢之前把上限設好。",
+ "time": "25 分鐘",
+ "need": "你現有的 X、Grok、Grok Build 帳號（沒有也可以）。要訂閱的人另外準備信用卡",
+ "output": "一張寫好的紀錄：我用哪個帳號、哪個方案、在哪裡買的、每月最多多付多少",
+ "steps": [
+  {
+   "title": "先看你走哪一條路",
+   "why": "官方現在只賣一套新方案，叫 The X Subscription。以前買的舊方案還能繼續用，規則不一樣。",
+   "do": [
+    "回想你有沒有付費買過 X、Grok 或 Grok Build。Grok Build 是同一家公司的寫程式工具，官方有些按鈕和網址還寫 Cursor，買過 Cursor 的人看這一類",
+    "也查一下 App Store 或 Google Play 的訂閱清單",
+    "在下面的表找到你的那一列"
+   ],
+   "table": {
+    "cap": "你是哪一種",
+    "head": [
+     "你現在有的",
+     "走哪條路",
+     "看哪一步"
+    ],
+    "rows": [
+     [
+      "什麼都沒買過，或只有免費的 X 帳號",
+      "新加入，直接訂新方案",
+      "步驟 2、3"
+     ],
+     [
+      "付費的 Grok Build（Pro、Pro+、Ultra、Teams）",
+      "已經含 Grok Bot，不用再買",
+      "步驟 4"
+     ],
+     [
+      "個人版 SuperGrok、SuperGrok Plus、SuperGrok Heavy、X Premium+",
+      "連結帳號就能用，不用再買",
+      "步驟 4"
+     ],
+     [
+      "X Premium（沒有加號的）",
+      "說明文件沒有把它列進可以連結的方案，12 月 14 日的更新紀錄卻說有每週額度",
+      "先登入看畫面怎麼寫，再決定要不要買"
+     ],
+     [
+      "SuperGrok Lite、Grok Enterprise",
+      "不能連結",
+      "個人要用，看步驟 2、3"
+     ],
+     [
+      "新方案的 Free 或 Plus",
+      "不含 Grok Bot",
+      "要升到 Premium 以上"
+     ]
+    ]
+   },
+   "note": "舊方案可以照舊用，換不換新方案由你決定。"
+  },
+  {
+   "title": "看懂價格表",
+   "do": [
+    "先看「有沒有 Grok Bot」那一欄",
+    "第一次用，從 Premium 月繳開始看就好",
+    "付款前打開 [grok.com/pricing](https://grok.com/pricing)，以當天顯示的價格為準"
+   ],
+   "table": {
+    "cap": "個人方案，美元，未含稅（2026-12-24 查）",
+    "head": [
+     "方案",
+     "月繳",
+     "年繳",
+     "內含用量",
+     "有沒有 Grok Bot"
+    ],
+    "rows": [
+     [
+      "Free",
+      "$0",
+      "$0",
+      "Limited（有限）",
+      "沒有"
+     ],
+     [
+      "Plus",
+      "$8",
+      "$80（每月 $7）",
+      "Base（基準）",
+      "沒有"
+     ],
+     [
+      "Premium",
+      "$30",
+      "$300（每月 $25）",
+      "4x",
+      "有"
+     ],
+     [
+      "Super",
+      "$100",
+      "$1000（每月 $84）",
+      "15x",
+      "有"
+     ],
+     [
+      "Ultra",
+      "$200",
+      "$2000（每月 $167）",
+      "50x",
+      "有"
+     ]
+    ]
+   },
+   "note": "需要課稅的地方，稅會在結帳時加上去。官方價格頁只寫美元。台灣 App Store 列的內購是新台幣，Pro $890、Pro+ $2,490、Ultra $8,990，名稱和網頁的方案不同，也沒有標是多久的費用。兩邊都打開結帳頁比過，再決定在哪裡買。",
+   "warn": "Grok、Grok Bot、Grok Build 共用同一份每週額度。在 Grok 聊天用掉的，Grok Bot 也會變少。"
+  },
+  {
+   "title": "新加入的人：訂 Premium 以上",
+   "why": "在網頁買，月繳和年繳都能選。手機 app 裡只有月繳。",
+   "do": [
+    "付款前先看有沒有試用：照[第 4 章](#/4)裝好 app 並登入，畫面上有 **Start trial**（開始試用）就先不用付錢，規則看步驟 8。沒有看到，再往下做",
+    "打開 [grok.com/pricing](https://grok.com/pricing)",
+    "選 ① **Premium**（或 Super、Ultra）",
+    "照畫面建立帳號。把登入用的 email 寫下來，之後電腦和手機都要用同一個",
+    "在結帳頁看 ② 總金額和下次扣款日，再付款"
+   ],
+   "shots": [
+    {
+     "alt": "價格頁上並排的方案，和結帳前的總金額",
+     "cap": "先確認選到的是含 Grok Bot 的方案，再看總金額。",
+     "shoot": "未登入時打開 grok.com/pricing，拍方案並排的畫面；結帳頁拍到金額即可，不要拍到卡號",
+     "ui": {
+      "frame": "web",
+      "bar": "grok.com/pricing",
+      "main": [
+       {
+        "t": "Plus",
+        "k": "card",
+        "lines": [
+         "$8/mo",
+         "不含 Grok Bot"
+        ]
+       },
+       {
+        "t": "Premium",
+        "k": "card",
+        "n": 1,
+        "lines": [
+         "$30/mo",
+         "含 Grok Bot"
+        ]
+       },
+       {
+        "t": "Super",
+        "k": "card",
+        "lines": [
+         "$100/mo",
+         "含 Grok Bot"
+        ]
+       },
+       {
+        "t": "結帳頁的總金額（含稅）",
+        "k": "row",
+        "r": "付款前看",
+        "n": 2
+       }
+      ]
+     }
+    }
+   ],
+   "note": "網頁付款可以用信用卡、Apple Pay、Google Pay、Link、Alipay，每個國家不同，以結帳頁為準。在手機 app 裡買，由 App Store 或 Google Play 收費，之後也要去那裡取消。",
+   "warn": "已經有資格的人，不要在手機上再買一份。"
+  },
+  {
+   "title": "有舊方案的人：先試登入，再連結",
+   "why": "舊方案含 Grok Bot 的人，用原來的帳號登入就好。有 SuperGrok 或 X Premium+ 的人，要多做一次連結。",
+   "do": [
+    "有付費的 Grok Build：直接用那個帳號登入 Grok Bot，做法在[第 4 章](#/4)",
+    "有 SuperGrok 或 X Premium+：在電腦打開 [Get Started with Grok Bot](https://cursor.com/bot/onboarding)",
+    "先看清楚目前登入的是哪個帳號，再按 ① **Link Grok Account**（連結 Grok 帳號）",
+    "用你付費的那個 Grok 帳號登入",
+    "在手機上做的人，連結完回到 app，按 ② **Finished Linking? Refresh My Status**（連好了，重新整理）"
+   ],
+   "shots": [
+    {
+     "alt": "手機的開通畫面，有連結帳號和重新整理兩個按鈕",
+     "cap": "按 ① 之前先核對帳號。連錯了，自己改不回來。",
+     "shoot": "用沒有方案的帳號登入手機 app，停在要你選方案的畫面",
+     "ui": {
+      "frame": "phone",
+      "bar": "Grok Bot",
+      "main": [
+       {
+        "t": "這個帳號還沒有 Grok Bot",
+        "k": "h"
+       },
+       {
+        "t": "Link Grok Account",
+        "k": "primary",
+        "n": 1
+       },
+       {
+        "t": "Finished Linking? Refresh My Status",
+        "k": "btn",
+        "n": 2
+       }
+      ]
+     }
+    }
+   ],
+   "note": "Grok Build 和 SuperGrok 兩份都有時，額度不會加在一起，它用每週比較多的那份。兩邊會各自繼續扣款。升級 SuperGrok 後，最多要等 24 小時才生效。",
+   "warn": "連結是永久的，不能自己解除，也不能自己搬到別的帳號。連錯了要找[客服](https://grok.com/help?contact=1)。"
+  },
+  {
+   "title": "想清楚要不要合併到新方案",
+   "why": "官方把「換到新方案，並把幾個帳號合成一個」叫做 unify。這件事不能復原。",
+   "do": [
+    "先問自己有沒有非換不可的理由。沒有，就先不換",
+    "工作和私人帳號要分開的人，不要合併",
+    "決定要換，先照下表查你的舊方案是在哪裡買的",
+    "有付費 Grok Build 的人，從 [Grok Build](https://cursor.com/unify) 開始。只有 Grok 的，從 [Grok](https://accounts.x.ai/unify) 開始。只有 X 的，從 x.com 的訂閱設定開始",
+    "每登入一個帳號都核對一次。出現錯的帳號，在結帳前停下來，找客服",
+    "結完帳，去原本買的地方確認舊的不會再扣"
+   ],
+   "table": {
+    "cap": "換到新方案後，舊的會怎樣（2026-12-24 查）",
+    "head": [
+     "舊方案在哪裡買的",
+     "官方會做什麼",
+     "你要做什麼"
+    ],
+    "rows": [
+     [
+      "網頁直接付款",
+      "取消，剩下的天數按比例退費",
+      "等退款。它和新方案分開算，新方案先付全額"
+     ],
+     [
+      "App Store 買的 Grok Build",
+      "不能取消，也不能退費",
+      "自己到 iPhone 的訂閱清單取消，再向 Apple 申請退費"
+     ],
+     [
+      "App Store 買的 Grok、Grok Bot、X Premium",
+      "取消，並請 Apple 退費",
+      "退多少由 Apple 決定。回訂閱清單看一次"
+     ],
+     [
+      "Google Play 買的 Grok、Grok Bot、X Premium",
+      "請你自己檢查",
+      "打開 Google Play，還會續訂就自己取消"
+     ],
+     [
+      "別人送的 X Premium、Apple 家人共享",
+      "不取消，也不退費",
+      "知道就好"
+     ]
+    ]
+   },
+   "warn": "合併完成後不能復原，客服也不能幫你拆開。以後就算取消新方案，帳號不會分開，舊訂閱也不會回來。"
+  },
+  {
+   "title": "把會多扣錢的地方關好",
+   "why": "每週額度用完後，還能用預付的錢繼續。新方案的人沒買預付額度、自動加值也關著，用完就會停下來。上限是再加一道保險，要自己設，沒設就是沒有上限。",
+   "do": [
+    "新方案：打開 [grok.com/dashboard/billing](https://grok.com/dashboard/billing)，找到 **Additional usage credits**（額外用量的預付額度）",
+    "看 ① **Auto Top-up**（餘額太低就自動加值）。官方說預設是關的，確認它沒有開",
+    "在 ② **Monthly additional usage limit**（每月額外用量上限）旁邊按 ③ **Edit**，填你能接受的金額",
+    "舊的 Grok Build 方案：在 app 開 **Settings → Usage & billing**，找 **On-demand monthly limit**（額外用量的月上限），關掉或設金額"
+   ],
+   "shots": [
+    {
+     "alt": "帳單頁的自動加值開關和每月上限",
+     "cap": "① 要關著，② 要有數字。",
+     "shoot": "登入後打開帳單頁，捲到 Additional usage credits 那一區，遮住付款資料",
+     "ui": {
+      "frame": "web",
+      "bar": "grok.com/dashboard/billing",
+      "main": [
+       {
+        "t": "Additional usage credits",
+        "k": "h"
+       },
+       {
+        "t": "Auto Top-up",
+        "k": "toggle",
+        "on": false,
+        "n": 1
+       },
+       {
+        "t": "Monthly additional usage limit",
+        "k": "row",
+        "r": "還沒設定",
+        "n": 2
+       },
+       {
+        "t": "Edit",
+        "k": "btn",
+        "n": 3
+       },
+       {
+        "t": "Buy credits",
+        "k": "btn"
+       }
+      ]
+     }
+    }
+   ],
+   "note": "**Buy credits** 是手動買額度，不按就不會買。額度提醒只會通知你，不會停用量，要靠上限才會停。舊方案的上限不會中途停下正在做的工作，所以可能略微超過。"
+  },
+  {
+   "title": "知道額度怎麼看、用完會怎樣",
+   "do": [
+    "電腦 app 開 **Settings → Usage & billing**",
+    "看 ① **Usage limits**：這週用了多少，什麼時候重新計算",
+    "看 ② **Grok Bot usage**：是哪一個 Bot 用掉的",
+    "交辦大工作之前和之後各看一次，記下差多少"
+   ],
+   "shots": [
+    {
+     "alt": "用量設定頁，列出每週額度和各 Bot 的用量",
+     "cap": "① 看還剩多少，② 找出誰用最多。",
+     "shoot": "用過幾天後打開 Usage & billing，拍 Usage limits 和 Grok Bot usage 兩區",
+     "ui": {
+      "frame": "settings",
+      "bar": "Settings",
+      "side": [
+       {
+        "t": "General",
+        "k": "row"
+       },
+       {
+        "t": "Computer",
+        "k": "row"
+       },
+       {
+        "t": "Vault",
+        "k": "row"
+       },
+       {
+        "t": "Usage & billing",
+        "k": "row",
+        "on": true
+       },
+       {
+        "t": "Updates",
+        "k": "row"
+       }
+      ],
+      "main": [
+       {
+        "t": "My plan",
+        "k": "row",
+        "r": "Premium"
+       },
+       {
+        "t": "Usage limits",
+        "k": "row",
+        "r": "這週用了幾 %",
+        "n": 1
+       },
+       {
+        "t": "Grok Bot usage",
+        "k": "row",
+        "r": "各 Bot 用量",
+        "n": 2
+       }
+      ]
+     }
+    }
+   ],
+   "note": "用量看工作做了多少，不看你傳幾則訊息。有人三個小任務做完，用量還停在 16%，也有人用 $200 的舊方案三天就到 99%。差在工作大小、對話長短，還有排程多不多。省用量的做法在[第 18 章](#/18)。"
+  },
+  {
+   "title": "看有沒有試用，也先學會取消",
+   "do": [
+    "登入後看畫面上有沒有 **Start trial**（開始試用）。官方只說「有些帳號」有，沒有就是沒有",
+    "要用試用，先準備好[第 1 章](#/1)的小卡。一件大工作可能就把試用額度用完",
+    "照下表記下你要去哪裡取消",
+    "把帳號、方案、購買地點、每月上限四件事寫在同一張紀錄上"
+   ],
+   "table": {
+    "cap": "試用和取消（2026-12-24 查）",
+    "head": [
+     "情況",
+     "官方怎麼寫"
+    ],
+    "rows": [
+     [
+      "電腦或網頁上的試用",
+      "給一筆用量，加上 7 天期限。不會自動變成付費"
+     ],
+     [
+      "iPhone 的 App Store 試用",
+      "由 Apple 管。沒有先取消，會變成付費訂閱"
+     ],
+     [
+      "Android",
+      "app 裡沒有試用"
+     ],
+     [
+      "朋友推薦的 2 週試用",
+      "只限美國，台灣不能用"
+     ],
+     [
+      "網頁買的，要取消",
+      "帳單頁的 **Billing & invoices**，打開目前方案的選項，照指示取消"
+     ],
+     [
+      "手機買的，要取消",
+      "回 App Store 或 Google Play 的訂閱清單"
+     ],
+     [
+      "在 X 買的，要取消",
+      "回 X 取消"
+     ]
+    ]
+   },
+   "note": "付款條款寫，要避免續訂，至少在這一期結束前 24 小時取消。條款另外寫，台灣的消費者從購買日起 5 天內可以不說理由取消，用過的部分可能按比例扣。這段是法律文字，要用到時請自己看原文。"
+  }
+ ],
+ "stuck": [
+  {
+   "q": "付了錢，app 還是說 Your plan doesn't include Grok Bot usage",
+   "a": "先看登入的是不是付錢的那個帳號。再看方案是不是 Plus 或 Free，這兩個不含。SuperGrok 要先做步驟 4 的連結，剛升級的最多等 24 小時。"
+  },
+  {
+   "q": "電腦買的方案，手機看不到",
+   "a": "手機要登入同一個帳號。不要急著在手機再買一份，登出後用正確的 email 重新登入。"
+  },
+  {
+   "q": "換到新方案後，舊的還在扣",
+   "a": "多半是舊的在 App Store 或 Google Play 買的。到手機的訂閱清單取消，退費也向商店申請。"
+  },
+  {
+   "q": "額度用完，Bot 停了",
+   "a": "可以等每週重新計算，或到 Usage & billing 看有沒有 **Usage reset**（把用量歸零的機會）。不急的話，等就好，不用加買。"
+  },
+  {
+   "q": "顯示 Grok 帳號已經連到別的帳號",
+   "a": "這個自己解不開。到[客服頁](https://grok.com/help?contact=1)，附上 Grok Build 帳號的 email 和 Grok 帳號的 email。"
+  }
+ ],
+ "check": [
+  "知道自己走新方案還是舊方案",
+  "確認方案含 Grok Bot",
+  "Auto Top-up 是關的，每月上限有填數字",
+  "知道以後要去哪裡取消",
+  "紀錄上寫了帳號、方案、購買地點、每月上限"
+ ],
+ "sources": [
+  {
+   "label": "The X Subscription 價格（官方）",
+   "href": "https://docs.grok.com/x-subscription/pricing"
+  },
+  {
+   "label": "新方案裡的 Grok Bot（官方）",
+   "href": "https://docs.grok.com/x-subscription/grok-bot"
+  },
+  {
+   "label": "怎麼合併帳號（官方）",
+   "href": "https://docs.grok.com/x-subscription/unify-accounts"
+  },
+  {
+   "label": "誰可以合併（官方）",
+   "href": "https://docs.grok.com/x-subscription/eligibility"
+  },
+  {
+   "label": "預付額度和自動加值（官方）",
+   "href": "https://docs.grok.com/x-subscription/prepaid-balance"
+  },
+  {
+   "label": "每月上限（官方）",
+   "href": "https://docs.grok.com/x-subscription/spending-caps"
+  },
+  {
+   "label": "每週額度（官方）",
+   "href": "https://docs.grok.com/x-subscription/usage-limits"
+  },
+  {
+   "label": "取消訂閱（官方）",
+   "href": "https://docs.grok.com/x-subscription/cancel"
+  },
+  {
+   "label": "付款方式（官方）",
+   "href": "https://docs.grok.com/x-subscription/payment-methods"
+  },
+  {
+   "label": "推薦朋友的試用（官方）",
+   "href": "https://docs.grok.com/x-subscription/referral-program"
+  },
+  {
+   "label": "Grok Bot 費用和試用的常見問題（官方）",
+   "href": "https://docs.grok.com/grok-bot/faq"
+  },
+  {
+   "label": "手機上訂閱和取消（官方）",
+   "href": "https://docs.grok.com/grok-bot/mobile"
+  },
+  {
+   "label": "付款條款，含台灣 5 天取消的段落",
+   "href": "https://spacexsi.com/legal/bundled-subscription-terms"
+  },
+  {
+   "label": "台灣 App Store 的 Grok Bot 頁面",
+   "href": "https://apps.apple.com/tw/app/grok-bot/id6794501026"
+  },
+  {
+   "label": "外部實測：三個小任務的用量（2026-10-31，日文）",
+   "href": "https://www.moji-inc.com/articles/grok-bot-hands-on-review"
+  },
+  {
+   "label": "外部討論：三天用到 99%",
+   "href": "https://forum.cursor.com/t/grok-bot-ultra-users-how-do-you-make-the-weekly-allowance-last-mine-reached-99-in-three-days/171221"
+  },
+  {
+   "label": "Grok Bot 更新紀錄（官方）",
+   "href": "https://grok.com/product/bot/changelog"
+  }
+ ]
+}
