@@ -1,0 +1,494 @@
+{
+ "cats": [
+  {
+   "id": "ask",
+   "name": "交辦與規劃",
+   "lead": "開始之前怎麼說清楚，怎麼讓它先問你，什麼時候該喊停。",
+   "art": "scene-04",
+   "alt": "狗把一疊筆記交給筆電前的熊",
+   "thumb": "chapter-04"
+  },
+  {
+   "id": "check",
+   "name": "驗證與查核",
+   "lead": "它說做完了，怎麼知道是真的。",
+   "art": "verify",
+   "alt": "熊用放大鏡查原文，兔子圈出要確認的句子",
+   "thumb": "chapter-05"
+  },
+  {
+   "id": "write",
+   "name": "研究與寫作",
+   "lead": "讀文獻、校稿、回覆審查意見，又保住自己的語氣。",
+   "art": "prompts",
+   "alt": "兔子打字，熊把紙卡疊好",
+   "thumb": "chapter-09"
+  },
+  {
+   "id": "teach",
+   "name": "教學與簡報",
+   "lead": "出題、批改、做講義和簡報，也包括用它來學新東西。",
+   "art": "scene-07",
+   "alt": "熊展示完成的圖表，兔子拍手",
+   "thumb": "chapter-07"
+  },
+  {
+   "id": "rules",
+   "name": "規則與記憶",
+   "lead": "讓它記得你的規矩，也記得定期刪掉過期的。",
+   "art": "scene-15",
+   "alt": "狗把規則寫進貼了書籤的筆記本",
+   "thumb": "chapter-15"
+  },
+  {
+   "id": "skill",
+   "name": "Skills與自動化",
+   "lead": "講過兩次的話存成 Skill，每週要做的事交給排程。",
+   "art": "scene-08",
+   "alt": "熊用印章蓋出一樣的圖案",
+   "thumb": "chapter-08"
+  },
+  {
+   "id": "notes",
+   "name": "知識庫與筆記",
+   "lead": "筆記怎麼放，它才找得到、用得上。",
+   "art": "scene-06",
+   "alt": "兔子和狗把資料收進木箱",
+   "thumb": "chapter-06"
+  },
+  {
+   "id": "data",
+   "name": "資料分析",
+   "lead": "表格、數字、報告，怎麼做才不會錯了還不知道。",
+   "art": "scene-02",
+   "alt": "熊比較四顆毛線球，兔子做紀錄",
+   "thumb": "chapter-02"
+  },
+  {
+   "id": "safe",
+   "name": "安全與權限",
+   "lead": "哪些東西不給它碰，連接信箱和資料夾時怎麼留後路。",
+   "art": "scene-03",
+   "alt": "狗拿起大鎖，和熊一起保護筆電",
+   "thumb": "chapter-03"
+  },
+  {
+   "id": "team",
+   "name": "多工與子代理",
+   "lead": "同時請幾個助手，讓它們互相挑錯。",
+   "art": "finish",
+   "alt": "三個夥伴一起完成工作",
+   "thumb": "chapter-12"
+  },
+  {
+   "id": "web",
+   "name": "做網頁與工具",
+   "lead": "長文字看不下去，就請它做成一頁網頁。",
+   "art": "scene-13",
+   "alt": "熊對照手上的單張和螢幕上的網頁",
+   "thumb": "chapter-13"
+  },
+  {
+   "id": "save",
+   "name": "省額度",
+   "lead": "同樣的方案，怎麼用得比較久。",
+   "art": "scene-18",
+   "alt": "熊在沙漏旁喝茶休息",
+   "thumb": "chapter-18"
+  }
+ ],
+ "pattern_lead": "不同行業的人，各自試出很像的習慣。下面 10 件事，每一件都有好幾個人獨立在做。",
+ "patterns": [
+  {
+   "t": "先讓它問你，再讓它動手",
+   "d": "給一段簡短說明，請它一次問一題，問到它能寫出規格為止。你沒想到的條件，會在這一步跑出來。",
+   "ids": [
+    "K008",
+    "K023",
+    "K016",
+    "K058",
+    "K071"
+   ]
+  },
+  {
+   "t": "講清楚做到什麼才算完成",
+   "d": "步驟可以留給它安排。以哪份資料為準、要多徹底、遇到什麼要停，由你先寫好。",
+   "ids": [
+    "K001",
+    "K112",
+    "K019",
+    "K118"
+   ]
+  },
+  {
+   "t": "先看選項或計畫，點頭才做",
+   "d": "請它給兩三種做法，你選一種。改計畫比改成品快。",
+   "ids": [
+    "K024",
+    "K025",
+    "K026",
+    "K013",
+    "K075"
+   ]
+  },
+  {
+   "t": "「做好了」不算數，要看證據",
+   "d": "請它打開成品實際檢查，附上截圖、頁碼或核對表，也要說出哪些沒辦法檢查。",
+   "ids": [
+    "K038",
+    "K015",
+    "K002",
+    "K017"
+   ]
+  },
+  {
+   "t": "另外找一個來挑錯",
+   "d": "開新的對話，或換一家的 AI 當審查人。審查的只寫報告，改不改由你決定。",
+   "ids": [
+    "K063",
+    "K122",
+    "K098",
+    "K072",
+    "K067"
+   ]
+  },
+  {
+   "t": "每筆文獻、每個數字都回到原文",
+   "d": "AI 負責整理，查證自己來。請它附上原句和頁碼，沒寫的就填未報告。",
+   "ids": [
+    "K119",
+    "K081",
+    "K045",
+    "K092",
+    "K078"
+   ]
+  },
+  {
+   "t": "講過兩次就存起來，過期的刪掉",
+   "d": "同樣的糾正講第二次，寫進規則檔或做成 Skill。換新模型後再清一輪。",
+   "ids": [
+    "K070",
+    "K005",
+    "K029",
+    "K030",
+    "K111"
+   ]
+  },
+  {
+   "t": "給副本，給讀取權限",
+   "d": "整理資料夾給副本。連信箱先只准讀、只准寫草稿。寄出和刪除自己按。",
+   "ids": [
+    "K108",
+    "K059",
+    "K095",
+    "K046",
+    "K021"
+   ]
+  },
+  {
+   "t": "聊太長或走歪了，就換新對話",
+   "d": "先請它寫一份摘要或進度檔，再開新對話接著做。",
+   "ids": [
+    "K048",
+    "K011",
+    "K068",
+    "K124",
+    "K101"
+   ]
+  },
+  {
+   "t": "自己先想、先寫一次",
+   "d": "先寫下猜測或自己的版本，再拿 AI 的來比。做完請它考你，確認你真的懂。",
+   "ids": [
+    "K040",
+    "K027",
+    "K120",
+    "K010",
+    "K039"
+   ]
+  }
+ ],
+ "evidence_lead": "前面是個人經驗。這裡是有做測量的研究，多數只讀到摘要，引用前請看全文。",
+ "evidence": [
+  {
+   "id": "K081",
+   "who": "假文獻（Nature，2026）",
+   "found": "分析 550 萬篇論文和預印本，估計 2025 年有超過 10 萬筆不存在的引用。",
+   "do": "文獻自己到資料庫搜，AI 只幫忙寫搜尋字串。"
+  },
+  {
+   "id": "K119",
+   "who": "假文獻稽核（The Lancet，2026）",
+   "found": "2026 年前七週，約每 277 篇就有一篇引用不存在的文獻。2023 年是每 2,828 篇一篇。",
+   "do": "每一筆都打開 DOI，找到支持你那句話的段落。"
+  },
+  {
+   "id": "K082",
+   "who": "AI 抽取文獻資料（系統性回顧，27 篇）",
+   "found": "數字的準確率只有 47% 到 88%。漏掉占錯誤的 60% 到 74%。",
+   "do": "先核對全部的數字，再找有沒有漏掉的組別。"
+  },
+  {
+   "id": "K083",
+   "who": "AI 改護理申論題（2026）",
+   "found": "Gemini Flash 3 Preview 排名和老師很像（相關係數 0.917），但平均多給 16.57 分。",
+   "do": "先拿自己改過的幾份比對。這篇沒有測 Claude。"
+  },
+  {
+   "id": "K084",
+   "who": "AI 寫衛教（兩篇，2026）",
+   "found": "五位外科護理師評 255 個傷口照護回答，8.6% 可能不安全。另一篇的六種 AI 都寫得太難。",
+   "do": "指定難度，逐條對照院內指引，再請外行人讀一次。"
+  },
+  {
+   "id": "K120",
+   "who": "用 AI 學新東西（Anthropic，2026）",
+   "found": "用 AI 的那組測驗平均 50%，自己做的 67%。會追問原因的人分數較高。",
+   "do": "先要解釋，自己試一次，再要成品。"
+  },
+  {
+   "id": "K121",
+   "who": "AI 有沒有變快（METR，2025–2026）",
+   "found": "早期試驗慢了 19%。後續試驗偏向變快，但團隊說數字不可靠。",
+   "do": "自己計時，查核和修改的時間也算進去。"
+  }
+ ],
+ "starts": [
+  {
+   "t": "剛開始用，還不太會交辦",
+   "ids": [
+    "K008",
+    "K001",
+    "K038"
+   ]
+  },
+  {
+   "t": "在寫論文，或要讀很多文獻",
+   "ids": [
+    "K045",
+    "K119",
+    "K053",
+    "K063"
+   ]
+  },
+  {
+   "t": "要備課、出題、改作業",
+   "ids": [
+    "K076",
+    "K077",
+    "K104"
+   ]
+  },
+  {
+   "t": "想連接信箱，或讓它整理資料夾",
+   "ids": [
+    "K033",
+    "K059",
+    "K108"
+   ]
+  },
+  {
+   "t": "每週都在重複做同樣的事",
+   "ids": [
+    "K070",
+    "K004",
+    "K097"
+   ]
+  }
+ ],
+ "how": [
+  "先從 Anthropic 內部的人、獨立開發者、不寫程式的使用者、學者與老師、官方文件、安全研究六個方向各自找資料，再逐條打開來源，對引文、日期、步驟和目前的按鈕名稱。",
+  "「已對過原文」表示打開過作者自己的頁面。「對過轉載或逐字稿」「對過摘要或報導」表示沒看到原始頁面或全文。「查核後已更正」表示初稿和來源有出入，現在的文字已經改過。",
+  "提示詞和「護理可以這樣用」是我們改寫的，沒有在臨床試過。標了「我們補的步驟」的，原作者沒有這樣說。",
+  "文中一律用「他」稱呼作者，不代表性別。",
+  "沒查到的事列在[來源總表的最後](#/sources/gap)。"
+ ],
+ "resources": [
+  {
+   "t": "免費課程",
+   "list": [
+    {
+     "name": "Claude 101",
+     "url": "https://academy.claude.com/zh-TW/courses/claude-101",
+     "who_for_zh": "完全沒用過 Claude 的人先上這門，9 課約 1.5 小時，免費，網頁有繁體中文，部分功能要看你的方案。"
+    },
+    {
+     "name": "AI Fluency：框架與基礎",
+     "url": "https://academy.claude.com/zh-TW/courses/ai-fluency-framework-foundations",
+     "who_for_zh": "想打好基礎的人，14 課約 4 小時，學怎麼交辦、描述、判斷和負責，免費，網頁有繁體中文。"
+    },
+    {
+     "name": "Introduction to Claude Cowork",
+     "url": "https://academy.claude.com/zh-TW/courses/introduction-to-claude-cowork",
+     "who_for_zh": "想把整件工作交給 Claude 做的人，14 課約 2.5 小時，課程免費，網頁有繁體中文，但 Cowork 本身要付費方案。"
+    },
+    {
+     "name": "AI Fluency for students",
+     "url": "https://academy.claude.com/zh-TW/courses/ai-fluency-for-students",
+     "who_for_zh": "大學生和研究生，5 課約 3 小時，學怎麼用 AI 念書又保有自己的思考，免費，網頁有繁體中文。"
+    },
+    {
+     "name": "Chris Blattman：從零開始",
+     "url": "https://claudeblattman.com/starter-kit/newcomers/",
+     "who_for_zh": "不寫程式、第一次用桌面版的老師和行政同事，照著做完一件真實的小事，網站免費，英文，作者現在主要用 Codex，步驟兩種工具都適用。"
+    }
+   ]
+  },
+  {
+   "t": "看高手怎麼做",
+   "list": [
+    {
+     "name": "Boris Cherny 的 12 個做法（2026-12-23）",
+     "url": "https://threadreaderapp.com/thread/2135821781680509089.html",
+     "who_for_zh": "想看 Claude Code 開發者自己怎麼用的人，內容偏工程，新手看第 4、5、6、12 則就好，免費，英文，這是轉載頁。"
+    },
+    {
+     "name": "Austin Lau：Claude Cowork 入門做法",
+     "url": "https://claude.com/resources/articles/best-practices-for-getting-started-with-claude-cowork",
+     "who_for_zh": "不寫程式的新手，看哪些工作適合交辦，再花約十分鐘做出第一份成品，文章免費，英文，例子是行銷工作。"
+    },
+    {
+     "name": "Thariq Shihipar：找出你沒想到的事",
+     "url": "https://claude.com/resources/articles/a-field-guide-to-claude-fable-finding-your-unknowns",
+     "who_for_zh": "題目還很模糊的研究生，學怎麼請 Claude 找盲點、反過來訪問你、最後考你，免費，英文，例子偏寫程式。"
+    },
+    {
+     "name": "Teresa Torres：待辦、文獻和筆記",
+     "url": "https://www.chatprd.ai/how-i-ai/teresa-torres-claude-code-obsdian-task-management",
+     "who_for_zh": "想把待辦、每日文獻和筆記串起來的人，看文字整理就懂大概，免費，英文，照做需要終端機（打指令的視窗）。"
+    },
+    {
+     "name": "Andrej Karpathy：LLM Wiki",
+     "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+     "who_for_zh": "用 Obsidian 整理文獻或課程筆記的研究生和老師，整份可以貼給 Claude，請它照你的主題調整，免費，英文。"
+    },
+    {
+     "name": "Noah Shin：給醫師的 Claude Code 入門",
+     "url": "https://note.com/shin_medical2025/n/na10b6854c915",
+     "who_for_zh": "想看醫療人員用白話介紹 Claude Code 的人，作者是日本內科專攻醫，有期刊討論投影片的做法，文章免費，日文，照做要付費方案。"
+    }
+   ]
+  },
+  {
+   "t": "研究和寫作",
+   "list": [
+    {
+     "name": "Effortless Academic：給學術工作者的入門",
+     "url": "https://effortlessacademic.com/claude-code-and-cowork-for-academics-beginner-guide-part-1/",
+     "who_for_zh": "沒碰過 Claude Code 的研究生，跟著例子整理檔案和讀 PDF，文章免費，英文，照做要付費方案，作者另外有賣課程。"
+    },
+    {
+     "name": "Paul Goldsmith-Pinkham：用 AI 協助寫作和思考",
+     "url": "https://paulgp.substack.com/p/writing-and-thinking-with-ai-assistance",
+     "who_for_zh": "要寫論文、回覆審查意見的研究生和老師，大多在桌面版操作，文章免費，英文。"
+    },
+    {
+     "name": "Chris Blattman：建立自己的寫作語氣檔",
+     "url": "https://claudeblattman.com/build-your-own/voice/",
+     "who_for_zh": "覺得 AI 寫出來不像自己的人，也有一般對話能用的做法，網站免費，英文。"
+    },
+    {
+     "name": "Florent Daudens：把 AI 當採訪助理",
+     "url": "https://fdaudens.substack.com/p/how-to-use-ai-as-a-reporting-assistant",
+     "who_for_zh": "要做訪談的質性研究生，學怎麼用一個資料夾整理一個題目，免費，英文，例子是新聞採訪，受訪者資料不要照著放進去。"
+    },
+    {
+     "name": "Yoojin Nam：醫師自己做研究用的 Skills",
+     "url": "https://aperivue.com/en/blog/doctor-built-research-skills-claude-code",
+     "who_for_zh": "想把論文檢核、文獻下載做成 Skill（存起來重複用的做法）的研究者，文章免費，英文，需要終端機，省時數字是作者自述。"
+    },
+    {
+     "name": "Robert Lipshitz：給數學家的 Claude Code 指南",
+     "url": "https://pages.uoregon.edu/lipshitz/projects/claude/index.html",
+     "who_for_zh": "想看學者怎麼用 AI 校稿、哪些事刻意不用 AI 的人，例如審查別人的稿就不用，免費，英文。"
+    },
+    {
+     "name": "Claude Academy：AI 使用聲明怎麼寫",
+     "url": "https://academy.claude.com/zh-TW/tutorials/writing-an-ai-diligence-statement",
+     "who_for_zh": "要在論文、作業或教材交代 AI 用法的人，有範例和提示詞，免費，有繁體中文，投稿仍以期刊和學校規定為準。"
+    },
+    {
+     "name": "Anthropic：Claude Code 對社會科學研究者的隨機試驗",
+     "url": "https://www.anthropic.com/research/social-science-rct",
+     "who_for_zh": "想知道研究會不會變快的研究生，拿到工具的人多開始 14% 的實證研究，六個月後投稿或公開的論文沒有變多，免費，英文，這是公司自己做的研究。"
+    },
+    {
+     "name": "Brookings：Agentic AI 與社會科學研究",
+     "url": "https://www.brookings.edu/articles/the-train-has-left-the-station-agentic-ai-and-the-future-of-social-science-research/",
+     "who_for_zh": "想同時看好處和風險的老師，其中一位作者寫到 AI 整理檔案時刪掉一半資料，後來才救回，免費，英文。"
+    }
+   ]
+  },
+  {
+   "t": "教學",
+   "list": [
+    {
+     "name": "AI Fluency for educators",
+     "url": "https://academy.claude.com/zh-TW/courses/ai-fluency-for-educators",
+     "who_for_zh": "想把 AI 放進課程設計的護理老師，4 課約 1.5 小時，免費，網頁有繁體中文。"
+    },
+    {
+     "name": "Vanderbilt AI Law Lab：出題和評分規準",
+     "url": "https://vaillagentsworkshop.org/legal-academia/exam-drafting/",
+     "who_for_zh": "要出題、寫評分規準和參考答案的老師，把法律例子換成護理就能參考，教材免費，英文，照做建議有付費方案。"
+    },
+    {
+     "name": "Ethan Mollick：Choosing to Stay Human",
+     "url": "https://www.oneusefulthing.org/p/choosing-to-stay-human",
+     "who_for_zh": "擔心學生太依賴 AI 的老師，文中比較土耳其和台北兩個高中教學研究，免費，英文。"
+    },
+    {
+     "name": "UNC Greensboro 護理學院：AI@Work in Nursing",
+     "url": "https://www.uncg.edu/news/ai-at-work-nursing-uncg/",
+     "who_for_zh": "護理系主管和模擬教學老師，看一所護理學院怎麼分配各種 AI 工具的工作，免費，英文，沒有寫操作步驟。"
+    },
+    {
+     "name": "Boise State 護理系：用授權的觀念決定要不要用 AI",
+     "url": "https://www.boisestate.edu/news/2024/04/02/ai-in-the-classroom-nursing-team-says-use-a-delegation-framework/",
+     "who_for_zh": "想用護理授權原則教學生判斷 AI 用途的老師，免費，英文，2024 年的文章，談的是 ChatGPT。"
+    }
+   ]
+  },
+  {
+   "t": "安全和更新",
+   "list": [
+    {
+     "name": "官方說明：安全地使用 Claude Cowork",
+     "url": "https://support.claude.com/zh-TW/articles/13364135-use-claude-cowork-safely",
+     "who_for_zh": "要讓 Claude 碰電腦檔案、瀏覽器或排程的人，開始前先讀，免費，有繁體中文。"
+    },
+    {
+     "name": "官方說明：Cowork 和聊天合而為一",
+     "url": "https://support.claude.com/zh-TW/articles/16761823-claude-cowork-and-chat-are-one-claude",
+     "who_for_zh": "覺得自己的畫面和教學對不起來的人，看新舊版差在哪裡，免費，有繁體中文。"
+    },
+    {
+     "name": "Simon Willison：The lethal trifecta",
+     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+     "who_for_zh": "準備讓 AI 讀信箱或雲端檔案的人，看哪三種權限不要同時給，免費，英文。"
+    },
+    {
+     "name": "Retraction Watch：每 277 篇論文就有 1 篇引用不存在的文獻",
+     "url": "https://retractionwatch.com/2026/05/07/one-in-277-pubmed-indexed-papers-in-2026-shows-fabricated-references-says-analysis/",
+     "who_for_zh": "要跟學生說明為什麼每筆文獻都得查的老師，數字來自 2026 年前七週 PubMed 收錄的論文，免費，英文。"
+    },
+    {
+     "name": "Claude 官方更新紀錄",
+     "url": "https://claude.com/changelog",
+     "who_for_zh": "想知道最近改了什麼的人，改教材前先看一次，每則都很短，免費，英文。"
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  "我們沒有找到護理師公開寫出自己從頭到尾怎麼操作 Claude。這裡的護理用法和提示詞，多數是從其他領域的做法改寫的，沒有在臨床試過。",
+  "作者說的省時、省力數字，幾乎都是自己估的或公司自己報告的，沒有找到獨立驗證。你可以參考做法，不要拿這些數字去說服主管。",
+  "很多 X 貼文看的是轉載頁或別人的整理，影片多半看逐字稿或文字摘要。要正式引用時，請自己回去找原文。",
+  "我們沒有找到用繁體中文測試 Claude 衛教內容好不好讀、護理作業評分準不準的研究。現有研究大多是英文，給病人看的內容一定要由你逐句確認。",
+  "引用的 PubMed 研究多數只讀到摘要，《The Lancet》假文獻的數字來自新聞報導。寫進論文或教材前，請先讀全文。",
+  "沒有找到研究證明，用了 PubMed 連接器或 Skill 之後，Claude 編造文獻的情形會變少。每一筆文獻還是要自己打開查。",
+  "聊天和 Cowork 正在分批合併，舊文章寫的按鈕位置可能和你的畫面不同。我們沒有用台灣帳號逐一核對，照做前先看官方說明。",
+  "有些做法原本是用 Codex、Amp 或 ChatGPT 做的，換成 Claude 效果如何，我們沒有測試。先拿不重要的內容試一次。",
+  "官方說語音功能支援中文（Mandarin），但沒有提到台灣口音或繁體中文，辨識準不準要自己試。"
+ ]
+}
